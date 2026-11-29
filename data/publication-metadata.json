@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-11-28T12:00:14.311Z",
+  "snapshotUpdatedAt": "2026-11-29T12:13:54.494Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-11-28T12:00:14.311Z"
+      "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
     },
     "openAlex": {
       "status": "ok",
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-11-28T12:00:14.311Z"
+      "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -30,7 +30,7 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4723,
+    "semanticScholarCitations": 4726,
     "openAlexCitations": 6379,
     "googleScholarCitations": 6355
   },
@@ -2820,8 +2820,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 5.2684,
-        "citationPercentile": 0.97666784,
+        "fwci": 5.2566,
+        "citationPercentile": 0.97649852,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -2861,32 +2861,42 @@
           {
             "id": "https://openalex.org/keywords/covalent-organic-frameworks",
             "name": "covalent organic frameworks",
-            "score": 0.9679999947547913
+            "score": 0.9890000224113464
           },
           {
             "id": "https://openalex.org/keywords/nanoporous-materials",
             "name": "nanoporous materials",
-            "score": 0.7820000052452087
+            "score": 0.7749999761581421
           },
           {
-            "id": "https://openalex.org/keywords/bader-charge",
-            "name": "Bader charge",
-            "score": 0.8880000114440918
+            "id": "https://openalex.org/keywords/graph-convolutional-networks",
+            "name": "graph convolutional networks",
+            "score": 0.7789999842643738
+          },
+          {
+            "id": "https://openalex.org/keywords/crystal-structure",
+            "name": "crystal structure",
+            "score": 0.593999981880188
           },
           {
             "id": "https://openalex.org/keywords/gas-adsorption",
             "name": "gas adsorption",
-            "score": 0.7739999890327454
+            "score": 0.8119999766349792
           },
           {
             "id": "https://openalex.org/keywords/henry-s-law-constant",
             "name": "Henry's law constant",
-            "score": 0.7940000295639038
+            "score": 0.8500000238418579
+          },
+          {
+            "id": "https://openalex.org/keywords/bader-charge",
+            "name": "Bader charge",
+            "score": 0.8140000104904175
           },
           {
             "id": "https://openalex.org/keywords/web-interface",
             "name": "web interface",
-            "score": 0.38600000739097595
+            "score": 0.3790000081062317
           }
         ],
         "countsByYear": [
@@ -2903,7 +2913,7 @@
             "citationCount": 6
           }
         ],
-        "updatedAt": "2026-11-27T09:11:17.138145"
+        "updatedAt": "2026-11-29T10:15:13.290424"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -2912,7 +2922,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2934,9 +2944,9 @@
         "metal-organic frameworks",
         "covalent organic frameworks",
         "nanoporous materials",
-        "Bader charge",
-        "gas adsorption",
-        "Henry's law constant"
+        "graph convolutional networks",
+        "crystal structure",
+        "gas adsorption"
       ]
     },
     "10.1007/s11144-024-02656-4": {
@@ -4595,8 +4605,8 @@
         "year": 2023,
         "type": "article",
         "isRetracted": false,
-        "fwci": 6.8702,
-        "citationPercentile": 0.98544039,
+        "fwci": 6.8607,
+        "citationPercentile": 0.98537991,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -4676,7 +4686,7 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-11-26T09:34:50.682384"
+        "updatedAt": "2026-11-29T10:15:13.290424"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -4685,7 +4695,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-28T12:00:14.311Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5417,7 +5427,7 @@
         "paperId": "888835c83fa231448bba018d0652b1626724e0a0",
         "url": "https://www.semanticscholar.org/paper/888835c83fa231448bba018d0652b1626724e0a0",
         "title": "Defect-engineered MOF-801 for cycloaddition of CO2 with epoxides",
-        "citationCount": 57,
+        "citationCount": 58,
         "influentialCitationCount": 0,
         "referenceCount": 2,
         "fields": [
@@ -5531,7 +5541,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "openAlex": {
           "status": "observed",
@@ -6372,12 +6382,12 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.8426,
-        "citationPercentile": 0.96647813,
+        "fwci": 4.8373,
+        "citationPercentile": 0.96651509,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
-          "score": 0.9750999808311462,
+          "score": 0.9854000210762024,
           "subfield": "Inorganic Chemistry",
           "field": "Chemistry",
           "domain": "Physical Sciences"
@@ -6386,64 +6396,64 @@
           {
             "id": "https://openalex.org/T10096",
             "name": "Metal-Organic Frameworks: Synthesis and Applications",
-            "score": 0.9750999808311462
+            "score": 0.9854000210762024
           },
           {
             "id": "https://openalex.org/T11362",
             "name": "Membrane Separation and Gas Transport",
-            "score": 0.018300000578165054
+            "score": 0.01080000028014183
           },
           {
             "id": "https://openalex.org/T11948",
             "name": "Machine Learning in Materials Science",
-            "score": 0.0015999999595806003
+            "score": 0.0010000000474974513
           }
         ],
         "keywords": [
           {
             "id": "https://openalex.org/keywords/ethylene-ethane-separation",
             "name": "ethylene/ethane separation",
-            "score": 0.9110000133514404
+            "score": 0.8809999823570251
           },
           {
             "id": "https://openalex.org/keywords/ethylene-purification",
             "name": "ethylene purification",
-            "score": 0.7689999938011169
+            "score": 0.722000002861023
           },
           {
             "id": "https://openalex.org/keywords/isonicotinic-acid",
             "name": "isonicotinic acid",
-            "score": 0.9079999923706055
+            "score": 0.902999997138977
           },
           {
             "id": "https://openalex.org/keywords/metal-organic-frameworks",
             "name": "metal-organic frameworks",
-            "score": 0.9259999990463257
+            "score": 0.9290000200271606
           },
           {
             "id": "https://openalex.org/keywords/high-throughput-computational-screening",
             "name": "high-throughput computational screening",
-            "score": 0.8809999823570251
+            "score": 0.8899999856948853
           },
           {
             "id": "https://openalex.org/keywords/ideal-adsorbed-solution-theory",
             "name": "ideal adsorbed solution theory",
-            "score": 0.8140000104904175
+            "score": 0.7739999890327454
           },
           {
             "id": "https://openalex.org/keywords/adsorption-selectivity",
             "name": "adsorption selectivity",
-            "score": 0.75
+            "score": 0.777999997138977
           },
           {
             "id": "https://openalex.org/keywords/adsorbent-reusability",
             "name": "adsorbent reusability",
-            "score": 0.8889999985694885
+            "score": 0.8190000057220459
           },
           {
             "id": "https://openalex.org/keywords/process-simulation",
             "name": "process simulation",
-            "score": 0.6520000100135803
+            "score": 0.6430000066757202
           }
         ],
         "countsByYear": [
@@ -6472,7 +6482,7 @@
             "citationCount": 7
           }
         ],
-        "updatedAt": "2026-11-25T09:40:18.809321"
+        "updatedAt": "2026-11-29T10:15:13.290424"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -6481,7 +6491,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-28T12:00:14.311Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7988,7 +7998,7 @@
         "paperId": "ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "url": "https://www.semanticscholar.org/paper/ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "title": "Surface Area Determination of Porous Materials Using the Brunauer–Emmett–Teller (BET) Method: Limitations and Improvements",
-        "citationCount": 312,
+        "citationCount": 313,
         "influentialCitationCount": 6,
         "referenceCount": 52,
         "fields": [
@@ -8115,7 +8125,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "openAlex": {
           "status": "observed",
@@ -8154,7 +8164,7 @@
         "paperId": "688ff91b064e6f206d56f33d05654427ec9c4b30",
         "url": "https://www.semanticscholar.org/paper/688ff91b064e6f206d56f33d05654427ec9c4b30",
         "title": "Development of a General Evaluation Metric for Rapid Screening of Adsorbent Materials for Postcombustion CO2 Capture",
-        "citationCount": 97,
+        "citationCount": 98,
         "influentialCitationCount": 1,
         "referenceCount": 51,
         "fields": [
@@ -8291,7 +8301,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "openAlex": {
           "status": "observed",
@@ -9756,31 +9766,31 @@
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 6.3408,
-        "citationPercentile": 0.97789584,
+        "fwci": 6.5862,
+        "citationPercentile": 0.98509687,
         "primaryTopic": {
-          "id": "https://openalex.org/T10096",
-          "name": "Metal-Organic Frameworks: Synthesis and Applications",
-          "score": 0.7660999894142151,
-          "subfield": "Inorganic Chemistry",
-          "field": "Chemistry",
+          "id": "https://openalex.org/T10967",
+          "name": "Carbon Dioxide Capture Technologies",
+          "score": 0.7554000020027161,
+          "subfield": "Filtration and Separation",
+          "field": "Chemical Engineering",
           "domain": "Physical Sciences"
         },
         "topics": [
           {
-            "id": "https://openalex.org/T10096",
-            "name": "Metal-Organic Frameworks: Synthesis and Applications",
-            "score": 0.7660999894142151
-          },
-          {
             "id": "https://openalex.org/T10967",
             "name": "Carbon Dioxide Capture Technologies",
-            "score": 0.22789999842643738
+            "score": 0.7554000020027161
+          },
+          {
+            "id": "https://openalex.org/T10096",
+            "name": "Metal-Organic Frameworks: Synthesis and Applications",
+            "score": 0.24240000545978546
           },
           {
             "id": "https://openalex.org/T11948",
             "name": "Machine Learning in Materials Science",
-            "score": 0.002400000113993883
+            "score": 0.0006000000284984708
           }
         ],
         "keywords": [
@@ -9866,7 +9876,7 @@
             "citationCount": 2
           }
         ],
-        "updatedAt": "2026-11-27T09:11:17.138145"
+        "updatedAt": "2026-11-29T10:15:13.290424"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -9875,7 +9885,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9889,11 +9899,12 @@
         "Environmental Science",
         "Chemistry",
         "Materials Science",
-        "Inorganic Chemistry"
+        "Chemical Engineering",
+        "Filtration and Separation"
       ],
       "keywords": [
-        "Metal-Organic Frameworks: Synthesis and Applications",
         "Carbon Dioxide Capture Technologies",
+        "Metal-Organic Frameworks: Synthesis and Applications",
         "Machine Learning in Materials Science",
         "metal-organic frameworks",
         "genetic algorithm",
@@ -9935,12 +9946,12 @@
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.7556,
-        "citationPercentile": 0.9629411,
+        "fwci": 4.7528,
+        "citationPercentile": 0.96298484,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
-          "score": 0.7432000041007996,
+          "score": 0.6948000192642212,
           "subfield": "Inorganic Chemistry",
           "field": "Chemistry",
           "domain": "Physical Sciences"
@@ -9949,17 +9960,17 @@
           {
             "id": "https://openalex.org/T10096",
             "name": "Metal-Organic Frameworks: Synthesis and Applications",
-            "score": 0.7432000041007996
+            "score": 0.6948000192642212
           },
           {
             "id": "https://openalex.org/T10967",
             "name": "Carbon Dioxide Capture Technologies",
-            "score": 0.2542000114917755
+            "score": 0.30250000953674316
           },
           {
             "id": "https://openalex.org/T12038",
             "name": "Covalent Organic Framework Applications",
-            "score": 0.0006000000284984708
+            "score": 0.000699999975040555
           }
         ],
         "keywords": [
@@ -10055,7 +10066,7 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-11-27T09:11:17.138145"
+        "updatedAt": "2026-11-29T10:15:13.290424"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -10064,7 +10075,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-11-29T12:13:54.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
