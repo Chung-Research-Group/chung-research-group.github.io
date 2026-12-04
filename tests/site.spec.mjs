@@ -75,6 +75,8 @@ test.describe('static content without JavaScript', () => {
     await expect(page.locator('main a[href^="https://doi.org/"]')).not.toHaveCount(0);
     await page.goto('/People.dc.html');
     await expect(page.getByRole('heading', { name: 'Baek, Mingyu' })).toBeVisible();
+    await expect(page.locator('#m-yoon details.member-pubs summary')).toHaveText(/^\d+ publications · \d+ as \(co-\)first author$/);
+    await expect(page.locator('#m-yoon details.member-pubs li a').first()).toHaveAttribute('href', /^https:\/\//);
     await page.goto('/News.dc.html');
     await expect(page.getByRole('link', { name: /Chemistry World’s article/ })).toBeVisible();
     await page.goto('/SESAMI-APP.dc.html');
@@ -1609,4 +1611,34 @@ test('software descriptions stay visible on narrow screens', async ({ page }) =>
   }
   await expect(page.locator('.tool-hint')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('member cards sit several to a row and report each member\'s publication record', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/People.dc.html', { waitUntil: 'load' });
+  const cards = page.locator('.member-card');
+  await expect(cards).toHaveCount(10);
+  const tops = await cards.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
+  const perRow = tops.reduce((rows, top) => rows.set(top, (rows.get(top) || 0) + 1), new Map());
+  expect(Math.max(...perRow.values())).toBeGreaterThanOrEqual(3);
+
+  const bibliography = (await (await request.get('/data/publication-bibliography.json')).json()).publications;
+  const feed = await readFeedPublications(request);
+  const authored = (family, given) => feed.filter(publication => (bibliography[String(publication.doi).toLowerCase()]?.authors || [])
+    .some(author => author.family === family && author.given === given));
+  const yoon = authored('Yoon', 'Sunghyun');
+  expect(yoon.length).toBeGreaterThan(0);
+  const record = page.locator('#m-yoon details.member-pubs');
+  await expect(record.locator('summary')).toHaveText(new RegExp(`^${yoon.length} publications · \\d+ as \\(co-\\)first author$`));
+  await expect(record.locator('li')).toHaveCount(yoon.length);
+  await expect(record.locator('li a').first()).toHaveText(yoon[0].title);
+  await expect(record.locator('li').first()).toBeHidden();
+  await record.locator('summary').click();
+  await expect(record.locator('li').first()).toBeVisible();
+
+  for (const [id, family, given] of [['#m-thong', 'Siah', 'Thong'], ['#m-liu', 'Liu', 'Weidong']]) {
+    await expect(page.locator(`${id} details.member-pubs`)).toHaveCount(authored(family, given).length ? 1 : 0);
+  }
+  await expect(page.locator('#a-guobin .alumni-pubs')).toHaveText(new RegExp(`^· ${authored('Zhao', 'Guobin').length} publications$`));
+  await expect(page.locator('#a-anjali .alumni-pubs')).toHaveText(/^· \d+ publications?$/);
 });
