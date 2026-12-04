@@ -42,7 +42,7 @@ python3 scripts/generate-site-icons.py --check  # compare the files with the gen
 
 `scripts/site-chrome.mjs` adds the navigation icons, the footer mascot and the back-to-top arrow to each page at build time. `assets/site-common.css` sets the white ground, the light rules and the 8 px corner radius for all pages.
 
-The homepage selects a publication icon from the topics of the paper and a news icon from the text of the item (`publicationIcon` and `newsIcon` in `index.html`). The first rule that matches is used.
+`assets/site-icons.js` selects a publication icon from the topics of the paper and a news icon from the text of the item. The first rule that matches is used. The homepage and the Publications page load this file before the page logic, and the static renderer loads it too.
 
 `People.dc.html` shows the members as cards in a grid. Each card ends with the record of that person in the publication list: the number of publications, the number as first or co-first author, and a list that opens on demand. Alumni rows show the number of publications. The page matches a person to an author by the full given name and family name in `data/publication-bibliography.json`. If the bibliography spells a name differently, add `author: 'Family, Given'` to that person in `people-data.js`.
 

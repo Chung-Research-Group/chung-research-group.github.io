@@ -1642,3 +1642,22 @@ test('member cards sit several to a row and report each member\'s publication re
   await expect(page.locator('#a-guobin .alumni-pubs')).toHaveText(new RegExp(`^· ${authored('Zhao', 'Guobin').length} publications$`));
   await expect(page.locator('#a-anjali .alumni-pubs')).toHaveText(/^· \d+ publications?$/);
 });
+
+test('publication rows carry a decorative topic icon in the number column', async ({ page, request }) => {
+  const feed = await readFeedPublications(request);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/Publications.dc.html', { waitUntil: 'load' });
+  const icons = page.locator('[data-publication-no] > .publication-number > img');
+  await expect(icons).toHaveCount(feed.length);
+  const sources = await icons.evaluateAll(images => images.map(image => [image.getAttribute('src'), image.getAttribute('alt')]));
+  for (const [source, alt] of sources) {
+    expect(source).toMatch(/^images\/icons\/topic-[a-z-]+\.svg$/);
+    expect(alt).toBe('');
+  }
+  const review = feed.find(publication => (publication.topics || []).includes('Review'));
+  await expect(page.locator(`[data-publication-no="${review.no}"] .publication-number img`)).toHaveAttribute('src', 'images/icons/topic-review.svg');
+  const first = page.locator('[data-publication-no]').first();
+  await first.scrollIntoViewIfNeeded();
+  await expect.poll(() => first.locator('.publication-number img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(first.locator('.publication-number > span')).toHaveText(feed[0].no);
+});

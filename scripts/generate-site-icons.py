@@ -148,6 +148,27 @@ ICONS["section-news"] = (32, (
     + highlight("M18.5 10.8l-4 2.2")
 ))
 
+ICONS["section-professor"] = (32, (
+    path("M4.5 27.5v-2a10 10 0 0 1 20 0v2z", fill=SKY)
+    + circle(14.5, 10.2, 5.2, fill=SKY)
+    + highlight("M12.6 9.2l1.3-1.3")
+    + path(star(25.5, 8.6, 4.8, 2.1), fill=ORANGE, stroke_width="2")
+))
+ICONS["section-members"] = (32, (
+    path("M16.7 27.3v-2.7a6 6 0 0 1 12 0v2.7z", fill=TINT)
+    + circle(22.7, 12.7, 4, fill=TINT)
+    + path("M3.3 27.3v-2a8.7 8.7 0 0 1 17.4 0v2z", fill=SKY)
+    + circle(12, 10.7, 4.8, fill=SKY)
+    + highlight("M10.3 9.8l1.2-1.2")
+))
+ICONS["section-alumni"] = (32, (
+    path("M8.5 15.5v6.5c0 2 3.4 3.5 7.5 3.5s7.5-1.5 7.5-3.5v-6.5", fill=TINT)
+    + path("M16 6L3 12.5l13 6.5 13-6.5z", fill=SKY)
+    + highlight("M10.5 11.9l3.2-1.6")
+    + path("M27 13.5v6.5")
+    + circle(27, 22.3, 1.9, fill=ORANGE, stroke_width="2")
+))
+
 # ---------- software and data cards, 56 ----------
 ICONS["tool-core-mof"] = (56, (
     path("M5 21v24.5c0 3.6 7.6 6.5 17 6.5s17-2.9 17-6.5V21z", fill=SKY)

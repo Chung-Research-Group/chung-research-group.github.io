@@ -6,6 +6,7 @@
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
+<script src="assets/site-icons.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body>
@@ -234,35 +235,11 @@ class Component extends DCLogic {
     };
     loadFeed();
   }
-  // Row icons come from images/icons/ (scripts/generate-site-icons.py). The first matching rule wins.
-  publicationIcon(p) {
-    const topics = (p.topics || []).join(' | ');
-    const rules = [
-      ['images/icons/topic-review.svg', /\bReview\b/],
-      ['images/icons/topic-energy.svg', /Battery|Electrochem|Electrolyte|Supercapacitor/],
-      ['images/icons/topic-machine-learning.svg', /Machine Learning|Language Model/],
-      ['images/icons/topic-data.svg', /Data Curation|Infrastructure/],
-      ['images/icons/topic-reaction.svg', /Catalysis|Reaction|Conversion/],
-      ['images/icons/topic-adsorption.svg', /Adsorption|Capture|Separation|Storage|Adsorber|Membrane|Upgrading|Sweetening|Nanofiltration|Distillation|Chiller/]
-    ];
-    const rule = rules.find(([, pattern]) => pattern.test(topics));
-    return rule ? rule[0] : 'images/icons/topic-simulation.svg';
-  }
-  newsIcon(item) {
-    const text = (item.parts || []).map(part => part.t).join('');
-    const rules = [
-      ['images/icons/news-award.svg', /\b(award|prize|won|fellowship|scholarship|challenge)\b/i],
-      ['images/icons/news-people.svg', /\b(joins?|joined|defended|graduates?|graduated|visiting|welcome)\b/i],
-      ['images/icons/news-media.svg', /\b(quoted|featured|interview|highlighted|press)\b/i],
-      ['images/icons/news-paper.svg', /\b(papers?|published|article|review)\b/i]
-    ];
-    const rule = rules.find(([, pattern]) => pattern.test(text));
-    return rule ? rule[0] : 'images/icons/news-media.svg';
-  }
   renderVals() {
-    const feed = this._feed;
-    const pubs = feed ? feed.PUBS.slice(0, 3).map(p => ({ title: p.title, journal: p.journal, jurl: p.html, doi: p.doi || false, year: p.year, icon: this.publicationIcon(p) })) : [];
-    const news = feed ? feed.NEWS.slice(0, 3).map(item => ({ ...item, icon: this.newsIcon(item) })) : [];
+    // Row icons follow the rules in assets/site-icons.js.
+    const feed = this._feed, icons = window.MTAP_ICONS;
+    const pubs = feed ? feed.PUBS.slice(0, 3).map(p => ({ title: p.title, journal: p.journal, jurl: p.html, doi: p.doi || false, year: p.year, icon: icons.publication(p) })) : [];
+    const news = feed ? feed.NEWS.slice(0, 3).map(item => ({ ...item, icon: icons.news(item) })) : [];
     return { pubs, news };
   }
 }

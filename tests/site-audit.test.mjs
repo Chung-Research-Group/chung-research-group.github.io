@@ -156,6 +156,18 @@ test('every referenced site icon is shipped, every shipped icon is used, and eac
   const directory = new URL('../images/icons/', import.meta.url);
   const shipped = (await readdir(directory)).filter(name => name.endsWith('.svg')).sort();
   const referenced = new Set();
+  const iconRules = await readFile(new URL('../assets/site-icons.js', import.meta.url), 'utf8');
+  for (const match of iconRules.matchAll(/images\/icons\/([a-z0-9-]+\.svg)/g)) referenced.add(match[1]);
+  const sandbox = { window: {} };
+  vm.runInNewContext(iconRules, sandbox);
+  const icons = sandbox.window.MTAP_ICONS;
+  assert.equal(icons.publication({ topics: ['Grand Canonical Monte Carlo', 'Review'] }), 'images/icons/topic-review.svg');
+  assert.equal(icons.publication({ topics: ['Machine Learning', 'Secondary Battery'] }), 'images/icons/topic-energy.svg');
+  assert.equal(icons.publication({ topics: ['Molecular Dynamics'] }), 'images/icons/topic-simulation.svg');
+  assert.equal(icons.publication({}), 'images/icons/topic-simulation.svg');
+  assert.equal(icons.news({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'images/icons/news-award.svg');
+  assert.equal(icons.news({ parts: [{ t: 'A paper was published online.' }] }), 'images/icons/news-paper.svg');
+  assert.equal(icons.news({}), 'images/icons/news-media.svg');
   for (const file of requiredPages) {
     const html = sharedChrome(await readFile(new URL('../' + file, import.meta.url), 'utf8'), file);
     for (const match of html.matchAll(/images\/icons\/([a-z0-9-]+\.svg)/g)) referenced.add(match[1]);
