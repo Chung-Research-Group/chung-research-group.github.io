@@ -29,7 +29,7 @@ window.MTAP_PEOPLE = () => ({
       { id: 'a-yang', name: 'Changwon Yang', detail: '(2022–2023)', now: 'General Manager, Korea Quantum Computing Corp.' },
       { id: 'a-gu', name: 'Yunjang Gu', detail: '(2021–2022)', now: 'Namhae Chemical' },
       { id: 'a-ka', name: 'Seongbin Ga', detail: '(2020–2022)', now: 'Department of Chemical Engineering, University of Ulsan' },
-      { id: 'a-anjali', name: 'Anjali Bai', detail: '(2021–2022)', now: 'Postdoctoral Researcher, National University of Singapore' }
+      { id: 'a-anjali', name: 'Anjali Bai', author: 'Anjali, Bai Amutha', detail: '(2021–2022)', now: 'Postdoctoral Researcher, National University of Singapore' }
     ]},
     { title: 'Researchers & Visitors', people: [
       { id: 'a-youri', name: 'Youri Ran', detail: '(2026) Visiting Ph.D. student', now: 'Universiteit van Amsterdam' }
