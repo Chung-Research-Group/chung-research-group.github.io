@@ -31,6 +31,21 @@ Publication topics live beside publication records in `feed.js`. Member and alum
 
 Pull requests run the same validation without publishing. After an approved change reaches `main`, GitHub Actions builds the immutable `dist/` artifact and deploys it through GitHub Pages.
 
+## Site icons and the bright theme
+
+`scripts/generate-site-icons.py` writes the icon set to `images/icons/`. All icons use one system: a 2.5 px navy outline, fills from the PNU blue family, orange and green accents, and one display size for each role (navigation 24, section heading 32, row 40, molecule 48, tool 56). A page includes an icon as `<img alt="">` adjacent to its text label. Do not edit the SVG files by hand.
+
+```bash
+python3 scripts/generate-site-icons.py          # write images/icons/
+python3 scripts/generate-site-icons.py --check  # compare the files with the generator
+```
+
+`scripts/site-chrome.mjs` adds the navigation icons, the footer mascot and the back-to-top arrow to each page at build time. `assets/site-common.css` sets the white ground, the light rules and the 8 px corner radius for all pages.
+
+The homepage selects a publication icon from the topics of the paper and a news icon from the text of the item (`publicationIcon` and `newsIcon` in `index.html`). The first rule that matches is used.
+
+`Software & Data.dc.html` shows one tile for each tool, and the homepage shows the same tools as small tiles. On a pointer device, a tile shows its description on hover or keyboard focus. On a touch screen or a narrow screen, the software page always shows the description. To add a tool, add its icon to the generator, add a record to `tools` in `Software & Data.dc.html`, and add a tile to the homepage.
+
 ## Homepage crystal structures
 
 The earlier eight-model catalogue and its manual renderer remain as reference assets only. The active homepage uses the six-model pore-facing supercell viewer documented below.

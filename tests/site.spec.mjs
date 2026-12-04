@@ -64,8 +64,11 @@ test.describe('static content without JavaScript', () => {
   test('publication, member, software and recruiting information remain readable', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('.mof-poster')).toBeVisible();
-    await expect(page.locator('.resource-card')).toHaveCount(3);
+    await expect(page.locator('.resource-card')).toHaveCount(9);
     await expect(page.getByRole('button', { name: /rotation/ })).toHaveCount(0);
+    await page.goto('/Software%20%26%20Data.dc.html');
+    await expect(page.locator('.tool-tile')).toHaveCount(9);
+    await expect(page.locator('.tool-tile-desc').first()).toHaveText(/curated experimental MOF database/);
     await page.goto('/Publications.dc.html');
     await expect(page.getByRole('heading', { name: 'Publications.' })).toBeVisible();
     await expect(page.getByRole('link', { name: /MOFClassifier: A Machine Learning Approach/i })).toBeVisible();
@@ -1531,4 +1534,79 @@ test('lab statistics explain unavailable annual history and fail safely without 
   await page.reload({ waitUntil: 'load' });
   await expect(page.getByRole('alert')).toContainText('Statistics are temporarily unavailable.');
   await expect(page.locator('.statistics-summary-grid')).toHaveCount(0);
+});
+
+const softwareNames = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
+
+test('homepage icons load as decoration and software tiles describe themselves on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html');
+  await expect(page.locator('nav.nav a img')).toHaveCount(5);
+  await expect(page.locator('[data-home-publication] img.home-row-icon')).toHaveCount(3);
+  await expect(page.locator('[data-home-news] img.home-row-icon')).toHaveCount(3);
+  await expect(page.locator('footer img[src="images/icons/mascot.svg"]')).toHaveCount(1);
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += 400) {
+      scrollTo(0, y);
+      await new Promise(resolve => setTimeout(resolve, 30));
+    }
+    scrollTo(0, 0);
+  });
+  const icons = page.locator('img[src^="images/icons/"]');
+  await expect.poll(() => icons.evaluateAll(images => images
+    .filter(image => !image.complete || !image.naturalWidth)
+    .map(image => image.getAttribute('src')))).toEqual([]);
+  expect(await icons.evaluateAll(images => images.filter(image => image.getAttribute('alt') !== '').length)).toBe(0);
+
+  await expect(page.locator('.resource-card strong')).toHaveText(['CoRE MOF', ...softwareNames.slice(1)]);
+  const tile = page.locator('.resource-card', { hasText: 'IsoMPD' });
+  const description = tile.locator('span');
+  await expect(description).toHaveText('Predict isotherms from MPDs');
+  await expect(description).toHaveCSS('opacity', '0');
+  await tile.hover();
+  await expect(description).toHaveCSS('opacity', '1');
+});
+
+test('software tiles fit one screen and reveal descriptions on hover and keyboard focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/Software%20%26%20Data.dc.html');
+  const tiles = page.locator('.tool-tile');
+  await expect(tiles).toHaveCount(9);
+  await expect(page.locator('h2.tool-tile-name')).toHaveText(softwareNames);
+  const last = await tiles.last().boundingBox();
+  expect(last.y + last.height).toBeLessThanOrEqual(900);
+
+  const tile = tiles.filter({ hasText: 'PACMAN' });
+  const front = tile.locator('.tool-tile-front'), back = tile.locator('.tool-tile-back');
+  await expect(back).toHaveCSS('opacity', '0');
+  await tile.hover();
+  await expect(back).toHaveCSS('opacity', '1');
+  await expect(front).toHaveCSS('opacity', '0');
+  await expect(back).toContainText('partial atomic charges');
+  const tileBox = await tile.boundingBox(), backBox = await back.boundingBox();
+  expect(await back.evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+  expect(backBox.height).toBeLessThanOrEqual(tileBox.height + 1);
+  await page.mouse.move(0, 0);
+  await expect(back).toHaveCSS('opacity', '0');
+
+  await tile.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(tile).toBeFocused();
+  await expect(back).toHaveCSS('opacity', '1');
+  await expect(tiles.filter({ hasText: 'RASPA3-MBX' })).toHaveAttribute('href', 'https://github.com/Chung-Research-Group/RASPA3-MBX');
+});
+
+test('software descriptions stay visible on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/Software%20%26%20Data.dc.html');
+  const descriptions = page.locator('.tool-tile-desc');
+  await expect(descriptions).toHaveCount(9);
+  for (const index of [0, 4, 8]) {
+    await descriptions.nth(index).scrollIntoViewIfNeeded();
+    await expect(descriptions.nth(index)).toBeVisible();
+    await expect(page.locator('.tool-tile-back').nth(index)).toHaveCSS('opacity', '1');
+  }
+  await expect(page.locator('.tool-hint')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
 });

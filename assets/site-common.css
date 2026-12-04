@@ -15,3 +15,15 @@ button.filter-chip{font-family:inherit;border-radius:0;min-height:32px}
 @media(max-width:840px){nav.nav .nav-brand{flex-wrap:wrap;white-space:normal;gap:0 8px!important}nav.nav{position:relative!important}button.filter-chip{min-height:44px}main{min-width:0;scroll-margin-top:12px}.tool-start dl{grid-template-columns:1fr;gap:4px}.tool-start dd{margin-bottom:12px}}
 @media(max-width:440px){nav.nav .nav-brand{flex-basis:100%}nav.nav .nav-brand span{font-size:21px!important}nav.nav a:not(.nav-brand){font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}nav.nav a{transition:none!important;transform:none!important}}
+
+/* Soft Icons theme: a bright white ground, light rules and slightly rounded corners.
+   html:root outranks the design-system :root tokens whatever the stylesheet order. */
+html:root{--color-bg:#ffffff;--color-surface:#f6f9fc;--radius-sm:4px;--radius-md:8px;--radius-lg:8px}
+nav.nav{box-shadow:0 2px 0 #dfe6ec!important}
+nav.nav a:not(.nav-brand){display:inline-flex;align-items:center;gap:8px}
+nav.nav a img{flex:none;display:block;width:24px;height:24px}
+nav.nav a.btn-primary{border-radius:8px}
+footer img{flex:none;display:block}
+a[aria-label="Back to top"]{border-radius:8px}
+@media(min-width:841px){nav.nav a{white-space:nowrap}}
+@media(max-width:1099px){nav.nav a:not(.btn-primary) img{display:none}}
