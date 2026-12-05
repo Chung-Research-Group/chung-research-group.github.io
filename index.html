@@ -42,6 +42,8 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .home-section-heading h2{display:flex;align-items:center;gap:14px;font-family:var(--font-heading);font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:0;font-weight:700}
 .home-section-heading h2 img{flex:none;width:32px;height:32px}
 .home-row-icon{flex:none;width:40px;height:40px}
+.home-row-tip{flex:none;line-height:0}
+.home-row-tip img{display:block}
 .home-row-body{flex:1;min-width:0}
 .home-section-heading>a{flex:none;font-size:16px;text-underline-offset:4px}
 .home-publication{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #dfe6ec}
@@ -188,7 +190,7 @@ body{zoom:0.88}
       <div>
         <sc-for list="{{ pubs }}" as="p" hint-placeholder-count="3">
           <article class="home-publication" data-home-publication>
-            <img class="home-row-icon" src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy">
+            <span class="site-tip site-tip-self home-row-tip" data-tip="{{ p.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></span>
             <div class="home-row-body">
               <h3><a href="{{ p.jurl }}">{{ p.title }}</a></h3>
               <div class="home-publication-meta">
@@ -205,7 +207,7 @@ body{zoom:0.88}
       <header class="home-section-heading"><h2><img src="images/icons/section-news.svg" alt="" width="32" height="32">News</h2><a href="News.dc.html">All news →</a></header>
       <sc-for list="{{ news }}" as="item" hint-placeholder-count="3">
         <article class="home-news-item" data-home-news>
-          <img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy">
+          <span class="site-tip site-tip-self home-row-tip" data-tip="{{ item.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
           <div class="home-news-body"><time>{{ item.month }} {{ item.year }}</time>
           <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
         </article>
@@ -238,8 +240,8 @@ class Component extends DCLogic {
   renderVals() {
     // Row icons follow the rules in assets/site-icons.js.
     const feed = this._feed, icons = window.MTAP_ICONS;
-    const pubs = feed ? feed.PUBS.slice(0, 3).map(p => ({ title: p.title, journal: p.journal, jurl: p.html, doi: p.doi || false, year: p.year, icon: icons.publication(p) })) : [];
-    const news = feed ? feed.NEWS.slice(0, 3).map(item => ({ ...item, icon: icons.news(item) })) : [];
+    const pubs = feed ? feed.PUBS.slice(0, 3).map(p => ({ title: p.title, journal: p.journal, jurl: p.html, doi: p.doi || false, year: p.year, icon: icons.publication(p), iconTip: icons.publicationTip(p) })) : [];
+    const news = feed ? feed.NEWS.slice(0, 3).map(item => ({ ...item, icon: icons.news(item), iconTip: icons.newsTip(item) })) : [];
     return { pubs, news };
   }
 }

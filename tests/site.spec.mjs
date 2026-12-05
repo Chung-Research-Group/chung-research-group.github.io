@@ -1549,6 +1549,16 @@ test('homepage icons load as decoration and software tiles describe themselves o
   await expect(page.locator('nav.nav a img')).toHaveCount(5);
   await expect(page.locator('[data-home-publication] img.home-row-icon')).toHaveCount(3);
   await expect(page.locator('[data-home-news] img.home-row-icon')).toHaveCount(3);
+  // Each row icon names its meaning on hover, tap or pointer focus.
+  const homeTips = await page.locator('[data-home-publication] .home-row-tip, [data-home-news] .home-row-tip').evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  expect(homeTips).toHaveLength(6);
+  for (const tip of homeTips.slice(0, 3)) expect(tip).toMatch(/ paper$| article$/);
+  for (const tip of homeTips.slice(3)) expect(tip).toMatch(/ news$|^Media and announcements$/);
+  const homeTip = page.locator('[data-home-news] .home-row-tip').first();
+  await homeTip.scrollIntoViewIfNeeded();
+  await homeTip.hover();
+  expect(await homeTip.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify(homeTips[3]));
+  await page.mouse.move(0, 0);
   await expect(page.locator('footer img[src="images/icons/mascot.svg"]')).toHaveCount(1);
   await page.evaluate(async () => {
     for (let y = 0; y <= document.documentElement.scrollHeight; y += 400) {
@@ -1650,7 +1660,7 @@ test('publication rows carry a decorative topic icon in the number column', asyn
   const feed = await readFeedPublications(request);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/Publications.dc.html', { waitUntil: 'load' });
-  const icons = page.locator('[data-publication-no] > .publication-number > img');
+  const icons = page.locator('[data-publication-no] > .publication-number > .publication-number-icon > img');
   await expect(icons).toHaveCount(feed.length);
   const sources = await icons.evaluateAll(images => images.map(image => [image.getAttribute('src'), image.getAttribute('alt')]));
   for (const [source, alt] of sources) {
@@ -1662,7 +1672,17 @@ test('publication rows carry a decorative topic icon in the number column', asyn
   const first = page.locator('[data-publication-no]').first();
   await first.scrollIntoViewIfNeeded();
   await expect.poll(() => first.locator('.publication-number img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
-  await expect(first.locator('.publication-number > span')).toHaveText(feed[0].no);
+  await expect(first.locator('.publication-number > span').first()).toHaveText(feed[0].no);
+
+  // The icon says what it stands for on hover, tap or pointer focus.
+  const reviewIcon = page.locator(`[data-publication-no="${review.no}"] .publication-number-icon`);
+  await expect(reviewIcon).toHaveAttribute('data-tip', 'Review article');
+  await expect(reviewIcon).toHaveAttribute('tabindex', '-1');
+  await reviewIcon.scrollIntoViewIfNeeded();
+  await reviewIcon.hover();
+  expect(await reviewIcon.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Review article"');
+  const battery = feed.find(publication => (publication.topics || []).includes('Secondary Battery'));
+  await expect(page.locator(`[data-publication-no="${battery.no}"] .publication-number-icon`)).toHaveAttribute('data-tip', 'Battery and electrochemistry paper');
 });
 
 test('publication rows show every citation source and the normalized indicators with metric icons', async ({ page }) => {
@@ -1705,7 +1725,7 @@ test('publication rows show every citation source and the normalized indicators 
     ['influential', 'images/icons/metric-influential.svg', '', '3 highly influential']
   ]);
   await expect(page.locator('[data-publication-no="72"] .publication-metric-alt')).toHaveText(['1,017 · Semantic Scholar']);
-  await expect(page.locator('[data-publication-no="72"] [data-publication-metric="percentile"]')).toHaveAttribute('title', /OpenAlex citation percentile 96\.2/);
+  await expect(page.locator('[data-publication-no="72"] [data-publication-metric="percentile"]')).toHaveAttribute('data-tip', /^This paper: percentile 96\.2\. OpenAlex ranks/);
 
   // Google Scholar leads when it has a count; a value below the top decile and
   // a zero influential count add no badge.
@@ -1723,7 +1743,7 @@ test('publication rows show every citation source and the normalized indicators 
   // The header counts both badge indicators over the whole list.
   const summary = page.locator('[data-publication-metric-summary]');
   await expect(summary.locator('[data-publication-summary="percentile"] .publication-metric-text > span')).toHaveText([
-    'Top 1% × 0', 'Top 5% × 1', 'Top 10% × 1', 'papers, cumulative · OpenAlex citation percentile'
+    'Top 1% × 0', 'Top 5% × 1', 'Top 10% × 0', 'papers · OpenAlex citation percentile'
   ]);
   await expect(summary.locator('[data-publication-summary="influential"] .publication-metric-text > span')).toHaveText([
     '3 highly influential citations in 1 paper', 'Semantic Scholar'
@@ -1736,6 +1756,73 @@ test('publication rows show every citation source and the normalized indicators 
   await chip.scrollIntoViewIfNeeded();
   await expect.poll(() => chip.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
 
+  // Pointing at an indicator explains how it is calculated; the row chips
+  // take pointer focus only, the header and the note also take keyboard focus.
+  const tip = (locator) => locator.evaluate(element => {
+    const style = getComputedStyle(element, '::after');
+    const box = element.getBoundingClientRect();
+    return { content: style.content, width: parseFloat(style.width), left: box.left };
+  });
+  const fwciChip = page.locator('[data-publication-no="72"] [data-publication-metric="fwci"]');
+  expect((await tip(fwciChip)).content).toBe('none');
+  await fwciChip.hover();
+  expect((await tip(fwciChip)).content).toContain('citations received ÷ citations expected');
+  await page.mouse.move(0, 0);
+  const influentialChip = page.locator('[data-publication-no="72"] [data-publication-metric="influential"]');
+  await expect(influentialChip).toHaveAttribute('tabindex', '-1');
+  await influentialChip.click();
+  expect((await tip(influentialChip)).content).toContain('Semantic Scholar machine-learning model');
+  const summaryBands = summary.locator('[data-publication-summary="percentile"]');
+  await summaryBands.focus();
+  expect((await tip(summaryBands)).content).toContain('Each paper is counted once.');
+  await expect(page.locator('[data-publication-metric-legend] .site-tip[tabindex="0"]')).toHaveCount(4);
+  await expect(page.locator('[data-publication-enrichment] [title], [data-publication-metric-summary] [title], [data-publication-metric-legend] [title]')).toHaveCount(0);
+
   await page.setViewportSize({ width: 390, height: 844 });
+  await influentialChip.scrollIntoViewIfNeeded();
+  await influentialChip.click();
+  expect((await tip(influentialChip)).content).toContain('Semantic Scholar machine-learning model');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('news rows carry a category icon that explains itself', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/News.dc.html', { waitUntil: 'load' });
+  const rows = page.locator('[data-news-item]');
+  const total = await page.evaluate(() => window.MTAP_FEED.NEWS.length);
+  await expect(rows).toHaveCount(total);
+  const icons = await rows.locator('.news-icon').evaluateAll(wrappers => wrappers.map(wrapper => {
+    const image = wrapper.querySelector('img');
+    return [image.getAttribute('src'), image.getAttribute('alt'), wrapper.dataset.tip, wrapper.getAttribute('tabindex')];
+  }));
+  expect(icons).toHaveLength(total);
+  for (const [source, alt, tip, tabindex] of icons) {
+    expect(source).toMatch(/^images\/icons\/news-(award|people|media|paper)\.svg$/);
+    expect(alt).toBe('');
+    expect(tip).toBe({
+      'images/icons/news-award.svg': 'Award news',
+      'images/icons/news-people.svg': 'Group member news',
+      'images/icons/news-media.svg': 'Media and announcements',
+      'images/icons/news-paper.svg': 'New paper news'
+    }[source]);
+    expect(tabindex).toBe('-1');
+  }
+  expect(new Set(icons.map(([source]) => source)).size).toBeGreaterThan(2);
+
+  // Each year lists its number of items, and the counts add up.
+  const counts = await page.locator('.news-year-count').allTextContents();
+  expect(counts.every(text => /^\d+ items?$/.test(text))).toBe(true);
+  expect(counts.reduce((sum, text) => sum + parseInt(text, 10), 0)).toBe(total);
+
+  const award = page.locator('.news-icon:has(img[src$="news-award.svg"])').first();
+  await award.scrollIntoViewIfNeeded();
+  await expect.poll(() => award.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
+  await award.hover();
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await award.click();
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
