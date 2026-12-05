@@ -7,7 +7,7 @@ orange and green as small accents, and one white highlight mark. Each role has
 exactly one display size:
 
     nav 24 · section heading 32 · row (topic, news) 40 · mascot 40
-    molecule 48 · tool card 56 · back-to-top arrow 24
+    molecule 48 · tool card 56 · back-to-top arrow 24 · paper metric 24
 
 Faces appear only on the mascot and the three gas molecules. The icons are
 decorative: pages include them as <img alt=""> beside a text label.
@@ -146,6 +146,27 @@ ICONS["section-news"] = (32, (
     + path("M10 12.5L22 6v21l-12-6.5z", fill=SKY)
     + path("M26 12.5q2.6 4 0 8")
     + highlight("M18.5 10.8l-4 2.2")
+))
+
+ICONS["section-professor"] = (32, (
+    path("M4.5 27.5v-2a10 10 0 0 1 20 0v2z", fill=SKY)
+    + circle(14.5, 10.2, 5.2, fill=SKY)
+    + highlight("M12.6 9.2l1.3-1.3")
+    + path(star(25.5, 8.6, 4.8, 2.1), fill=ORANGE, stroke_width="2")
+))
+ICONS["section-members"] = (32, (
+    path("M16.7 27.3v-2.7a6 6 0 0 1 12 0v2.7z", fill=TINT)
+    + circle(22.7, 12.7, 4, fill=TINT)
+    + path("M3.3 27.3v-2a8.7 8.7 0 0 1 17.4 0v2z", fill=SKY)
+    + circle(12, 10.7, 4.8, fill=SKY)
+    + highlight("M10.3 9.8l1.2-1.2")
+))
+ICONS["section-alumni"] = (32, (
+    path("M8.5 15.5v6.5c0 2 3.4 3.5 7.5 3.5s7.5-1.5 7.5-3.5v-6.5", fill=TINT)
+    + path("M16 6L3 12.5l13 6.5 13-6.5z", fill=SKY)
+    + highlight("M10.5 11.9l3.2-1.6")
+    + path("M27 13.5v6.5")
+    + circle(27, 22.3, 1.9, fill=ORANGE, stroke_width="2")
 ))
 
 # ---------- software and data cards, 56 ----------
@@ -334,6 +355,26 @@ ICONS["mascot"] = (40, (
     + "".join(circle(x, y, 4, fill=ORANGE) for x, y in ((9, 9), (31, 9), (9, 31), (31, 31)))
     + highlight("M16.5 10h3.5")
     + face(20, 20)
+))
+
+# ---------- paper metrics, 24: one icon per indicator, not per data source ----------
+ICONS["metric-citations"] = (24, (
+    path("M3.5 19v-6.5c0-4 2-6.6 5.8-7.6l1 2.7c-1.8.7-2.7 1.9-2.9 3.9h3.1V19z", fill=SKY)
+    + path("M13.5 19v-6.5c0-4 2-6.6 5.8-7.6l1 2.7c-1.8.7-2.7 1.9-2.9 3.9h3.1V19z", fill=SKY)
+))
+ICONS["metric-fwci"] = (24, (
+    path("M3 18a9 9 0 0 1 18 0z", fill=TINT)
+    + path("M12 18l4.2-6.4", stroke=ORANGE)
+    + circle(12, 18, 1.4, fill=NAVY, stroke="none")
+))
+ICONS["metric-percentile"] = (24, (
+    path("M8.4 13.2L6.5 21l5.5-2.8 5.5 2.8-1.9-7.8z", fill=SKY)
+    + circle(12, 9, 6, fill=ORANGE)
+    + highlight("M9.3 7.6q.8-1.5 2.3-1.9")
+))
+ICONS["metric-influential"] = (24, (
+    path(star(12, 12.6, 9.6, 4.3), fill=ORANGE)
+    + highlight("M9.6 10.4l1.2-2.4")
 ))
 
 # ---------- back to top, 24 ----------

@@ -33,7 +33,7 @@ Pull requests run the same validation without publishing. After an approved chan
 
 ## Site icons and the bright theme
 
-`scripts/generate-site-icons.py` writes the icon set to `images/icons/`. All icons use one system: a 2.5 px navy outline, fills from the PNU blue family, orange and green accents, and one display size for each role (navigation 24, section heading 32, row 40, molecule 48, tool 56). A page includes an icon as `<img alt="">` adjacent to its text label. Do not edit the SVG files by hand.
+`scripts/generate-site-icons.py` writes the icon set to `images/icons/`. All icons use one system: a 2.5 px navy outline, fills from the PNU blue family, orange and green accents, and one display size for each role (navigation 24, paper metric 24, section heading 32, row 40, molecule 48, tool 56). A page includes an icon as `<img alt="">` adjacent to its text label. Do not edit the SVG files by hand.
 
 ```bash
 python3 scripts/generate-site-icons.py          # write images/icons/
@@ -42,7 +42,9 @@ python3 scripts/generate-site-icons.py --check  # compare the files with the gen
 
 `scripts/site-chrome.mjs` adds the navigation icons, the footer mascot and the back-to-top arrow to each page at build time. `assets/site-common.css` sets the white ground, the light rules and the 8 px corner radius for all pages.
 
-The homepage selects a publication icon from the topics of the paper and a news icon from the text of the item (`publicationIcon` and `newsIcon` in `index.html`). The first rule that matches is used.
+`assets/site-icons.js` selects a publication icon from the topics of the paper and a news icon from the text of the item. The first rule that matches is used. The homepage and the Publications page load this file before the page logic, and the static renderer loads it too.
+
+Each row on the Publications page shows the indicators of the paper from `data/publication-metadata.json`, one icon for each indicator: the citation count from each source (Google Scholar first when it has a count, then OpenAlex, then Semantic Scholar), the OpenAlex FWCI, a top 1%, 5% or 10% badge from the OpenAlex citation percentile, and the number of citations that Semantic Scholar classifies as highly influential. The page shows the FWCI only when it is more than zero, the badge only for the top 10%, and the influential count only when it is more than zero. The page header counts the papers in the top 1%, 5% and 10% (cumulative) and the highly influential citations over the whole list, not the current filter. A note at the end of the list names the source of each indicator and gives the date of the metadata snapshot. The page does not call a metadata service at run time. The label groups above the list are all closed when the page opens.
 
 `People.dc.html` shows the members as cards in a grid. Each card ends with the record of that person in the publication list: the number of publications, the number as first or co-first author, and a list that opens on demand. Alumni rows show the number of publications. The page matches a person to an author by the full given name and family name in `data/publication-bibliography.json`. If the bibliography spells a name differently, add `author: 'Family, Given'` to that person in `people-data.js`.
 

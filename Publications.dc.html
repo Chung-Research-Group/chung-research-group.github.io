@@ -13,6 +13,7 @@
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
+<script src="assets/site-icons.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body id="top">
@@ -29,25 +30,39 @@ nav.nav a{font-size:19px;transition:transform .12s ease}nav.nav a:hover{transfor
 a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 
 .publication-filter-panel{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;margin:0}
-.publication-filter-group{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start;padding:8px 0 10px;border-top:1px solid color-mix(in srgb,var(--color-text) 13%,transparent)}
+.publication-filter-group{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start;padding:8px 0 10px;border-top:1px solid #dfe6ec}
 .publication-filter-group:first-child{border-top:0;padding-top:0}
 .publication-filter-heading,.publication-filter-section-heading{display:flex;align-items:center;min-width:0}
-.publication-filter-title{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:30px;padding:5px 10px 5px 14px;border:0;border-left:5px solid currentColor;text-align:left;font-family:var(--font-heading);font-size:14px;line-height:20px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;cursor:pointer}
+.publication-filter-title{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:30px;padding:5px 10px 5px 14px;border:0;border-radius:6px;text-align:left;font-family:var(--font-heading);font-size:14px;line-height:20px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;cursor:pointer}
 .publication-filter-chevron{width:12px;text-align:center;font-size:13px;line-height:1}
 .publication-filter-items{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px;padding-top:3px}
 .publication-filter-sections{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%}
-.publication-filter-section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:start;padding:5px 8px;border-left:3px solid var(--section-color);background:color-mix(in srgb,var(--section-color) 5%,transparent)}
+.publication-filter-section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:start;padding:5px 8px;border-radius:6px;background:color-mix(in srgb,var(--section-color) 6%,transparent)}
 .publication-filter-section-title{display:flex;align-items:center;gap:5px;padding:3px 6px;border:0;background:transparent;text-align:left;font-size:13px;line-height:18px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--section-color);cursor:pointer}
 .publication-filter-section-items{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
-.publication-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--color-text) 18%,transparent)}
-.publication-number{font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:30px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)}
+.publication-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:18px 0;border-top:1px solid #dfe6ec}
+.publication-number{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:30px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)}
+.publication-number img{flex:none;width:40px;height:40px}
+.publication-tag{display:inline-flex;align-items:center;gap:5px;padding:1px 6px;border:1px solid;border-radius:4px;font-size:13px;line-height:19px;letter-spacing:0.04em;font-weight:700}
 .publication-bibliography{min-width:0}
+.publication-metrics-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0}
+.publication-metric{display:inline-flex;align-items:flex-start;gap:6px;font-size:14px;line-height:24px;font-weight:700;color:color-mix(in srgb, var(--color-text) 74%, transparent)}
+.publication-metric img{flex:none;width:24px;height:24px}
+.publication-metric-text{display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
+.publication-metric-alt{padding-left:10px;border-left:1px solid #c5d2de}
+.publication-metric-summary{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 28px;margin:20px 0 0}
+.publication-metric-summary .publication-metric{font-size:16px;color:var(--color-text)}
+.publication-metric-note{font-weight:500;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
+.publication-notes{margin:28px 0 0;padding:16px 0 0;border-top:1px solid #dfe6ec}
+.publication-metric-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;line-height:24px;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
+.publication-metric-legend span{display:inline-flex;align-items:flex-start;gap:6px}
+.publication-metric-legend img{flex:none;width:24px;height:24px}
 .publication-search-tools{display:flex;align-items:center;gap:12px 16px;flex:1 1 520px;min-width:280px;flex-wrap:wrap}
 .publication-search-input{flex:1 1 280px;width:100%;max-width:440px;min-width:0}
 .publication-citation-downloads{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.publication-citation-download{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;border:1px solid var(--color-accent);font-family:var(--font-heading);font-size:14px;line-height:20px;font-weight:800;text-decoration:none;color:var(--color-accent-700);background:var(--color-bg);transition:background .12s ease,color .12s ease}
+.publication-citation-download{display:inline-flex;align-items:center;min-height:42px;padding:0 12px;border:1px solid var(--color-accent);border-radius:8px;font-family:var(--font-heading);font-size:14px;line-height:20px;font-weight:800;text-decoration:none;color:var(--color-accent-700);background:var(--color-bg);transition:background .12s ease,color .12s ease}
 .publication-citation-download:hover,.publication-citation-download:focus-visible{color:#fff;background:var(--color-accent)}
-.publication-jcr-band{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid #00396d;font-size:15px;line-height:20px;letter-spacing:.04em;font-weight:800;color:#fff;background:#00396d}
+.publication-jcr-band{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid #00396d;border-radius:4px;font-size:15px;line-height:20px;letter-spacing:.04em;font-weight:800;color:#fff;background:#00396d}
 .publication-jcr-band::before{content:"";width:7px;height:7px;background:#a9cceb}
 
 /* responsive+scale v2 */
@@ -83,6 +98,7 @@ body{zoom:0.88}
   .publication-filter-section-title{text-align:left}
   .publication-filter-section-items{justify-content:flex-start}
   .publication-row{grid-template-columns:44px minmax(0,1fr)!important;gap:0 14px}
+  .publication-metric-alt{padding-left:0;border-left:0}
 }
 a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
 </style>
@@ -107,15 +123,19 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       <div style="display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:24px">
         <div class="publication-search-tools">
           <a href="https://scholar.google.com/citations?hl=en&amp;user=q-UUrywAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" title="Google Scholar" style="display:grid;place-items:center;flex:none;width:56px;height:56px;transition:transform .12s ease" style-hover="transform:scale(1.08)"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="#4285F4" d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0z"></path></svg></a>
-          <input class="publication-search-input" aria-label="Search publications" placeholder="Search publications by title, author, journal, or label" onInput="{{ onSearch }}" style="padding:10px 14px;font-size:17px;font-family:inherit;color:var(--color-text);border:2px solid var(--color-divider);background:var(--color-bg);margin:0;outline-color:var(--color-accent)">
+          <input class="publication-search-input" aria-label="Search publications" placeholder="Search publications by title, author, journal, or label" onInput="{{ onSearch }}" style="padding:10px 14px;font-size:17px;font-family:inherit;color:var(--color-text);border:2px solid var(--color-divider);border-radius:8px;background:var(--color-bg);margin:0;outline-color:var(--color-accent)">
           <div class="publication-citation-downloads" role="group" aria-label="Download publication citations">
             <a class="publication-citation-download" href="exports/publications/publications.bib" download aria-label="Download BibTeX file of all publications">Download BibTeX</a>
             <a class="publication-citation-download" href="exports/publications/CITATION.cff" download aria-label="Download CFF file of all publications">Download CFF</a>
           </div>
         </div>
       </div>
-      <p data-publication-metadata-status style="font-size:14px;line-height:21px;margin:14px 0 0;color:color-mix(in srgb, var(--color-text) 68%, transparent)">{{ metadataStatus }}</p>
-    <p><a href="Statistics.dc.html">Lab statistics &amp; data sources →</a></p>
+      <sc-if value="{{ metricSummary.show }}" hint-placeholder-val="{{ false }}">
+        <div class="publication-metric-summary" data-publication-metric-summary>
+          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="percentile" title="Papers at or above each OpenAlex citation percentile among works of the same subfield, type, and year. The counts are cumulative: the top 10% includes the top 5% and the top 1%."><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
+          <sc-if value="{{ metricSummary.hasInfluential }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="influential" title="Citations that Semantic Scholar classifies as highly influential for the citing paper, summed over the list."><img src="images/icons/metric-influential.svg" alt="" width="24" height="24"><span class="publication-metric-text"><span>{{ metricSummary.influentialText }}</span><span class="publication-metric-note">{{ metricSummary.influentialNote }}</span></span></span></sc-if>
+        </div>
+      </sc-if>
     </header>
 
     <hr style="height:2px;border:0;margin:0;background:var(--color-divider)">
@@ -139,7 +159,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
         <p style="font-size:17px;line-height:24px;margin:14px 0 0;font-weight:700;color:var(--color-accent-700)">{{ resultCount }} {{ resultLabel }} found</p>
       </sc-if>
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-        <div style="display:grid;grid-template-columns:130px 1fr;gap:16px 48px;padding:26px 0;border-top:2px solid var(--color-text)">
+        <div style="display:grid;grid-template-columns:130px 1fr;gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec">
           <div>
             <h2 style="font-family:var(--font-heading);font-weight:800;font-size:38px;line-height:42px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent)">{{ g.year }}</h2>
             <p style="font-size:17.5px;line-height:24px;margin:6px 0 0;font-feature-settings:'tnum' 1;color:color-mix(in srgb, var(--color-text) 72%, transparent)">{{ g.count }} {{ g.paperLabel }}</p>
@@ -147,19 +167,20 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           <div>
             <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="6">
               <div class="publication-row" data-publication-no="{{ p.no }}">
-                <p class="publication-number">{{ p.dispNo }}</p>
+                <div class="publication-number"><span>{{ p.dispNo }}</span><img src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></div>
                 <div class="publication-bibliography">
                   <p style="font-family:var(--font-heading);font-weight:800;font-size:21px;line-height:29px;margin:0"><a href="{{ p.html }}" style="color:inherit;text-decoration:none" style-hover="color:var(--color-accent)">{{ p.title }}</a></p>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0">
                     <sc-if value="{{ p.jcrBand }}" hint-placeholder-val="{{ false }}"><span class="publication-jcr-band" data-publication-jcr-band data-jcr-band="{{ p.jcrBand.id }}" title="{{ p.jcrBand.title }}">JCR {{ p.jcrBand.label }}</span></sc-if>
-                    <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;gap:5px;font-size:15px;line-height:20px;letter-spacing:0.04em;font-weight:700;padding:2px 7px;border:1px solid {{ tg.c }};color:{{ tg.c }}"><span style="width:7px;height:7px;background:{{ tg.b }}"></span>{{ tg.t }}</span></sc-for>
+                    <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span class="publication-tag" style="border-color:{{ tg.c }};color:{{ tg.c }}"><span style="width:7px;height:7px;background:{{ tg.b }}"></span>{{ tg.t }}</span></sc-for>
                   </div>
                   <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)">{{ p.authors }}</p>
                   <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)"><span style="font-weight:700">{{ p.journal }}</span><span>{{ p.meta }}</span></p>
                   <sc-if value="{{ p.note }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:25px;margin:6px 0 0;font-weight:700;color:var(--color-accent-800)">{{ p.note }}</p></sc-if>
                   <sc-if value="{{ p.hasEnrichment }}" hint-placeholder-val="{{ false }}">
-                    <div data-publication-enrichment style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:8px 0 0">
-                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:20px;font-weight:700;color:color-mix(in srgb, var(--color-text) 74%, transparent)">{{ p.citeText }}</span></sc-if>
+                    <div data-publication-enrichment class="publication-metrics-row">
+                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-metric="citations"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy"><span class="publication-metric-text"><span>{{ p.citeText }}</span><sc-for list="{{ p.citeOthers }}" as="c" hint-placeholder-count="1"><span class="publication-metric-alt">{{ c.text }}</span></sc-for></span></span></sc-if>
+                      <sc-for list="{{ p.indicators }}" as="m" hint-placeholder-count="2"><span class="publication-metric" data-publication-metric="{{ m.id }}" title="{{ m.title }}"><img src="{{ m.icon }}" alt="" width="24" height="24" loading="lazy"><span>{{ m.text }}</span></span></sc-for>
                     </div>
                   </sc-if>
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;align-items:center">
@@ -175,6 +196,15 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
         <p style="font-size:18px;line-height:26px;margin:10px 0 0;color:var(--color-text)">No publications match your search.</p>
       </sc-if>
+      <div class="publication-notes">
+        <p class="publication-metric-legend" data-publication-metric-legend>
+          <span><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy">Citations by source</span>
+          <span title="Citations received divided by citations expected for works of the same subfield, type, and year. OpenAlex values are not comparable with Scopus FWCI."><img src="images/icons/metric-fwci.svg" alt="" width="24" height="24" loading="lazy">FWCI (OpenAlex), 1.0 = world average for the field and year</span>
+          <span><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24" loading="lazy">Top 1%, 5%, or 10% by citation percentile (OpenAlex)</span>
+          <span><img src="images/icons/metric-influential.svg" alt="" width="24" height="24" loading="lazy">Highly influential citations (Semantic Scholar)</span>
+        </p>
+        <p data-publication-metadata-status style="font-size:14px;line-height:21px;margin:6px 0 0;color:color-mix(in srgb, var(--color-text) 68%, transparent)">{{ metadataStatus }}</p>
+      </div>
     </section>
   </main>
 
@@ -188,7 +218,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { q: '', theme: null, openGroups: ['Computation'], openSections: [], metadata: null, metadataError: false, jcrBands: null };
+  state = { q: '', theme: null, openGroups: [], openSections: [], metadata: null, metadataError: false, jcrBands: null };
   normalizeDoi(value) {
     return String(value || '').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
   }
@@ -269,6 +299,7 @@ class Component extends DCLogic {
         .map(name => byName[name])
         .filter(Boolean);
       p.reviewClass = p.reviewTopic || '';
+      p.icon = window.MTAP_ICONS.publication(p);
     });
     const HCP = ['60', '48', '22', '19'];
     const p72 = full.find(p => p.no === '72');
@@ -306,6 +337,46 @@ class Component extends DCLogic {
       p.citeText = Number.isFinite(citationCount)
         ? ('Cited by ' + citationCount.toLocaleString('en-US') + ' \u00b7 ' + citationSource)
         : '';
+      // Every other source that reports a count follows the preferred one.
+      const formatCount = (value) => value.toLocaleString('en-US');
+      p.citeOthers = [
+        ['Google Scholar', hasGoogleScholarCount, googleScholarCount],
+        ['OpenAlex', hasOpenAlexCount, openAlexCount],
+        ['Semantic Scholar', hasSemanticScholarCount, semanticScholarCount]
+      ].filter(([source, available]) => available && source !== citationSource)
+        .map(([source, , value]) => ({ text: formatCount(value) + ' \u00b7 ' + source }));
+      // Normalized indicators come from the same snapshot; a value of zero for
+      // an uncited paper carries no information and is left out.
+      const fwci = enrichment?.openAlex?.fwci;
+      const citationPercentile = enrichment?.openAlex?.citationPercentile;
+      const influentialCount = enrichment?.semanticScholar?.influentialCitationCount;
+      const percentileBand = !Number.isFinite(citationPercentile) ? 0
+        : (citationPercentile >= 0.99 ? 1 : (citationPercentile >= 0.95 ? 5 : (citationPercentile >= 0.9 ? 10 : 0)));
+      p.indicators = [];
+      if (Number.isFinite(fwci) && fwci > 0) {
+        p.indicators.push({
+          id: 'fwci',
+          icon: 'images/icons/metric-fwci.svg',
+          text: 'FWCI ' + fwci.toFixed(2),
+          title: 'Field-weighted citation impact from OpenAlex: citations received divided by citations expected for works of the same subfield, type, and year. 1.0 is the world average. Not comparable with Scopus FWCI.'
+        });
+      }
+      if (percentileBand) {
+        p.indicators.push({
+          id: 'percentile',
+          icon: 'images/icons/metric-percentile.svg',
+          text: 'Top ' + percentileBand + '% cited',
+          title: 'OpenAlex citation percentile ' + (citationPercentile * 100).toFixed(1) + ' among works of the same subfield, type, and year.'
+        });
+      }
+      if (Number.isFinite(influentialCount) && influentialCount > 0) {
+        p.indicators.push({
+          id: 'influential',
+          icon: 'images/icons/metric-influential.svg',
+          text: formatCount(influentialCount) + ' highly influential',
+          title: 'Citations that Semantic Scholar classifies as highly influential for the citing paper.'
+        });
+      }
       p.metadataSearch = [...(enrichment?.fields || []), ...(enrichment?.keywords || [])].join(' ');
       p.hasEnrichment = !!p.citeText;
       const jcrBandId = jcrBandsByDoi[this.normalizeDoi(p.doi)];
@@ -351,6 +422,29 @@ class Component extends DCLogic {
       g.items.push(p);
     });
     groups.forEach(g => { g.count = g.items.length; g.paperLabel = g.count === 1 ? 'paper' : 'papers'; });
+    // Page summary of the two badge indicators, over the whole list rather
+    // than the current filter. Percentile counts are cumulative.
+    const percentiles = full
+      .map(p => p.enrichment?.openAlex?.citationPercentile)
+      .filter(Number.isFinite);
+    const influentialCounts = full
+      .map(p => p.enrichment?.semanticScholar?.influentialCitationCount)
+      .filter(value => Number.isFinite(value) && value > 0);
+    const influentialTotal = influentialCounts.reduce((sum, value) => sum + value, 0);
+    const paperWord = (count) => (count === 1 ? 'paper' : 'papers');
+    const metricSummary = {
+      hasBands: percentiles.length > 0,
+      bands: [[1, 0.99], [5, 0.95], [10, 0.9]].map(([band, threshold]) => ({
+        text: 'Top ' + band + '% \u00d7 ' + percentiles.filter(value => value >= threshold).length
+      })),
+      bandNote: 'papers, cumulative \u00b7 OpenAlex citation percentile',
+      hasInfluential: influentialTotal > 0,
+      influentialText: influentialTotal.toLocaleString('en-US') + ' highly influential '
+        + (influentialTotal === 1 ? 'citation' : 'citations') + ' in '
+        + influentialCounts.length + ' ' + paperWord(influentialCounts.length),
+      influentialNote: 'Semantic Scholar'
+    };
+    metricSummary.show = metricSummary.hasBands || metricSummary.hasInfluential;
     let metadataStatus = 'Research metadata is temporarily unavailable; publication records remain accessible.';
     if (metadata?.snapshotUpdatedAt) {
       const date = new Date(metadata.snapshotUpdatedAt);
@@ -390,7 +484,7 @@ class Component extends DCLogic {
         click: () => this.setState({ theme: activeTheme === key ? null : key })
       };
     }).sort(sortByCount);
-    const openGroups = Array.isArray(this.state.openGroups) ? this.state.openGroups : ['Computation'];
+    const openGroups = Array.isArray(this.state.openGroups) ? this.state.openGroups : [];
     const openSections = Array.isArray(this.state.openSections) ? this.state.openSections : [];
     const themeGroups = themeDefs.map(group => {
       const allItems = themeTotals.filter(t => t.group === group.title).sort(sortByCount);
@@ -425,6 +519,7 @@ class Component extends DCLogic {
       return { ...base, items: allItems, hasSections: false, sections: [] };
     });
     return {
+      metricSummary,
       metadataStatus,
       hcpCount: HCP.length,
       onSearch: (e) => this.setState({ q: e.target.value }),
