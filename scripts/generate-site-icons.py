@@ -7,7 +7,7 @@ orange and green as small accents, and one white highlight mark. Each role has
 exactly one display size:
 
     nav 24 · section heading 32 · row (topic, news) 40 · mascot 40
-    molecule 48 · tool card 56 · back-to-top arrow 24
+    molecule 48 · tool card 56 · back-to-top arrow 24 · paper metric 24
 
 Faces appear only on the mascot and the three gas molecules. The icons are
 decorative: pages include them as <img alt=""> beside a text label.
@@ -355,6 +355,26 @@ ICONS["mascot"] = (40, (
     + "".join(circle(x, y, 4, fill=ORANGE) for x, y in ((9, 9), (31, 9), (9, 31), (31, 31)))
     + highlight("M16.5 10h3.5")
     + face(20, 20)
+))
+
+# ---------- paper metrics, 24: one icon per indicator, not per data source ----------
+ICONS["metric-citations"] = (24, (
+    path("M3.5 19v-6.5c0-4 2-6.6 5.8-7.6l1 2.7c-1.8.7-2.7 1.9-2.9 3.9h3.1V19z", fill=SKY)
+    + path("M13.5 19v-6.5c0-4 2-6.6 5.8-7.6l1 2.7c-1.8.7-2.7 1.9-2.9 3.9h3.1V19z", fill=SKY)
+))
+ICONS["metric-fwci"] = (24, (
+    path("M3 18a9 9 0 0 1 18 0z", fill=TINT)
+    + path("M12 18l4.2-6.4", stroke=ORANGE)
+    + circle(12, 18, 1.4, fill=NAVY, stroke="none")
+))
+ICONS["metric-percentile"] = (24, (
+    path("M8.4 13.2L6.5 21l5.5-2.8 5.5 2.8-1.9-7.8z", fill=SKY)
+    + circle(12, 9, 6, fill=ORANGE)
+    + highlight("M9.3 7.6q.8-1.5 2.3-1.9")
+))
+ICONS["metric-influential"] = (24, (
+    path(star(12, 12.6, 9.6, 4.3), fill=ORANGE)
+    + highlight("M9.6 10.4l1.2-2.4")
 ))
 
 # ---------- back to top, 24 ----------

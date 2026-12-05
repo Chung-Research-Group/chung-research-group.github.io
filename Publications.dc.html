@@ -45,6 +45,15 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-number img{flex:none;width:40px;height:40px}
 .publication-tag{display:inline-flex;align-items:center;gap:5px;padding:1px 6px;border:1px solid;border-radius:4px;font-size:13px;line-height:19px;letter-spacing:0.04em;font-weight:700}
 .publication-bibliography{min-width:0}
+.publication-metrics-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0}
+.publication-metric{display:inline-flex;align-items:flex-start;gap:6px;font-size:14px;line-height:24px;font-weight:700;color:color-mix(in srgb, var(--color-text) 74%, transparent)}
+.publication-metric img{flex:none;width:24px;height:24px}
+.publication-metric-text{display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
+.publication-metric-alt{padding-left:10px;border-left:1px solid #c5d2de}
+.publication-notes{margin:28px 0 0;padding:16px 0 0;border-top:1px solid #dfe6ec}
+.publication-metric-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;line-height:24px;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
+.publication-metric-legend span{display:inline-flex;align-items:flex-start;gap:6px}
+.publication-metric-legend img{flex:none;width:24px;height:24px}
 .publication-search-tools{display:flex;align-items:center;gap:12px 16px;flex:1 1 520px;min-width:280px;flex-wrap:wrap}
 .publication-search-input{flex:1 1 280px;width:100%;max-width:440px;min-width:0}
 .publication-citation-downloads{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -86,6 +95,7 @@ body{zoom:0.88}
   .publication-filter-section-title{text-align:left}
   .publication-filter-section-items{justify-content:flex-start}
   .publication-row{grid-template-columns:44px minmax(0,1fr)!important;gap:0 14px}
+  .publication-metric-alt{padding-left:0;border-left:0}
 }
 a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
 </style>
@@ -117,8 +127,6 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           </div>
         </div>
       </div>
-      <p data-publication-metadata-status style="font-size:14px;line-height:21px;margin:14px 0 0;color:color-mix(in srgb, var(--color-text) 68%, transparent)">{{ metadataStatus }}</p>
-    <p><a href="Statistics.dc.html">Lab statistics &amp; data sources →</a></p>
     </header>
 
     <hr style="height:2px;border:0;margin:0;background:var(--color-divider)">
@@ -161,8 +169,9 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
                   <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)"><span style="font-weight:700">{{ p.journal }}</span><span>{{ p.meta }}</span></p>
                   <sc-if value="{{ p.note }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:25px;margin:6px 0 0;font-weight:700;color:var(--color-accent-800)">{{ p.note }}</p></sc-if>
                   <sc-if value="{{ p.hasEnrichment }}" hint-placeholder-val="{{ false }}">
-                    <div data-publication-enrichment style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:8px 0 0">
-                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:20px;font-weight:700;color:color-mix(in srgb, var(--color-text) 74%, transparent)">{{ p.citeText }}</span></sc-if>
+                    <div data-publication-enrichment class="publication-metrics-row">
+                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-metric="citations"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy"><span class="publication-metric-text"><span>{{ p.citeText }}</span><sc-for list="{{ p.citeOthers }}" as="c" hint-placeholder-count="1"><span class="publication-metric-alt">{{ c.text }}</span></sc-for></span></span></sc-if>
+                      <sc-for list="{{ p.indicators }}" as="m" hint-placeholder-count="2"><span class="publication-metric" data-publication-metric="{{ m.id }}" title="{{ m.title }}"><img src="{{ m.icon }}" alt="" width="24" height="24" loading="lazy"><span>{{ m.text }}</span></span></sc-for>
                     </div>
                   </sc-if>
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;align-items:center">
@@ -178,6 +187,15 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
         <p style="font-size:18px;line-height:26px;margin:10px 0 0;color:var(--color-text)">No publications match your search.</p>
       </sc-if>
+      <div class="publication-notes">
+        <p class="publication-metric-legend" data-publication-metric-legend>
+          <span><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy">Citations by source</span>
+          <span title="Citations received divided by citations expected for works of the same subfield, type, and year. OpenAlex values are not comparable with Scopus FWCI."><img src="images/icons/metric-fwci.svg" alt="" width="24" height="24" loading="lazy">FWCI (OpenAlex), 1.0 = world average for the field and year</span>
+          <span><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24" loading="lazy">Top 1%, 5%, or 10% by citation percentile (OpenAlex)</span>
+          <span><img src="images/icons/metric-influential.svg" alt="" width="24" height="24" loading="lazy">Highly influential citations (Semantic Scholar)</span>
+        </p>
+        <p data-publication-metadata-status style="font-size:14px;line-height:21px;margin:6px 0 0;color:color-mix(in srgb, var(--color-text) 68%, transparent)">{{ metadataStatus }}</p>
+      </div>
     </section>
   </main>
 
@@ -191,7 +209,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { q: '', theme: null, openGroups: ['Computation'], openSections: [], metadata: null, metadataError: false, jcrBands: null };
+  state = { q: '', theme: null, openGroups: [], openSections: [], metadata: null, metadataError: false, jcrBands: null };
   normalizeDoi(value) {
     return String(value || '').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
   }
@@ -310,6 +328,46 @@ class Component extends DCLogic {
       p.citeText = Number.isFinite(citationCount)
         ? ('Cited by ' + citationCount.toLocaleString('en-US') + ' \u00b7 ' + citationSource)
         : '';
+      // Every other source that reports a count follows the preferred one.
+      const formatCount = (value) => value.toLocaleString('en-US');
+      p.citeOthers = [
+        ['Google Scholar', hasGoogleScholarCount, googleScholarCount],
+        ['OpenAlex', hasOpenAlexCount, openAlexCount],
+        ['Semantic Scholar', hasSemanticScholarCount, semanticScholarCount]
+      ].filter(([source, available]) => available && source !== citationSource)
+        .map(([source, , value]) => ({ text: formatCount(value) + ' \u00b7 ' + source }));
+      // Normalized indicators come from the same snapshot; a value of zero for
+      // an uncited paper carries no information and is left out.
+      const fwci = enrichment?.openAlex?.fwci;
+      const citationPercentile = enrichment?.openAlex?.citationPercentile;
+      const influentialCount = enrichment?.semanticScholar?.influentialCitationCount;
+      const percentileBand = !Number.isFinite(citationPercentile) ? 0
+        : (citationPercentile >= 0.99 ? 1 : (citationPercentile >= 0.95 ? 5 : (citationPercentile >= 0.9 ? 10 : 0)));
+      p.indicators = [];
+      if (Number.isFinite(fwci) && fwci > 0) {
+        p.indicators.push({
+          id: 'fwci',
+          icon: 'images/icons/metric-fwci.svg',
+          text: 'FWCI ' + fwci.toFixed(2),
+          title: 'Field-weighted citation impact from OpenAlex: citations received divided by citations expected for works of the same subfield, type, and year. 1.0 is the world average. Not comparable with Scopus FWCI.'
+        });
+      }
+      if (percentileBand) {
+        p.indicators.push({
+          id: 'percentile',
+          icon: 'images/icons/metric-percentile.svg',
+          text: 'Top ' + percentileBand + '% cited',
+          title: 'OpenAlex citation percentile ' + (citationPercentile * 100).toFixed(1) + ' among works of the same subfield, type, and year.'
+        });
+      }
+      if (Number.isFinite(influentialCount) && influentialCount > 0) {
+        p.indicators.push({
+          id: 'influential',
+          icon: 'images/icons/metric-influential.svg',
+          text: formatCount(influentialCount) + ' highly influential',
+          title: 'Citations that Semantic Scholar classifies as highly influential for the citing paper.'
+        });
+      }
       p.metadataSearch = [...(enrichment?.fields || []), ...(enrichment?.keywords || [])].join(' ');
       p.hasEnrichment = !!p.citeText;
       const jcrBandId = jcrBandsByDoi[this.normalizeDoi(p.doi)];
@@ -394,7 +452,7 @@ class Component extends DCLogic {
         click: () => this.setState({ theme: activeTheme === key ? null : key })
       };
     }).sort(sortByCount);
-    const openGroups = Array.isArray(this.state.openGroups) ? this.state.openGroups : ['Computation'];
+    const openGroups = Array.isArray(this.state.openGroups) ? this.state.openGroups : [];
     const openSections = Array.isArray(this.state.openSections) ? this.state.openSections : [];
     const themeGroups = themeDefs.map(group => {
       const allItems = themeTotals.filter(t => t.group === group.title).sort(sortByCount);

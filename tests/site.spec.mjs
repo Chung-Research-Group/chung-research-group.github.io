@@ -682,9 +682,12 @@ test('publication topic filters and search work', async ({ page, request }) => {
   const applicationGroup = page.locator('[data-filter-group="Applications"]');
   const reviewGroup = page.locator('[data-filter-group="Review"]');
 
-  // Only the first major category is expanded initially.
-  await expect(page.getByText(/^Machine Learning\s*×/).first()).toBeVisible();
+  // Every major category starts collapsed, so the list opens on the papers.
+  await expect(page.locator('.publication-filter-group button[aria-expanded="true"]')).toHaveCount(0);
+  await expect(page.locator('.publication-filter-items > button')).toHaveCount(0);
+  await expect(page.getByText(/^Machine Learning\s*×/)).toHaveCount(0);
   await expect(page.getByText(/^Reticular Materials\s*×/)).toHaveCount(0);
+  await computationGroup.getByRole('button', { name: 'Expand Computation' }).click();
   const computationLabels = computationGroup.locator('.publication-filter-items > button');
   await expect(computationLabels.first()).toContainText('Grand Canonical Monte Carlo × 27');
 
@@ -1660,4 +1663,66 @@ test('publication rows carry a decorative topic icon in the number column', asyn
   await first.scrollIntoViewIfNeeded();
   await expect.poll(() => first.locator('.publication-number img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect(first.locator('.publication-number > span')).toHaveText(feed[0].no);
+});
+
+test('publication rows show every citation source and the normalized indicators with metric icons', async ({ page }) => {
+  await page.route('**/data/publication-metadata.json*', route => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify({ schemaVersion: 3, snapshotUpdatedAt: '2026-09-07T00:00:00Z',
+      publications: {
+        '10.1002/ijch.70028': {
+          openAlex: { citationCount: 1240, fwci: 4.346, citationPercentile: 0.962 },
+          semanticScholar: { citationCount: 1017, influentialCitationCount: 3 },
+          fields: [], keywords: []
+        },
+        '10.1063/5.0307954': {
+          googleScholar: { citationCount: 12 },
+          openAlex: { citationCount: 9, fwci: 0.5, citationPercentile: 0.4 },
+          semanticScholar: { citationCount: 8, influentialCitationCount: 0 },
+          fields: [], keywords: []
+        },
+        '10.1021/jacs.5c10126': {
+          openAlex: { citationCount: 0, fwci: 0, citationPercentile: 0 },
+          fields: [], keywords: []
+        }
+      } })
+  }));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/Publications.dc.html', { waitUntil: 'load' });
+  const metrics = (no) => page.locator(`[data-publication-no="${no}"] [data-publication-enrichment] .publication-metric`);
+  const kinds = (no) => metrics(no).evaluateAll(chips => chips.map(chip => [
+    chip.dataset.publicationMetric,
+    chip.querySelector('img').getAttribute('src'),
+    chip.querySelector('img').getAttribute('alt'),
+    chip.textContent.replace(/\s+/g, ' ').trim()
+  ]));
+
+  await expect(metrics('72')).toHaveCount(4);
+  expect(await kinds('72')).toEqual([
+    ['citations', 'images/icons/metric-citations.svg', '', 'Cited by 1,240 · OpenAlex1,017 · Semantic Scholar'],
+    ['fwci', 'images/icons/metric-fwci.svg', '', 'FWCI 4.35'],
+    ['percentile', 'images/icons/metric-percentile.svg', '', 'Top 5% cited'],
+    ['influential', 'images/icons/metric-influential.svg', '', '3 highly influential']
+  ]);
+  await expect(page.locator('[data-publication-no="72"] .publication-metric-alt')).toHaveText(['1,017 · Semantic Scholar']);
+  await expect(page.locator('[data-publication-no="72"] [data-publication-metric="percentile"]')).toHaveAttribute('title', /OpenAlex citation percentile 96\.2/);
+
+  // Google Scholar leads when it has a count; a value below the top decile and
+  // a zero influential count add no badge.
+  await expect(metrics('71')).toHaveCount(2);
+  await expect(page.locator('[data-publication-no="71"] .publication-metric-text > span')).toHaveText(['Cited by 12 · Google Scholar', '9 · OpenAlex', '8 · Semantic Scholar']);
+  await expect(page.locator('[data-publication-no="71"] [data-publication-metric="fwci"]')).toHaveText('FWCI 0.50');
+
+  // An uncited paper keeps its count and shows no normalized indicator.
+  await expect(metrics('63')).toHaveCount(1);
+  await expect(metrics('63')).toHaveText('Cited by 0 · OpenAlex');
+
+  const legend = page.locator('[data-publication-metric-legend] img');
+  await expect(legend).toHaveCount(4);
+  const chip = metrics('72').nth(1).locator('img');
+  await chip.scrollIntoViewIfNeeded();
+  await expect.poll(() => chip.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
