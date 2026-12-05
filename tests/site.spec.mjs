@@ -1829,7 +1829,7 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('homepage ends with one Group Activities photo for each year, oldest first', async ({ page }) => {
+test('homepage ends with one Group Activities photo for each year, newest first', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/index.html', { waitUntil: 'load' });
   const section = page.locator('[data-screen-label="Group activities"]');
@@ -1841,10 +1841,11 @@ test('homepage ends with one Group Activities photo for each year, oldest first'
 
   const photos = section.locator('[data-home-activity]');
   const years = await photos.evaluateAll(figures => figures.map(figure => figure.dataset.homeActivity));
-  expect(years).toEqual(['2025', '2026']);
+  expect(years).toEqual(['2026', '2025']);
+  expect([...years].sort().reverse()).toEqual(years);
   expect(new Set(years).size).toBe(years.length);
   await expect(photos.locator('figcaption strong')).toHaveText(years);
-  await expect(photos.locator('figcaption span')).toHaveText(['KIChE Fall Meeting · Jeju', 'Master\'s defense']);
+  await expect(photos.locator('figcaption span')).toHaveText(['Master\'s defense', 'KIChE Fall Meeting · Jeju']);
   for (const alt of await photos.locator('img').evaluateAll(images => images.map(image => image.getAttribute('alt')))) {
     expect(alt).toMatch(/group members/);
   }
