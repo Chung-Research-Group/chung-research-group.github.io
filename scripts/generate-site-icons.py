@@ -148,7 +148,7 @@ ICONS["section-news"] = (32, (
     + highlight("M18.5 10.8l-4 2.2")
 ))
 
-ICONS["section-life"] = (32, (
+ICONS["section-activities"] = (32, (
     path("M11.5 9.5l2-3.5h5l2 3.5", fill=TINT)
     + rect(4, 9.5, 24, 16.5, rx="3.5", fill=SKY)
     + circle(16, 17.5, 5, fill=WHITE)

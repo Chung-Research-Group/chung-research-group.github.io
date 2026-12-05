@@ -1827,17 +1827,17 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('homepage ends with a Daily Life photo that links to the group', async ({ page }) => {
+test('homepage ends with a Group Activities photo that links to the group', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/index.html', { waitUntil: 'load' });
-  const section = page.locator('[data-screen-label="Daily life"]');
-  await expect(section.getByRole('heading', { name: 'Daily Life' })).toBeVisible();
-  await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-life.svg');
+  const section = page.locator('[data-screen-label="Group activities"]');
+  await expect(section.getByRole('heading', { name: 'Group Activities' })).toBeVisible();
+  await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-activities.svg');
   await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
   // It is the last section of the page, after News.
-  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Daily life']);
+  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Group activities']);
 
-  const photos = section.locator('[data-home-life]');
+  const photos = section.locator('[data-home-activity]');
   await expect(photos).toHaveCount(1);
   const image = photos.first().locator('img');
   await expect(image).toHaveAttribute('alt', /group members/);
