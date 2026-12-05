@@ -1825,6 +1825,25 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(counts.every(text => /^\d+ items?$/.test(text))).toBe(true);
   expect(counts.reduce((sum, text) => sum + parseInt(text, 10), 0)).toBe(total);
 
+  // The longest month name stays on one line, with room to spare for other fonts.
+  const dates = await page.locator('.news-date').evaluateAll(elements => elements.map(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const style = getComputedStyle(element);
+    return {
+      text: element.textContent.trim(),
+      lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+      slack: element.getBoundingClientRect().width - range.getBoundingClientRect().width,
+      nowrap: style.whiteSpace
+    };
+  }));
+  expect(dates.some(date => date.text === 'September')).toBe(true);
+  for (const date of dates) {
+    expect(date.lines).toBe(1);
+    expect(date.nowrap).toBe('nowrap');
+    expect(date.slack).toBeGreaterThan(12);
+  }
+
   const award = page.locator('.news-icon:has(img[src$="news-award.svg"])').first();
   await award.scrollIntoViewIfNeeded();
   await expect.poll(() => award.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
