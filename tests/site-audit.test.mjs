@@ -334,7 +334,12 @@ test('the New mark lasts six months from the date an item was added', async () =
   const items = [{ name: 'PACMAN' }, { name: 'CMoNet' }, { name: 'AIM' }, { name: 'IsoMPD' }];
   assert.deepEqual(
     JSON.parse(JSON.stringify(marks.mark(items, at('2026-12-06T00:00:00Z')))),
-    [{ name: 'CMoNet', isNew: true }, { name: 'IsoMPD', isNew: true }, { name: 'PACMAN', isNew: false }, { name: 'AIM', isNew: false }]
+    [{ name: 'IsoMPD', isNew: true }, { name: 'CMoNet', isNew: true }, { name: 'PACMAN', isNew: false }, { name: 'AIM', isNew: false }]
+  );
+  // New items follow the order of the list in the file, not the order given.
+  assert.deepEqual(
+    Array.from(marks.mark([{ name: 'CMoNet' }, { name: 'IsoMPD' }, { name: 'RASPA3-MBX' }], at('2026-12-06T00:00:00Z')), item => item.name),
+    ['RASPA3-MBX', 'IsoMPD', 'CMoNet']
   );
   assert.deepEqual(
     JSON.parse(JSON.stringify(marks.mark(items, at('2027-06-05T00:00:00Z')))).map(item => [item.name, item.isNew]),
