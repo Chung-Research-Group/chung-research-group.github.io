@@ -1549,6 +1549,16 @@ test('homepage icons load as decoration and software tiles describe themselves o
   await expect(page.locator('nav.nav a img')).toHaveCount(5);
   await expect(page.locator('[data-home-publication] img.home-row-icon')).toHaveCount(3);
   await expect(page.locator('[data-home-news] img.home-row-icon')).toHaveCount(3);
+  // Each row icon names its meaning on hover, tap or pointer focus.
+  const homeTips = await page.locator('[data-home-publication] .home-row-tip, [data-home-news] .home-row-tip').evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  expect(homeTips).toHaveLength(6);
+  for (const tip of homeTips.slice(0, 3)) expect(tip).toMatch(/ paper$| article$/);
+  for (const tip of homeTips.slice(3)) expect(tip).toMatch(/ news$|^Media and announcements$/);
+  const homeTip = page.locator('[data-home-news] .home-row-tip').first();
+  await homeTip.scrollIntoViewIfNeeded();
+  await homeTip.hover();
+  expect(await homeTip.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify(homeTips[3]));
+  await page.mouse.move(0, 0);
   await expect(page.locator('footer img[src="images/icons/mascot.svg"]')).toHaveCount(1);
   await page.evaluate(async () => {
     for (let y = 0; y <= document.documentElement.scrollHeight; y += 400) {
@@ -1666,11 +1676,13 @@ test('publication rows carry a decorative topic icon in the number column', asyn
 
   // The icon says what it stands for on hover, tap or pointer focus.
   const reviewIcon = page.locator(`[data-publication-no="${review.no}"] .publication-number-icon`);
-  await expect(reviewIcon).toHaveAttribute('data-tip', 'Icon: review article. It shows the main topic of the paper, chosen from its labels.');
+  await expect(reviewIcon).toHaveAttribute('data-tip', 'Review article');
   await expect(reviewIcon).toHaveAttribute('tabindex', '-1');
   await reviewIcon.scrollIntoViewIfNeeded();
   await reviewIcon.hover();
-  expect(await reviewIcon.evaluate(element => getComputedStyle(element, '::after').content)).toContain('Icon: review article.');
+  expect(await reviewIcon.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Review article"');
+  const battery = feed.find(publication => (publication.topics || []).includes('Secondary Battery'));
+  await expect(page.locator(`[data-publication-no="${battery.no}"] .publication-number-icon`)).toHaveAttribute('data-tip', 'Battery and electrochemistry paper');
 });
 
 test('publication rows show every citation source and the normalized indicators with metric icons', async ({ page }) => {
@@ -1787,7 +1799,12 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   for (const [source, alt, tip, tabindex] of icons) {
     expect(source).toMatch(/^images\/icons\/news-(award|people|media|paper)\.svg$/);
     expect(alt).toBe('');
-    expect(tip).toMatch(/^Icon: [a-z ]+\. It shows the kind of news, chosen from the text of the item\.$/);
+    expect(tip).toBe({
+      'images/icons/news-award.svg': 'Award news',
+      'images/icons/news-people.svg': 'Group member news',
+      'images/icons/news-media.svg': 'Media and announcements',
+      'images/icons/news-paper.svg': 'New paper news'
+    }[source]);
     expect(tabindex).toBe('-1');
   }
   expect(new Set(icons.map(([source]) => source)).size).toBeGreaterThan(2);
@@ -1802,10 +1819,10 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   await expect.poll(() => award.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
   await award.hover();
-  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toContain('Icon: award or fellowship.');
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await award.click();
-  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toContain('Icon: award or fellowship.');
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

@@ -168,11 +168,16 @@ test('every referenced site icon is shipped, every shipped icon is used, and eac
   assert.equal(icons.news({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'images/icons/news-award.svg');
   assert.equal(icons.news({ parts: [{ t: 'A paper was published online.' }] }), 'images/icons/news-paper.svg');
   assert.equal(icons.news({}), 'images/icons/news-media.svg');
-  assert.equal(icons.publicationTip({ topics: ['Machine Learning'] }), 'Icon: machine learning. It shows the main topic of the paper, chosen from its labels.');
-  assert.equal(icons.newsTip({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'Icon: award or fellowship. It shows the kind of news, chosen from the text of the item.');
+  // Each icon names one concrete meaning, such as a battery paper or award news.
+  assert.equal(icons.publicationTip({ topics: ['Machine Learning', 'Secondary Battery'] }), 'Battery and electrochemistry paper');
+  assert.equal(icons.publicationTip({ topics: ['Machine Learning'] }), 'Machine learning paper');
+  assert.equal(icons.publicationTip({}), 'Molecular simulation and theory paper');
+  assert.equal(icons.newsTip({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'Award news');
+  assert.equal(icons.newsTip({ parts: [{ t: 'A paper was published online.' }] }), 'New paper news');
+  assert.equal(icons.newsTip({}), 'Media and announcements');
   // Every icon the rules can return has a meaning to show.
   for (const match of iconRules.matchAll(/\['(images\/icons\/[a-z0-9-]+\.svg)', \//g)) {
-    assert.match(iconRules, new RegExp("'" + match[1].replace(/[.\/]/g, '\\$&') + "': '[a-z, ]+'"), match[1]);
+    assert.match(iconRules, new RegExp("'" + match[1].replace(/[.\/]/g, '\\$&') + "': '[A-Z][a-z ]+'"), match[1]);
   }
   for (const file of requiredPages) {
     const html = sharedChrome(await readFile(new URL('../' + file, import.meta.url), 'utf8'), file);

@@ -29,12 +29,16 @@ a[aria-label="Back to top"]{border-radius:8px}
 @media(max-width:1099px){nav.nav a:not(.btn-primary) img{display:none}}
 
 /* Explanation on hover, tap or focus. The text is in data-tip. Up to 1300 px wide the box
-   takes the width of the nearest positioned ancestor, so it cannot leave the viewport. */
+   starts at the left edge of the nearest positioned ancestor and is no wider than it, so it
+   cannot leave the viewport. */
 .site-tip{position:relative;cursor:help}
 .site-tip:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:4px}
 .site-tip:hover::after,.site-tip:focus::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);z-index:40;width:max-content;max-width:380px;padding:10px 12px;border-radius:8px;background:#0b2a4a;color:#fff;font-family:var(--font-body);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;text-align:left;white-space:normal;box-shadow:0 6px 18px rgba(0,32,80,.25);pointer-events:none}
 @media(hover:none){.site-tip{cursor:pointer}}
 @media(max-width:1300px){
   .site-tip{position:static}
-  .site-tip:hover::after,.site-tip:focus::after{right:0;width:auto;max-width:520px}
+  .site-tip:hover::after,.site-tip:focus::after{max-width:min(100%,520px)}
+  /* A short explanation on an element at the left edge of the page stays on that element. */
+  .site-tip.site-tip-self{position:relative}
+  .site-tip.site-tip-self:hover::after,.site-tip.site-tip-self:focus::after{max-width:min(300px,78vw)}
 }

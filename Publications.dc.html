@@ -54,8 +54,15 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-metric-summary .publication-metric{font-size:16px;color:var(--color-text)}
 .publication-metric-note{font-weight:500;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
 .publication-number-icon{display:block;line-height:0}
+/* The icon explanation sits in the space above the row, clear of the paper number. */
+@media (min-width:1301px){
+  .publication-number{position:relative}
+  .publication-number-icon.site-tip{position:static}
+  .publication-number-icon.site-tip:hover::after,.publication-number-icon.site-tip:focus::after{bottom:calc(100% + 4px)}
+}
 @media (max-width:1300px){
   .publication-row,.publication-metrics-row,.publication-metric-summary,.publication-metric-legend{position:relative}
+  .publication-number-icon.site-tip:hover::after,.publication-number-icon.site-tip:focus::after{bottom:calc(100% - 12px)}
 }
 .publication-notes{margin:28px 0 0;padding:16px 0 0;border-top:1px solid #dfe6ec}
 .publication-metric-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;line-height:24px;color:color-mix(in srgb, var(--color-text) 68%, transparent)}

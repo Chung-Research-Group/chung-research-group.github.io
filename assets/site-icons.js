@@ -18,17 +18,17 @@
   ];
   // What each icon stands for, shown when a reader points at, taps or focuses it.
   const meanings = {
-    'images/icons/topic-review.svg': 'review article',
-    'images/icons/topic-energy.svg': 'energy storage and electrochemistry',
-    'images/icons/topic-machine-learning.svg': 'machine learning',
-    'images/icons/topic-data.svg': 'data and research infrastructure',
-    'images/icons/topic-reaction.svg': 'reaction and catalysis',
-    'images/icons/topic-adsorption.svg': 'adsorption, separation and storage',
-    'images/icons/topic-simulation.svg': 'molecular simulation and theory',
-    'images/icons/news-award.svg': 'award or fellowship',
-    'images/icons/news-people.svg': 'group members',
-    'images/icons/news-media.svg': 'media and announcements',
-    'images/icons/news-paper.svg': 'new publication'
+    'images/icons/topic-review.svg': 'Review article',
+    'images/icons/topic-energy.svg': 'Battery and electrochemistry paper',
+    'images/icons/topic-machine-learning.svg': 'Machine learning paper',
+    'images/icons/topic-data.svg': 'Data curation and infrastructure paper',
+    'images/icons/topic-reaction.svg': 'Reaction and catalysis paper',
+    'images/icons/topic-adsorption.svg': 'Adsorption and separation paper',
+    'images/icons/topic-simulation.svg': 'Molecular simulation and theory paper',
+    'images/icons/news-award.svg': 'Award news',
+    'images/icons/news-people.svg': 'Group member news',
+    'images/icons/news-media.svg': 'Media and announcements',
+    'images/icons/news-paper.svg': 'New paper news'
   };
   const first = (rules, text, fallback) => (rules.find(([, pattern]) => pattern.test(text)) || [fallback])[0];
   root.MTAP_ICONS = {
@@ -39,10 +39,10 @@
       return first(newsRules, ((item && item.parts) || []).map(part => part.t).join(''), 'images/icons/news-media.svg');
     },
     publicationTip(publication) {
-      return 'Icon: ' + meanings[this.publication(publication)] + '. It shows the main topic of the paper, chosen from its labels.';
+      return meanings[this.publication(publication)];
     },
     newsTip(item) {
-      return 'Icon: ' + meanings[this.news(item)] + '. It shows the kind of news, chosen from the text of the item.';
+      return meanings[this.news(item)];
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
