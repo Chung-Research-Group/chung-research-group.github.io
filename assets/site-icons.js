@@ -18,17 +18,17 @@
   ];
   // What each icon stands for, shown when a reader points at, taps or focuses it.
   const meanings = {
-    'images/icons/topic-review.svg': 'Review article',
-    'images/icons/topic-energy.svg': 'Battery and electrochemistry paper',
-    'images/icons/topic-machine-learning.svg': 'Machine learning paper',
-    'images/icons/topic-data.svg': 'Data curation and infrastructure paper',
-    'images/icons/topic-reaction.svg': 'Reaction and catalysis paper',
-    'images/icons/topic-adsorption.svg': 'Adsorption and separation paper',
-    'images/icons/topic-simulation.svg': 'Molecular simulation and theory paper',
-    'images/icons/news-award.svg': 'Award news',
-    'images/icons/news-people.svg': 'Group member news',
+    'images/icons/topic-review.svg': 'Review',
+    'images/icons/topic-energy.svg': 'Battery and electrochemistry',
+    'images/icons/topic-machine-learning.svg': 'Machine learning',
+    'images/icons/topic-data.svg': 'Data curation and infrastructure',
+    'images/icons/topic-reaction.svg': 'Reaction and catalysis',
+    'images/icons/topic-adsorption.svg': 'Adsorption and separation',
+    'images/icons/topic-simulation.svg': 'Molecular simulation and theory',
+    'images/icons/news-award.svg': 'Award',
+    'images/icons/news-people.svg': 'Group members',
     'images/icons/news-media.svg': 'Media and announcements',
-    'images/icons/news-paper.svg': 'New paper news'
+    'images/icons/news-paper.svg': 'Publication'
   };
   const first = (rules, text, fallback) => (rules.find(([, pattern]) => pattern.test(text)) || [fallback])[0];
   root.MTAP_ICONS = {

@@ -1552,8 +1552,10 @@ test('homepage icons load as decoration and software tiles describe themselves o
   // Each row icon names its meaning on hover, tap or pointer focus.
   const homeTips = await page.locator('[data-home-publication] .home-row-tip, [data-home-news] .home-row-tip').evaluateAll(tips => tips.map(tip => tip.dataset.tip));
   expect(homeTips).toHaveLength(6);
-  for (const tip of homeTips.slice(0, 3)) expect(tip).toMatch(/ paper$| article$/);
-  for (const tip of homeTips.slice(3)) expect(tip).toMatch(/ news$|^Media and announcements$/);
+  const paperMeanings = ['Review', 'Battery and electrochemistry', 'Machine learning', 'Data curation and infrastructure', 'Reaction and catalysis', 'Adsorption and separation', 'Molecular simulation and theory'];
+  const newsMeanings = ['Award', 'Group members', 'Media and announcements', 'Publication'];
+  for (const tip of homeTips.slice(0, 3)) expect(paperMeanings).toContain(tip);
+  for (const tip of homeTips.slice(3)) expect(newsMeanings).toContain(tip);
   const homeTip = page.locator('[data-home-news] .home-row-tip').first();
   await homeTip.scrollIntoViewIfNeeded();
   await homeTip.hover();
@@ -1676,13 +1678,13 @@ test('publication rows carry a decorative topic icon in the number column', asyn
 
   // The icon says what it stands for on hover, tap or pointer focus.
   const reviewIcon = page.locator(`[data-publication-no="${review.no}"] .publication-number-icon`);
-  await expect(reviewIcon).toHaveAttribute('data-tip', 'Review article');
+  await expect(reviewIcon).toHaveAttribute('data-tip', 'Review');
   await expect(reviewIcon).toHaveAttribute('tabindex', '-1');
   await reviewIcon.scrollIntoViewIfNeeded();
   await reviewIcon.hover();
-  expect(await reviewIcon.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Review article"');
+  expect(await reviewIcon.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Review"');
   const battery = feed.find(publication => (publication.topics || []).includes('Secondary Battery'));
-  await expect(page.locator(`[data-publication-no="${battery.no}"] .publication-number-icon`)).toHaveAttribute('data-tip', 'Battery and electrochemistry paper');
+  await expect(page.locator(`[data-publication-no="${battery.no}"] .publication-number-icon`)).toHaveAttribute('data-tip', 'Battery and electrochemistry');
 });
 
 test('publication rows show every citation source and the normalized indicators with metric icons', async ({ page }) => {
@@ -1800,10 +1802,10 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
     expect(source).toMatch(/^images\/icons\/news-(award|people|media|paper)\.svg$/);
     expect(alt).toBe('');
     expect(tip).toBe({
-      'images/icons/news-award.svg': 'Award news',
-      'images/icons/news-people.svg': 'Group member news',
+      'images/icons/news-award.svg': 'Award',
+      'images/icons/news-people.svg': 'Group members',
       'images/icons/news-media.svg': 'Media and announcements',
-      'images/icons/news-paper.svg': 'New paper news'
+      'images/icons/news-paper.svg': 'Publication'
     }[source]);
     expect(tabindex).toBe('-1');
   }
@@ -1819,10 +1821,10 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   await expect.poll(() => award.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
   await award.hover();
-  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award"');
 
   await page.setViewportSize({ width: 390, height: 844 });
   await award.click();
-  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
+  expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
