@@ -68,7 +68,7 @@ test.describe('static content without JavaScript', () => {
     await expect(page.getByRole('button', { name: /rotation/ })).toHaveCount(0);
     await page.goto('/Software%20%26%20Data.dc.html');
     await expect(page.locator('.tool-tile')).toHaveCount(9);
-    await expect(page.locator('.tool-tile-desc').first()).toHaveText(/curated experimental MOF database/);
+    await expect(page.locator('.tool-tile', { hasText: 'CoRE MOF Database' }).locator('.tool-tile-desc')).toHaveText(/curated experimental MOF database/);
     await page.goto('/Publications.dc.html');
     await expect(page.getByRole('heading', { name: 'Publications.' })).toBeVisible();
     await expect(page.getByRole('link', { name: /MOFClassifier: A Machine Learning Approach/i })).toBeVisible();
@@ -1541,7 +1541,8 @@ test('lab statistics explain unavailable annual history and fail safely without 
   await expect(page.locator('.statistics-summary-grid')).toHaveCount(0);
 });
 
-const softwareNames = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
+// Tools with the New mark come first.
+const softwareNames = ['CMoNet', 'IsoMPD', 'RASPA3-MBX', 'CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'GWP Estimator', 'AIM', 'SESAMI-APP'];
 
 test('homepage icons load as decoration and software tiles describe themselves on hover', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -1575,7 +1576,7 @@ test('homepage icons load as decoration and software tiles describe themselves o
     .map(image => image.getAttribute('src')))).toEqual([]);
   expect(await icons.evaluateAll(images => images.filter(image => image.getAttribute('alt') !== '').length)).toBe(0);
 
-  await expect(page.locator('.resource-card strong')).toHaveText(['CoRE MOF', ...softwareNames.slice(1)]);
+  await expect(page.locator('.resource-card strong')).toHaveText(softwareNames.map(name => (name === 'CoRE MOF Database' ? 'CoRE MOF' : name)));
   const tile = page.locator('.resource-card', { hasText: 'IsoMPD' });
   const description = tile.locator('span');
   await expect(description).toHaveText('Predict isotherms from MPDs');
@@ -1923,6 +1924,11 @@ test('recently added tools carry a New mark in the top right corner of their til
         };
       }), [tile, name]);
       expect(placed.map(mark => mark.name)).toEqual(recent);
+      // The marked tiles are the first tiles.
+      expect(await page.locator(tile).evaluateAll((cards, nameSelector) =>
+        cards.slice(0, 3).map(card => card.querySelector(nameSelector).textContent.trim()), name)).toEqual(recent);
+      expect(await page.locator(tile).evaluateAll(cards => cards.map(card => !!card.querySelector('.site-new')))).toEqual(
+        [true, true, true, false, false, false, false, false, false]);
       for (const mark of placed) {
         expect(mark.right).toBeGreaterThanOrEqual(0);
         expect(mark.right).toBeLessThan(12);

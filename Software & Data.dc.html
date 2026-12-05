@@ -146,7 +146,8 @@ class Component extends DCLogic {
       { name: 'SESAMI-APP', kind: 'Web app', c: simulation, icon: 'images/icons/tool-sesami.svg', url: 'SESAMI-APP.dc.html', linkLabel: 'Details, app & citations',
         desc: 'An accessible interface for surface area calculation of materials from adsorption isotherms, going beyond standard BET analysis.' }
     ];
-    return { tools };
+    // Tools with the New mark come first; the order in the list is kept otherwise.
+    return { tools: [...tools.filter(tool => tool.isNew), ...tools.filter(tool => !tool.isNew)] };
   }
 }
 </script>
