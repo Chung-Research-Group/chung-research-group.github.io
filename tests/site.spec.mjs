@@ -1545,7 +1545,7 @@ test('lab statistics explain unavailable annual history and fail safely without 
 // 2026-12-05 keep the New mark (six months; see assets/site-new.js). Tests that
 // depend on the order fix the clock, so they do not change when the mark expires.
 const softwareOrder = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
-const recentSoftware = ['CMoNet', 'IsoMPD', 'RASPA3-MBX'];
+const recentSoftware = ['RASPA3-MBX', 'IsoMPD', 'CMoNet'];
 const softwareNames = [...recentSoftware, ...softwareOrder.filter(name => !recentSoftware.includes(name))];
 const whileNew = new Date('2026-12-06T00:00:00Z');
 const homeName = (name) => (name === 'CoRE MOF Database' ? 'CoRE MOF' : name);
