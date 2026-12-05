@@ -1828,3 +1828,39 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('homepage ends with one Group Activities photo for each year, oldest first', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html', { waitUntil: 'load' });
+  const section = page.locator('[data-screen-label="Group activities"]');
+  await expect(section.getByRole('heading', { name: 'Group Activities' })).toBeVisible();
+  await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-activities.svg');
+  await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
+  // It is the last section of the page, after News.
+  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Group activities']);
+
+  const photos = section.locator('[data-home-activity]');
+  const years = await photos.evaluateAll(figures => figures.map(figure => figure.dataset.homeActivity));
+  expect(years).toEqual(['2025', '2026']);
+  expect(new Set(years).size).toBe(years.length);
+  await expect(photos.locator('figcaption strong')).toHaveText(years);
+  await expect(photos.locator('figcaption span')).toHaveText(['KIChE Fall Meeting · Jeju', 'Master\'s defense']);
+  for (const alt of await photos.locator('img').evaluateAll(images => images.map(image => image.getAttribute('alt')))) {
+    expect(alt).toMatch(/group members/);
+  }
+  const image = photos.first().locator('img');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
+  // The reserved box matches the file, so the page does not shift when it loads.
+  const box = await image.evaluate(element => ({ ratio: element.clientWidth / element.clientHeight, natural: element.naturalWidth / element.naturalHeight }));
+  expect(Math.abs(box.ratio - box.natural)).toBeLessThan(0.02);
+
+  // Side by side on a wide screen, stacked on a phone.
+  const tops = () => photos.evaluateAll(figures => figures.map(figure => Math.round(figure.getBoundingClientRect().top)));
+  expect(new Set(await tops()).size).toBe(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await image.scrollIntoViewIfNeeded();
+  expect(new Set(await tops()).size).toBe(2);
+  expect(await image.evaluate(element => element.clientWidth)).toBeGreaterThan(300);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
