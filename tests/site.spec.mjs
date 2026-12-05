@@ -1865,3 +1865,38 @@ test('homepage ends with one Group Activities photo for each year, newest first'
   expect(await image.evaluate(element => element.clientWidth)).toBeGreaterThan(300);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('a software tile in the upper row shows its description above the tiles of the lower row', async ({ page }) => {
+  // Below 1400 px the nine tiles wrap to two rows, so a description of the
+  // upper row falls on the lower row.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/index.html', { waitUntil: 'load' });
+  const cards = page.locator('.resource-card');
+  await expect(cards).toHaveCount(9);
+  const upper = cards.nth(2);
+  await upper.scrollIntoViewIfNeeded();
+  expect(await upper.evaluate(card => getComputedStyle(card).zIndex)).toBe('auto');
+  for (const reveal of [() => upper.hover(), () => upper.focus()]) {
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.activeElement?.blur());
+    await reveal();
+    await expect(upper.locator('span')).toHaveCSS('opacity', '1');
+    const state = await upper.evaluate(card => {
+      const tip = card.querySelector('span').getBoundingClientRect();
+      const later = [...document.querySelectorAll('.resource-card')].filter(other =>
+        other !== card && (card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const covered = later.filter(other => {
+        const box = other.getBoundingClientRect();
+        return box.left < tip.right && box.right > tip.left && box.top < tip.bottom && box.bottom > tip.top;
+      });
+      return {
+        overlapsLaterTile: covered.length > 0,
+        zIndex: Number(getComputedStyle(card).zIndex),
+        laterZ: covered.map(other => getComputedStyle(other).zIndex)
+      };
+    });
+    expect(state.overlapsLaterTile).toBe(true);
+    expect(state.zIndex).toBeGreaterThan(0);
+    expect(state.laterZ.every(z => z === 'auto')).toBe(true);
+  }
+});
