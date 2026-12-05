@@ -56,7 +56,7 @@ export async function renderPublishedPage(source, { filename, dataRoot }) {
   if (!root) throw new Error(`${filename}: missing template`);
   const window = {};
   const context = vm.createContext({ window, URL, console, DCLogic: class {} });
-  for (const name of ['feed.js', 'people-data.js', 'force-layout.js', 'assets/site-icons.js']) {
+  for (const name of ['feed.js', 'people-data.js', 'force-layout.js', 'assets/site-icons.js', 'assets/site-new.js']) {
     vm.runInContext(await readFile(path.join(dataRoot, name), 'utf8'), context, { timeout: 5000 });
   }
   let values = {};

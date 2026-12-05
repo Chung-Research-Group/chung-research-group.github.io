@@ -318,3 +318,28 @@ test('restored NU-100 and MOF-177 preserve every audited atom and clipped segmen
     }
   }
 });
+
+test('the New mark lasts six months from the date an item was added', async () => {
+  const source = await readFile(new URL('../assets/site-new.js', import.meta.url), 'utf8');
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox);
+  const marks = sandbox.window.MTAP_NEW;
+  assert.equal(marks.months, 6);
+  const at = (text) => new Date(text);
+  assert.equal(marks.isNew('CMoNet', at('2026-12-05T00:00:00Z')), true);
+  assert.equal(marks.isNew('CMoNet', at('2027-06-04T23:59:59Z')), true);
+  assert.equal(marks.isNew('CMoNet', at('2027-06-05T00:00:00Z')), false);
+  assert.equal(marks.isNew('PACMAN', at('2026-12-06T00:00:00Z')), false);
+  assert.equal(marks.isNew('Unknown', at('2026-12-06T00:00:00Z')), false);
+  const items = [{ name: 'PACMAN' }, { name: 'CMoNet' }, { name: 'AIM' }, { name: 'IsoMPD' }];
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(marks.mark(items, at('2026-12-06T00:00:00Z')))),
+    [{ name: 'CMoNet', isNew: true }, { name: 'IsoMPD', isNew: true }, { name: 'PACMAN', isNew: false }, { name: 'AIM', isNew: false }]
+  );
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(marks.mark(items, at('2027-06-05T00:00:00Z')))).map(item => [item.name, item.isNew]),
+    [['PACMAN', false], ['CMoNet', false], ['AIM', false], ['IsoMPD', false]]
+  );
+  // The input list is not changed.
+  assert.deepEqual(items, [{ name: 'PACMAN' }, { name: 'CMoNet' }, { name: 'AIM' }, { name: 'IsoMPD' }]);
+});

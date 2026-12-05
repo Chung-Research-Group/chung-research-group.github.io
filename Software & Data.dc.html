@@ -13,6 +13,7 @@
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
+<script src="assets/site-new.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body id="top">
@@ -133,21 +134,21 @@ class Component extends DCLogic {
         desc: 'A machine learning model that predicts DFT-quality partial atomic charges (DDEC06, CM5, Bader, and REPEAT) for MOFs and COFs in seconds per structure.' },
       { name: 'MOFClassifier', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-mofclassifier.svg', url: 'MOFClassifier.dc.html', linkLabel: 'Details & citation',
         desc: 'A machine learning approach for validating computation-ready metal–organic frameworks.' },
-      { name: 'CMoNet', isNew: true, kind: 'Machine learning', c: learning, icon: 'images/icons/tool-cmonet.svg', url: github + 'CMoNet', linkLabel: 'Source code on GitHub',
+      { name: 'CMoNet', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-cmonet.svg', url: github + 'CMoNet', linkLabel: 'Source code on GitHub',
         desc: 'A charge-aware multi-modal neural network that predicts the water affinity of MOFs and classifies them as hydrophilic or hydrophobic.' },
-      { name: 'IsoMPD', isNew: true, kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub',
+      { name: 'IsoMPD', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub',
         desc: 'Predicts the macrostate probability distribution of CO₂, CH₄, or N₂ in a MOF from two short simulations per gas, which gives the isotherms from 250 to 350 K.' },
       { name: 'GWP Estimator', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-gwp-estimator.svg', url: 'GWP-estimator.dc.html', linkLabel: 'Details & citation',
         desc: 'A machine learning model that predicts the atmospheric lifetime and the global warming potential (GWP) of small molecules.' },
-      { name: 'RASPA3-MBX', isNew: true, kind: 'Simulation code', c: simulation, icon: 'images/icons/tool-raspa3-mbx.svg', url: github + 'RASPA3-MBX', linkLabel: 'Source code on GitHub',
+      { name: 'RASPA3-MBX', kind: 'Simulation code', c: simulation, icon: 'images/icons/tool-raspa3-mbx.svg', url: github + 'RASPA3-MBX', linkLabel: 'Source code on GitHub',
         desc: 'RASPA3 integrated with the MBX many-body energy model for Monte Carlo and two-component transition-matrix Monte Carlo simulations.' },
       { name: 'AIM', kind: 'Workflow / GUI', c: simulation, icon: 'images/icons/tool-aim.svg', url: 'AIM.dc.html', linkLabel: 'Details, tutorial & citation',
         desc: 'Adsorption Integrated Modules (AIM): a GUI workflow program for isotherm fitting, mixture prediction, isosteric heat estimation, and breakthrough simulation.' },
       { name: 'SESAMI-APP', kind: 'Web app', c: simulation, icon: 'images/icons/tool-sesami.svg', url: 'SESAMI-APP.dc.html', linkLabel: 'Details, app & citations',
         desc: 'An accessible interface for surface area calculation of materials from adsorption isotherms, going beyond standard BET analysis.' }
     ];
-    // Tools with the New mark come first; the order in the list is kept otherwise.
-    return { tools: [...tools.filter(tool => tool.isNew), ...tools.filter(tool => !tool.isNew)] };
+    // assets/site-new.js adds the New mark and lists new tools first.
+    return { tools: window.MTAP_NEW.mark(tools) };
   }
 }
 </script>
