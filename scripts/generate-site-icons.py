@@ -148,6 +148,15 @@ ICONS["section-news"] = (32, (
     + highlight("M18.5 10.8l-4 2.2")
 ))
 
+ICONS["section-life"] = (32, (
+    path("M11.5 9.5l2-3.5h5l2 3.5", fill=TINT)
+    + rect(4, 9.5, 24, 16.5, rx="3.5", fill=SKY)
+    + circle(16, 17.5, 5, fill=WHITE)
+    + circle(16, 17.5, 1.8, fill=DEEP, stroke="none")
+    + circle(23.5, 13.5, 1.2, fill=ORANGE, stroke="none")
+    + highlight("M7.5 13.8h2.5")
+))
+
 ICONS["section-professor"] = (32, (
     path("M4.5 27.5v-2a10 10 0 0 1 20 0v2z", fill=SKY)
     + circle(14.5, 10.2, 5.2, fill=SKY)

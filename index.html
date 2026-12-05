@@ -44,6 +44,10 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .home-row-icon{flex:none;width:40px;height:40px}
 .home-row-tip{flex:none;line-height:0}
 .home-row-tip img{display:block}
+.home-life{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.home-life-photo{margin:0;min-height:0!important}
+.home-life-photo img{display:block;width:100%;height:auto;border-radius:8px}
+.home-life-photo figcaption{margin-top:10px;font-size:15px;line-height:22px;color:#536373}
 .home-row-body{flex:1;min-width:0}
 .home-section-heading>a{flex:none;font-size:16px;text-underline-offset:4px}
 .home-publication{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #dfe6ec}
@@ -212,6 +216,16 @@ body{zoom:0.88}
           <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
         </article>
       </sc-for>
+    </section>
+
+    <section class="home-section" data-screen-label="Daily life">
+      <header class="home-section-heading"><h2><img src="images/icons/section-life.svg" alt="" width="32" height="32">Daily Life</h2><a href="People.dc.html">Meet the group →</a></header>
+      <div class="home-life">
+        <figure class="home-life-photo" data-home-life>
+          <img src="images/daily-life-masters-defense-2026.webp" srcset="images/daily-life-masters-defense-2026-1000.webp 1000w, images/daily-life-masters-defense-2026.webp 2086w" sizes="(max-width:840px) 100vw, 1300px" alt="Nine group members in front of a slide that reads 2026 Master Defense, Congrats, MTAP Folks" width="2086" height="805" loading="lazy" decoding="async">
+          <figcaption>2026 Master's defense</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
 

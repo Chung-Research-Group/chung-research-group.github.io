@@ -1826,3 +1826,30 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(await award.evaluate(element => getComputedStyle(element, '::after').content)).toBe('"Award news"');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('homepage ends with a Daily Life photo that links to the group', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html', { waitUntil: 'load' });
+  const section = page.locator('[data-screen-label="Daily life"]');
+  await expect(section.getByRole('heading', { name: 'Daily Life' })).toBeVisible();
+  await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-life.svg');
+  await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
+  // It is the last section of the page, after News.
+  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Daily life']);
+
+  const photos = section.locator('[data-home-life]');
+  await expect(photos).toHaveCount(1);
+  const image = photos.first().locator('img');
+  await expect(image).toHaveAttribute('alt', /group members/);
+  await expect(photos.first().locator('figcaption')).toHaveText('2026 Master\'s defense');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
+  // The reserved box matches the file, so the page does not shift when it loads.
+  const box = await image.evaluate(element => ({ ratio: element.clientWidth / element.clientHeight, natural: element.naturalWidth / element.naturalHeight }));
+  expect(Math.abs(box.ratio - box.natural)).toBeLessThan(0.02);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await image.scrollIntoViewIfNeeded();
+  expect(await image.evaluate(element => element.clientWidth)).toBeGreaterThan(300);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
