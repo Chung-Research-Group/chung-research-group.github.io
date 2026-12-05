@@ -132,7 +132,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       </div>
       <sc-if value="{{ metricSummary.show }}" hint-placeholder-val="{{ false }}">
         <div class="publication-metric-summary" data-publication-metric-summary>
-          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="percentile" title="Papers at or above each OpenAlex citation percentile among works of the same subfield, type, and year. The counts are cumulative: the top 10% includes the top 5% and the top 1%."><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
+          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="percentile" title="Papers in each OpenAlex citation percentile band among works of the same subfield, type, and year. Each paper is counted once, in its highest band."><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
           <sc-if value="{{ metricSummary.hasInfluential }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="influential" title="Citations that Semantic Scholar classifies as highly influential for the citing paper, summed over the list."><img src="images/icons/metric-influential.svg" alt="" width="24" height="24"><span class="publication-metric-text"><span>{{ metricSummary.influentialText }}</span><span class="publication-metric-note">{{ metricSummary.influentialNote }}</span></span></span></sc-if>
         </div>
       </sc-if>
@@ -319,6 +319,9 @@ class Component extends DCLogic {
     const jcrBandsByDoi = this.state.jcrBands?.displayAuthorized === true
       ? this.state.jcrBands.bandsByDoi
       : {};
+    // Highest OpenAlex citation percentile band a paper reaches: 1, 5, 10, or 0.
+    const percentileBandOf = (value) => (!Number.isFinite(value) ? 0
+      : (value >= 0.99 ? 1 : (value >= 0.95 ? 5 : (value >= 0.9 ? 10 : 0))));
     full.forEach(p => {
       const enrichment = metadataPublications[this.normalizeDoi(p.doi)] || null;
       p.enrichment = enrichment;
@@ -350,8 +353,7 @@ class Component extends DCLogic {
       const fwci = enrichment?.openAlex?.fwci;
       const citationPercentile = enrichment?.openAlex?.citationPercentile;
       const influentialCount = enrichment?.semanticScholar?.influentialCitationCount;
-      const percentileBand = !Number.isFinite(citationPercentile) ? 0
-        : (citationPercentile >= 0.99 ? 1 : (citationPercentile >= 0.95 ? 5 : (citationPercentile >= 0.9 ? 10 : 0)));
+      const percentileBand = percentileBandOf(citationPercentile);
       p.indicators = [];
       if (Number.isFinite(fwci) && fwci > 0) {
         p.indicators.push({
@@ -423,7 +425,8 @@ class Component extends DCLogic {
     });
     groups.forEach(g => { g.count = g.items.length; g.paperLabel = g.count === 1 ? 'paper' : 'papers'; });
     // Page summary of the two badge indicators, over the whole list rather
-    // than the current filter. Percentile counts are cumulative.
+    // than the current filter. Each paper counts once, in its highest band,
+    // so the counts equal the number of badges of each kind in the list.
     const percentiles = full
       .map(p => p.enrichment?.openAlex?.citationPercentile)
       .filter(Number.isFinite);
@@ -434,10 +437,10 @@ class Component extends DCLogic {
     const paperWord = (count) => (count === 1 ? 'paper' : 'papers');
     const metricSummary = {
       hasBands: percentiles.length > 0,
-      bands: [[1, 0.99], [5, 0.95], [10, 0.9]].map(([band, threshold]) => ({
-        text: 'Top ' + band + '% \u00d7 ' + percentiles.filter(value => value >= threshold).length
+      bands: [1, 5, 10].map(band => ({
+        text: 'Top ' + band + '% \u00d7 ' + percentiles.filter(value => percentileBandOf(value) === band).length
       })),
-      bandNote: 'papers, cumulative \u00b7 OpenAlex citation percentile',
+      bandNote: 'papers \u00b7 OpenAlex citation percentile',
       hasInfluential: influentialTotal > 0,
       influentialText: influentialTotal.toLocaleString('en-US') + ' highly influential '
         + (influentialTotal === 1 ? 'citation' : 'citations') + ' in '

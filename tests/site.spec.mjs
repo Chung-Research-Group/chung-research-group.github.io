@@ -1723,7 +1723,7 @@ test('publication rows show every citation source and the normalized indicators 
   // The header counts both badge indicators over the whole list.
   const summary = page.locator('[data-publication-metric-summary]');
   await expect(summary.locator('[data-publication-summary="percentile"] .publication-metric-text > span')).toHaveText([
-    'Top 1% × 0', 'Top 5% × 1', 'Top 10% × 1', 'papers, cumulative · OpenAlex citation percentile'
+    'Top 1% × 0', 'Top 5% × 1', 'Top 10% × 0', 'papers · OpenAlex citation percentile'
   ]);
   await expect(summary.locator('[data-publication-summary="influential"] .publication-metric-text > span')).toHaveText([
     '3 highly influential citations in 1 paper', 'Semantic Scholar'
