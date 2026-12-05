@@ -1900,3 +1900,44 @@ test('a software tile in the upper row shows its description above the tiles of 
     expect(state.laterZ.every(z => z === 'auto')).toBe(true);
   }
 });
+
+test('recently added tools carry a New mark in the top right corner of their tile', async ({ page }) => {
+  const recent = ['CMoNet', 'IsoMPD', 'RASPA3-MBX'];
+  for (const [url, tile, name] of [['/index.html', '.resource-card', 'strong'], ['/Software%20%26%20Data.dc.html', '.tool-tile', 'h2']]) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url, { waitUntil: 'load' });
+      await expect(page.locator(tile)).toHaveCount(9);
+      const marks = page.locator(`${tile} .site-new`);
+      await expect(marks).toHaveText(['New', 'New', 'New']);
+      const placed = await marks.evaluateAll((elements, [tileSelector, nameSelector]) => elements.map(mark => {
+        const card = mark.closest(tileSelector);
+        const box = mark.getBoundingClientRect();
+        const frame = card.getBoundingClientRect();
+        return {
+          name: card.querySelector(nameSelector).textContent.trim(),
+          right: frame.right - box.right,
+          top: box.top - frame.top,
+          left: box.left - frame.left,
+          half: frame.width / 2
+        };
+      }), [tile, name]);
+      expect(placed.map(mark => mark.name)).toEqual(recent);
+      for (const mark of placed) {
+        expect(mark.right).toBeGreaterThanOrEqual(0);
+        expect(mark.right).toBeLessThan(12);
+        expect(mark.top).toBeGreaterThanOrEqual(0);
+        expect(mark.top).toBeLessThan(12);
+        expect(mark.left).toBeGreaterThan(mark.half);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  }
+  // On the Software & Data page the mark stays visible when the tile turns to its description.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const flipped = page.locator('.tool-tile', { has: page.locator('.site-new') }).first();
+  await flipped.hover();
+  await expect(flipped.locator('.tool-tile-back')).toHaveCSS('opacity', '1');
+  await expect(flipped.locator('.site-new')).toBeVisible();
+  expect(await flipped.locator('.site-new').evaluate(mark => Number(getComputedStyle(mark).zIndex))).toBeGreaterThan(0);
+});

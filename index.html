@@ -137,6 +137,8 @@ body{zoom:0.88}
 .resource-card span{position:absolute;top:calc(100% + 8px);left:50%;z-index:5;box-sizing:border-box;width:max-content;max-width:220px;padding:8px 10px;border-radius:8px;background:#0b2a4a;color:#ffffff;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity .15s}
 .resource-card:hover span,.resource-card:focus-visible span{opacity:1}
 @media(max-width:1399px){.resource-card{width:calc((100% - 48px)/5)}}
+.resource-card .site-new{top:6px;right:6px}
+@media(max-width:840px){.resource-card .site-new{top:4px;right:4px;padding:0 5px;font-size:10px;line-height:16px}}
 @media(max-width:1000px){.home-hero-top{grid-template-columns:minmax(0,1.7fr) minmax(230px,.7fr);gap:24px}}
 @media(max-width:840px){.home-hero{padding-top:32px}.home-hero-top{grid-template-columns:1fr;row-gap:16px}.home-hero h1{font-size:clamp(28px,8.7vw,52px)!important;line-height:1.12!important}.hero-copy{grid-row:1}.hero-purpose{font-size:clamp(28px,7.4vw,36px);white-space:normal;margin-top:12px}.mof-figure{grid-row:2;width:min(100%,460px);justify-self:center;min-height:0}.mof-stage{aspect-ratio:1}.home-hero-intro{font-size:18px;margin-top:20px}.resource-links{gap:10px}.resource-card{width:calc((100% - 20px)/3);padding:14px 4px 12px}.resource-card strong{font-size:14px}.resource-card span{top:auto;left:auto;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;transform:none}.hero-guests{margin-top:16px}.hero-guests img{width:40px;height:40px}footer{padding-left:20px!important;padding-right:20px!important}.back-to-top{display:none!important}}
 @media(prefers-reduced-motion:reduce){.resource-card,.resource-card span{transition:none}.resource-card:hover,.resource-card:focus-visible{transform:none}}
@@ -182,10 +184,10 @@ body{zoom:0.88}
         <a class="resource-card" href="CoRE%20MOF%20Database.dc.html"><img src="images/icons/tool-core-mof.svg" alt="" width="56" height="56"><strong>CoRE MOF</strong><span>Structures &amp; materials data</span></a>
         <a class="resource-card" href="PACMAN.dc.html"><img src="images/icons/tool-pacman.svg" alt="" width="56" height="56"><strong>PACMAN</strong><span>Predict atomic charges</span></a>
         <a class="resource-card" href="MOFClassifier.dc.html"><img src="images/icons/tool-mofclassifier.svg" alt="" width="56" height="56"><strong>MOFClassifier</strong><span>Validate computation-ready MOFs</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/CMoNet"><img src="images/icons/tool-cmonet.svg" alt="" width="56" height="56"><strong>CMoNet</strong><span>Predict MOF water affinity</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/IsoMPD"><img src="images/icons/tool-isompd.svg" alt="" width="56" height="56"><strong>IsoMPD</strong><span>Predict isotherms from MPDs</span></a>
+        <a class="resource-card" href="https://github.com/Chung-Research-Group/CMoNet"><img src="images/icons/tool-cmonet.svg" alt="" width="56" height="56"><strong>CMoNet</strong><em class="site-new">New</em><span>Predict MOF water affinity</span></a>
+        <a class="resource-card" href="https://github.com/Chung-Research-Group/IsoMPD"><img src="images/icons/tool-isompd.svg" alt="" width="56" height="56"><strong>IsoMPD</strong><em class="site-new">New</em><span>Predict isotherms from MPDs</span></a>
         <a class="resource-card" href="GWP-estimator.dc.html"><img src="images/icons/tool-gwp-estimator.svg" alt="" width="56" height="56"><strong>GWP Estimator</strong><span>Predict lifetime &amp; warming potential</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/RASPA3-MBX"><img src="images/icons/tool-raspa3-mbx.svg" alt="" width="56" height="56"><strong>RASPA3-MBX</strong><span>Monte Carlo with many-body potentials</span></a>
+        <a class="resource-card" href="https://github.com/Chung-Research-Group/RASPA3-MBX"><img src="images/icons/tool-raspa3-mbx.svg" alt="" width="56" height="56"><strong>RASPA3-MBX</strong><em class="site-new">New</em><span>Monte Carlo with many-body potentials</span></a>
         <a class="resource-card" href="AIM.dc.html"><img src="images/icons/tool-aim.svg" alt="" width="56" height="56"><strong>AIM</strong><span>Isotherms &amp; breakthrough modeling</span></a>
         <a class="resource-card" href="SESAMI-APP.dc.html"><img src="images/icons/tool-sesami.svg" alt="" width="56" height="56"><strong>SESAMI-APP</strong><span>Surface area from isotherms</span></a>
       </nav>

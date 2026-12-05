@@ -104,6 +104,7 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
           <a class="tool-tile" href="{{ t.url }}">
             <span class="tool-tile-front"><img src="{{ t.icon }}" alt="" width="56" height="56" loading="lazy"><span class="tool-tile-title"><h2 class="tool-tile-name">{{ t.name }}</h2><span class="tool-tile-kind" style="color:{{ t.c }}">{{ t.kind }}</span></span></span>
             <span class="tool-tile-back"><strong>{{ t.name }}</strong><span class="tool-tile-desc">{{ t.desc }}</span><span class="tool-tile-link">{{ t.linkLabel }} ↗</span></span>
+            <sc-if value="{{ t.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if>
           </a>
         </sc-for>
       </div>
@@ -132,13 +133,13 @@ class Component extends DCLogic {
         desc: 'A machine learning model that predicts DFT-quality partial atomic charges (DDEC06, CM5, Bader, and REPEAT) for MOFs and COFs in seconds per structure.' },
       { name: 'MOFClassifier', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-mofclassifier.svg', url: 'MOFClassifier.dc.html', linkLabel: 'Details & citation',
         desc: 'A machine learning approach for validating computation-ready metal–organic frameworks.' },
-      { name: 'CMoNet', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-cmonet.svg', url: github + 'CMoNet', linkLabel: 'Source code on GitHub',
+      { name: 'CMoNet', isNew: true, kind: 'Machine learning', c: learning, icon: 'images/icons/tool-cmonet.svg', url: github + 'CMoNet', linkLabel: 'Source code on GitHub',
         desc: 'A charge-aware multi-modal neural network that predicts the water affinity of MOFs and classifies them as hydrophilic or hydrophobic.' },
-      { name: 'IsoMPD', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub',
+      { name: 'IsoMPD', isNew: true, kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub',
         desc: 'Predicts the macrostate probability distribution of CO₂, CH₄, or N₂ in a MOF from two short simulations per gas, which gives the isotherms from 250 to 350 K.' },
       { name: 'GWP Estimator', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-gwp-estimator.svg', url: 'GWP-estimator.dc.html', linkLabel: 'Details & citation',
         desc: 'A machine learning model that predicts the atmospheric lifetime and the global warming potential (GWP) of small molecules.' },
-      { name: 'RASPA3-MBX', kind: 'Simulation code', c: simulation, icon: 'images/icons/tool-raspa3-mbx.svg', url: github + 'RASPA3-MBX', linkLabel: 'Source code on GitHub',
+      { name: 'RASPA3-MBX', isNew: true, kind: 'Simulation code', c: simulation, icon: 'images/icons/tool-raspa3-mbx.svg', url: github + 'RASPA3-MBX', linkLabel: 'Source code on GitHub',
         desc: 'RASPA3 integrated with the MBX many-body energy model for Monte Carlo and two-component transition-matrix Monte Carlo simulations.' },
       { name: 'AIM', kind: 'Workflow / GUI', c: simulation, icon: 'images/icons/tool-aim.svg', url: 'AIM.dc.html', linkLabel: 'Details, tutorial & citation',
         desc: 'Adsorption Integrated Modules (AIM): a GUI workflow program for isotherm fitting, mixture prediction, isosteric heat estimation, and breakthrough simulation.' },
