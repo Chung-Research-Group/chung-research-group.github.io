@@ -50,6 +50,9 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-metric img{flex:none;width:24px;height:24px}
 .publication-metric-text{display:flex;flex-wrap:wrap;gap:0 10px;min-width:0}
 .publication-metric-alt{padding-left:10px;border-left:1px solid #c5d2de}
+.publication-metric-summary{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 28px;margin:20px 0 0}
+.publication-metric-summary .publication-metric{font-size:16px;color:var(--color-text)}
+.publication-metric-note{font-weight:500;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
 .publication-notes{margin:28px 0 0;padding:16px 0 0;border-top:1px solid #dfe6ec}
 .publication-metric-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;line-height:24px;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
 .publication-metric-legend span{display:inline-flex;align-items:flex-start;gap:6px}
@@ -127,6 +130,12 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           </div>
         </div>
       </div>
+      <sc-if value="{{ metricSummary.show }}" hint-placeholder-val="{{ false }}">
+        <div class="publication-metric-summary" data-publication-metric-summary>
+          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="percentile" title="Papers at or above each OpenAlex citation percentile among works of the same subfield, type, and year. The counts are cumulative: the top 10% includes the top 5% and the top 1%."><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
+          <sc-if value="{{ metricSummary.hasInfluential }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="influential" title="Citations that Semantic Scholar classifies as highly influential for the citing paper, summed over the list."><img src="images/icons/metric-influential.svg" alt="" width="24" height="24"><span class="publication-metric-text"><span>{{ metricSummary.influentialText }}</span><span class="publication-metric-note">{{ metricSummary.influentialNote }}</span></span></span></sc-if>
+        </div>
+      </sc-if>
     </header>
 
     <hr style="height:2px;border:0;margin:0;background:var(--color-divider)">
@@ -413,6 +422,29 @@ class Component extends DCLogic {
       g.items.push(p);
     });
     groups.forEach(g => { g.count = g.items.length; g.paperLabel = g.count === 1 ? 'paper' : 'papers'; });
+    // Page summary of the two badge indicators, over the whole list rather
+    // than the current filter. Percentile counts are cumulative.
+    const percentiles = full
+      .map(p => p.enrichment?.openAlex?.citationPercentile)
+      .filter(Number.isFinite);
+    const influentialCounts = full
+      .map(p => p.enrichment?.semanticScholar?.influentialCitationCount)
+      .filter(value => Number.isFinite(value) && value > 0);
+    const influentialTotal = influentialCounts.reduce((sum, value) => sum + value, 0);
+    const paperWord = (count) => (count === 1 ? 'paper' : 'papers');
+    const metricSummary = {
+      hasBands: percentiles.length > 0,
+      bands: [[1, 0.99], [5, 0.95], [10, 0.9]].map(([band, threshold]) => ({
+        text: 'Top ' + band + '% \u00d7 ' + percentiles.filter(value => value >= threshold).length
+      })),
+      bandNote: 'papers, cumulative \u00b7 OpenAlex citation percentile',
+      hasInfluential: influentialTotal > 0,
+      influentialText: influentialTotal.toLocaleString('en-US') + ' highly influential '
+        + (influentialTotal === 1 ? 'citation' : 'citations') + ' in '
+        + influentialCounts.length + ' ' + paperWord(influentialCounts.length),
+      influentialNote: 'Semantic Scholar'
+    };
+    metricSummary.show = metricSummary.hasBands || metricSummary.hasInfluential;
     let metadataStatus = 'Research metadata is temporarily unavailable; publication records remain accessible.';
     if (metadata?.snapshotUpdatedAt) {
       const date = new Date(metadata.snapshotUpdatedAt);
@@ -487,6 +519,7 @@ class Component extends DCLogic {
       return { ...base, items: allItems, hasSections: false, sections: [] };
     });
     return {
+      metricSummary,
       metadataStatus,
       hcpCount: HCP.length,
       onSearch: (e) => this.setState({ q: e.target.value }),

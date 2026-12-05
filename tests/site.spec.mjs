@@ -1719,6 +1719,19 @@ test('publication rows show every citation source and the normalized indicators 
 
   const legend = page.locator('[data-publication-metric-legend] img');
   await expect(legend).toHaveCount(4);
+
+  // The header counts both badge indicators over the whole list.
+  const summary = page.locator('[data-publication-metric-summary]');
+  await expect(summary.locator('[data-publication-summary="percentile"] .publication-metric-text > span')).toHaveText([
+    'Top 1% × 0', 'Top 5% × 1', 'Top 10% × 1', 'papers, cumulative · OpenAlex citation percentile'
+  ]);
+  await expect(summary.locator('[data-publication-summary="influential"] .publication-metric-text > span')).toHaveText([
+    '3 highly influential citations in 1 paper', 'Semantic Scholar'
+  ]);
+  await page.getByPlaceholder(/Search publications/).fill('MOFClassifier');
+  await expect(page.locator('[data-publication-no]')).toHaveCount(1);
+  await expect(summary.locator('[data-publication-summary="percentile"]')).toContainText('Top 5% × 1');
+  await page.getByPlaceholder(/Search publications/).fill('');
   const chip = metrics('72').nth(1).locator('img');
   await chip.scrollIntoViewIfNeeded();
   await expect.poll(() => chip.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
