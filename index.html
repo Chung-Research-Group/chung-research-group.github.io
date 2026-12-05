@@ -7,6 +7,7 @@
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
 <script src="assets/site-icons.js"></script>
+<script src="assets/site-new.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body>
@@ -134,12 +135,14 @@ body{zoom:0.88}
 .resource-card:hover,.resource-card:focus-visible{z-index:6;background:#f4f9ff;border-color:var(--color-accent);color:var(--color-text);transform:translateY(-2px)}
 .resource-card img{flex:none;width:56px;height:56px}
 .resource-card strong{display:block;font-family:var(--font-heading);font-size:17px;line-height:1.3;color:var(--color-accent-700)}
-.resource-card span{position:absolute;top:calc(100% + 8px);left:50%;z-index:5;box-sizing:border-box;width:max-content;max-width:220px;padding:8px 10px;border-radius:8px;background:#0b2a4a;color:#ffffff;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity .15s}
-.resource-card:hover span,.resource-card:focus-visible span{opacity:1}
+.resource-card .resource-tip{position:absolute;top:calc(100% + 8px);left:50%;z-index:5;box-sizing:border-box;width:max-content;max-width:220px;padding:8px 10px;border-radius:8px;background:#0b2a4a;color:#ffffff;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity .15s}
+.resource-card:hover .resource-tip,.resource-card:focus-visible .resource-tip{opacity:1}
 @media(max-width:1399px){.resource-card{width:calc((100% - 48px)/5)}}
+.resource-card .site-new{top:6px;right:6px}
+@media(max-width:840px){.resource-card .site-new{top:4px;right:4px;padding:0 5px;font-size:10px;line-height:16px}}
 @media(max-width:1000px){.home-hero-top{grid-template-columns:minmax(0,1.7fr) minmax(230px,.7fr);gap:24px}}
-@media(max-width:840px){.home-hero{padding-top:32px}.home-hero-top{grid-template-columns:1fr;row-gap:16px}.home-hero h1{font-size:clamp(28px,8.7vw,52px)!important;line-height:1.12!important}.hero-copy{grid-row:1}.hero-purpose{font-size:clamp(28px,7.4vw,36px);white-space:normal;margin-top:12px}.mof-figure{grid-row:2;width:min(100%,460px);justify-self:center;min-height:0}.mof-stage{aspect-ratio:1}.home-hero-intro{font-size:18px;margin-top:20px}.resource-links{gap:10px}.resource-card{width:calc((100% - 20px)/3);padding:14px 4px 12px}.resource-card strong{font-size:14px}.resource-card span{top:auto;left:auto;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;transform:none}.hero-guests{margin-top:16px}.hero-guests img{width:40px;height:40px}footer{padding-left:20px!important;padding-right:20px!important}.back-to-top{display:none!important}}
-@media(prefers-reduced-motion:reduce){.resource-card,.resource-card span{transition:none}.resource-card:hover,.resource-card:focus-visible{transform:none}}
+@media(max-width:840px){.home-hero{padding-top:32px}.home-hero-top{grid-template-columns:1fr;row-gap:16px}.home-hero h1{font-size:clamp(28px,8.7vw,52px)!important;line-height:1.12!important}.hero-copy{grid-row:1}.hero-purpose{font-size:clamp(28px,7.4vw,36px);white-space:normal;margin-top:12px}.mof-figure{grid-row:2;width:min(100%,460px);justify-self:center;min-height:0}.mof-stage{aspect-ratio:1}.home-hero-intro{font-size:18px;margin-top:20px}.resource-links{gap:10px}.resource-card{width:calc((100% - 20px)/3);padding:14px 4px 12px}.resource-card strong{font-size:14px}.resource-card .resource-tip{top:auto;left:auto;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;transform:none}.hero-guests{margin-top:16px}.hero-guests img{width:40px;height:40px}footer{padding-left:20px!important;padding-right:20px!important}.back-to-top{display:none!important}}
+@media(prefers-reduced-motion:reduce){.resource-card,.resource-card .resource-tip{transition:none}.resource-card:hover,.resource-card:focus-visible{transform:none}}
 
 </style>
 </helmet>
@@ -179,15 +182,9 @@ body{zoom:0.88}
     <section class="home-section" data-screen-label="Software and data">
       <header class="home-section-heading"><h2><img src="images/icons/section-software.svg" alt="" width="32" height="32">Software &amp; data</h2><a href="Software%20%26%20Data.dc.html">All resources →</a></header>
       <nav class="resource-links" aria-label="Software and data">
-        <a class="resource-card" href="CoRE%20MOF%20Database.dc.html"><img src="images/icons/tool-core-mof.svg" alt="" width="56" height="56"><strong>CoRE MOF</strong><span>Structures &amp; materials data</span></a>
-        <a class="resource-card" href="PACMAN.dc.html"><img src="images/icons/tool-pacman.svg" alt="" width="56" height="56"><strong>PACMAN</strong><span>Predict atomic charges</span></a>
-        <a class="resource-card" href="MOFClassifier.dc.html"><img src="images/icons/tool-mofclassifier.svg" alt="" width="56" height="56"><strong>MOFClassifier</strong><span>Validate computation-ready MOFs</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/CMoNet"><img src="images/icons/tool-cmonet.svg" alt="" width="56" height="56"><strong>CMoNet</strong><span>Predict MOF water affinity</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/IsoMPD"><img src="images/icons/tool-isompd.svg" alt="" width="56" height="56"><strong>IsoMPD</strong><span>Predict isotherms from MPDs</span></a>
-        <a class="resource-card" href="GWP-estimator.dc.html"><img src="images/icons/tool-gwp-estimator.svg" alt="" width="56" height="56"><strong>GWP Estimator</strong><span>Predict lifetime &amp; warming potential</span></a>
-        <a class="resource-card" href="https://github.com/Chung-Research-Group/RASPA3-MBX"><img src="images/icons/tool-raspa3-mbx.svg" alt="" width="56" height="56"><strong>RASPA3-MBX</strong><span>Monte Carlo with many-body potentials</span></a>
-        <a class="resource-card" href="AIM.dc.html"><img src="images/icons/tool-aim.svg" alt="" width="56" height="56"><strong>AIM</strong><span>Isotherms &amp; breakthrough modeling</span></a>
-        <a class="resource-card" href="SESAMI-APP.dc.html"><img src="images/icons/tool-sesami.svg" alt="" width="56" height="56"><strong>SESAMI-APP</strong><span>Surface area from isotherms</span></a>
+        <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="9">
+          <a class="resource-card" href="{{ tool.href }}"><img src="{{ tool.icon }}" alt="" width="56" height="56" loading="lazy"><strong>{{ tool.name }}</strong><sc-if value="{{ tool.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if><span class="resource-tip">{{ tool.text }}</span></a>
+        </sc-for>
       </nav>
     </section>
 
@@ -263,7 +260,20 @@ class Component extends DCLogic {
     const feed = this._feed, icons = window.MTAP_ICONS;
     const pubs = feed ? feed.PUBS.slice(0, 3).map(p => ({ title: p.title, journal: p.journal, jurl: p.html, doi: p.doi || false, year: p.year, icon: icons.publication(p), iconTip: icons.publicationTip(p) })) : [];
     const news = feed ? feed.NEWS.slice(0, 3).map(item => ({ ...item, icon: icons.news(item), iconTip: icons.newsTip(item) })) : [];
-    return { pubs, news };
+    // Software and data tiles. assets/site-new.js adds the New mark and lists new tools first.
+    const github = 'https://github.com/Chung-Research-Group/';
+    const tools = window.MTAP_NEW.mark([
+      { name: 'CoRE MOF', href: 'CoRE%20MOF%20Database.dc.html', icon: 'images/icons/tool-core-mof.svg', text: 'Structures & materials data' },
+      { name: 'PACMAN', href: 'PACMAN.dc.html', icon: 'images/icons/tool-pacman.svg', text: 'Predict atomic charges' },
+      { name: 'MOFClassifier', href: 'MOFClassifier.dc.html', icon: 'images/icons/tool-mofclassifier.svg', text: 'Validate computation-ready MOFs' },
+      { name: 'CMoNet', href: github + 'CMoNet', icon: 'images/icons/tool-cmonet.svg', text: 'Predict MOF water affinity' },
+      { name: 'IsoMPD', href: github + 'IsoMPD', icon: 'images/icons/tool-isompd.svg', text: 'Predict isotherms from MPDs' },
+      { name: 'GWP Estimator', href: 'GWP-estimator.dc.html', icon: 'images/icons/tool-gwp-estimator.svg', text: 'Predict lifetime & warming potential' },
+      { name: 'RASPA3-MBX', href: github + 'RASPA3-MBX', icon: 'images/icons/tool-raspa3-mbx.svg', text: 'Monte Carlo with many-body potentials' },
+      { name: 'AIM', href: 'AIM.dc.html', icon: 'images/icons/tool-aim.svg', text: 'Isotherms & breakthrough modeling' },
+      { name: 'SESAMI-APP', href: 'SESAMI-APP.dc.html', icon: 'images/icons/tool-sesami.svg', text: 'Surface area from isotherms' }
+    ]);
+    return { pubs, news, tools };
   }
 }
 </script>

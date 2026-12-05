@@ -13,6 +13,7 @@
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
+<script src="assets/site-new.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body id="top">
@@ -104,6 +105,7 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
           <a class="tool-tile" href="{{ t.url }}">
             <span class="tool-tile-front"><img src="{{ t.icon }}" alt="" width="56" height="56" loading="lazy"><span class="tool-tile-title"><h2 class="tool-tile-name">{{ t.name }}</h2><span class="tool-tile-kind" style="color:{{ t.c }}">{{ t.kind }}</span></span></span>
             <span class="tool-tile-back"><strong>{{ t.name }}</strong><span class="tool-tile-desc">{{ t.desc }}</span><span class="tool-tile-link">{{ t.linkLabel }} ↗</span></span>
+            <sc-if value="{{ t.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if>
           </a>
         </sc-for>
       </div>
@@ -145,7 +147,8 @@ class Component extends DCLogic {
       { name: 'SESAMI-APP', kind: 'Web app', c: simulation, icon: 'images/icons/tool-sesami.svg', url: 'SESAMI-APP.dc.html', linkLabel: 'Details, app & citations',
         desc: 'An accessible interface for surface area calculation of materials from adsorption isotherms, going beyond standard BET analysis.' }
     ];
-    return { tools };
+    // assets/site-new.js adds the New mark and lists new tools first.
+    return { tools: window.MTAP_NEW.mark(tools) };
   }
 }
 </script>

@@ -68,7 +68,7 @@ test.describe('static content without JavaScript', () => {
     await expect(page.getByRole('button', { name: /rotation/ })).toHaveCount(0);
     await page.goto('/Software%20%26%20Data.dc.html');
     await expect(page.locator('.tool-tile')).toHaveCount(9);
-    await expect(page.locator('.tool-tile-desc').first()).toHaveText(/curated experimental MOF database/);
+    await expect(page.locator('.tool-tile', { hasText: 'CoRE MOF Database' }).locator('.tool-tile-desc')).toHaveText(/curated experimental MOF database/);
     await page.goto('/Publications.dc.html');
     await expect(page.getByRole('heading', { name: 'Publications.' })).toBeVisible();
     await expect(page.getByRole('link', { name: /MOFClassifier: A Machine Learning Approach/i })).toBeVisible();
@@ -1541,9 +1541,17 @@ test('lab statistics explain unavailable annual history and fail safely without 
   await expect(page.locator('.statistics-summary-grid')).toHaveCount(0);
 });
 
-const softwareNames = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
+// The usual order of the tools, and the order while the three tools added on
+// 2026-12-05 keep the New mark (six months; see assets/site-new.js). Tests that
+// depend on the order fix the clock, so they do not change when the mark expires.
+const softwareOrder = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
+const recentSoftware = ['CMoNet', 'IsoMPD', 'RASPA3-MBX'];
+const softwareNames = [...recentSoftware, ...softwareOrder.filter(name => !recentSoftware.includes(name))];
+const whileNew = new Date('2026-12-06T00:00:00Z');
+const homeName = (name) => (name === 'CoRE MOF Database' ? 'CoRE MOF' : name);
 
 test('homepage icons load as decoration and software tiles describe themselves on hover', async ({ page }) => {
+  await page.clock.setFixedTime(whileNew);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/index.html');
   await expect(page.locator('nav.nav a img')).toHaveCount(5);
@@ -1575,9 +1583,9 @@ test('homepage icons load as decoration and software tiles describe themselves o
     .map(image => image.getAttribute('src')))).toEqual([]);
   expect(await icons.evaluateAll(images => images.filter(image => image.getAttribute('alt') !== '').length)).toBe(0);
 
-  await expect(page.locator('.resource-card strong')).toHaveText(['CoRE MOF', ...softwareNames.slice(1)]);
+  await expect(page.locator('.resource-card strong')).toHaveText(softwareNames.map(homeName));
   const tile = page.locator('.resource-card', { hasText: 'IsoMPD' });
-  const description = tile.locator('span');
+  const description = tile.locator('.resource-tip');
   await expect(description).toHaveText('Predict isotherms from MPDs');
   await expect(description).toHaveCSS('opacity', '0');
   await tile.hover();
@@ -1585,6 +1593,7 @@ test('homepage icons load as decoration and software tiles describe themselves o
 });
 
 test('software tiles fit one screen and reveal descriptions on hover and keyboard focus', async ({ page }) => {
+  await page.clock.setFixedTime(whileNew);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/Software%20%26%20Data.dc.html');
   const tiles = page.locator('.tool-tile');
@@ -1816,6 +1825,25 @@ test('news rows carry a category icon that explains itself', async ({ page }) =>
   expect(counts.every(text => /^\d+ items?$/.test(text))).toBe(true);
   expect(counts.reduce((sum, text) => sum + parseInt(text, 10), 0)).toBe(total);
 
+  // The longest month name stays on one line, with room to spare for other fonts.
+  const dates = await page.locator('.news-date').evaluateAll(elements => elements.map(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const style = getComputedStyle(element);
+    return {
+      text: element.textContent.trim(),
+      lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+      slack: element.getBoundingClientRect().width - range.getBoundingClientRect().width,
+      nowrap: style.whiteSpace
+    };
+  }));
+  expect(dates.some(date => date.text === 'September')).toBe(true);
+  for (const date of dates) {
+    expect(date.lines).toBe(1);
+    expect(date.nowrap).toBe('nowrap');
+    expect(date.slack).toBeGreaterThan(12);
+  }
+
   const award = page.locator('.news-icon:has(img[src$="news-award.svg"])').first();
   await award.scrollIntoViewIfNeeded();
   await expect.poll(() => award.locator('img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
@@ -1880,9 +1908,9 @@ test('a software tile in the upper row shows its description above the tiles of 
     await page.mouse.move(0, 0);
     await page.evaluate(() => document.activeElement?.blur());
     await reveal();
-    await expect(upper.locator('span')).toHaveCSS('opacity', '1');
+    await expect(upper.locator('.resource-tip')).toHaveCSS('opacity', '1');
     const state = await upper.evaluate(card => {
-      const tip = card.querySelector('span').getBoundingClientRect();
+      const tip = card.querySelector('.resource-tip').getBoundingClientRect();
       const later = [...document.querySelectorAll('.resource-card')].filter(other =>
         other !== card && (card.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING));
       const covered = later.filter(other => {
@@ -1898,5 +1926,75 @@ test('a software tile in the upper row shows its description above the tiles of 
     expect(state.overlapsLaterTile).toBe(true);
     expect(state.zIndex).toBeGreaterThan(0);
     expect(state.laterZ.every(z => z === 'auto')).toBe(true);
+  }
+});
+
+test('recently added tools carry a New mark in the top right corner of their tile', async ({ page }) => {
+  await page.clock.setFixedTime(whileNew);
+  const recent = recentSoftware;
+  for (const [url, tile, name] of [['/index.html', '.resource-card', 'strong'], ['/Software%20%26%20Data.dc.html', '.tool-tile', 'h2']]) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url, { waitUntil: 'load' });
+      await expect(page.locator(tile)).toHaveCount(9);
+      const marks = page.locator(`${tile} .site-new`);
+      await expect(marks).toHaveText(['New', 'New', 'New']);
+      const placed = await marks.evaluateAll((elements, [tileSelector, nameSelector]) => elements.map(mark => {
+        const card = mark.closest(tileSelector);
+        const box = mark.getBoundingClientRect();
+        const frame = card.getBoundingClientRect();
+        return {
+          name: card.querySelector(nameSelector).textContent.trim(),
+          right: frame.right - box.right,
+          top: box.top - frame.top,
+          left: box.left - frame.left,
+          half: frame.width / 2
+        };
+      }), [tile, name]);
+      expect(placed.map(mark => mark.name)).toEqual(recent);
+      // The marked tiles are the first tiles.
+      expect(await page.locator(tile).evaluateAll((cards, nameSelector) =>
+        cards.slice(0, 3).map(card => card.querySelector(nameSelector).textContent.trim()), name)).toEqual(recent);
+      expect(await page.locator(tile).evaluateAll(cards => cards.map(card => !!card.querySelector('.site-new')))).toEqual(
+        [true, true, true, false, false, false, false, false, false]);
+      for (const mark of placed) {
+        expect(mark.right).toBeGreaterThanOrEqual(0);
+        expect(mark.right).toBeLessThan(12);
+        expect(mark.top).toBeGreaterThanOrEqual(0);
+        expect(mark.top).toBeLessThan(12);
+        expect(mark.left).toBeGreaterThan(mark.half);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  }
+  // On the Software & Data page the mark stays visible when the tile turns to its description.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const flipped = page.locator('.tool-tile', { has: page.locator('.site-new') }).first();
+  await flipped.hover();
+  await expect(flipped.locator('.tool-tile-back')).toHaveCSS('opacity', '1');
+  await expect(flipped.locator('.site-new')).toBeVisible();
+  expect(await flipped.locator('.site-new').evaluate(mark => Number(getComputedStyle(mark).zIndex))).toBeGreaterThan(0);
+});
+
+test('the New mark and the new-first order end six months after a tool was added', async ({ page }) => {
+  const pages = [['/index.html', '.resource-card', 'strong', homeName], ['/Software%20%26%20Data.dc.html', '.tool-tile', 'h2', name => name]];
+  const names = (tile, name) => page.locator(tile).evaluateAll((cards, nameSelector) =>
+    cards.map(card => card.querySelector(nameSelector).textContent.trim()), name);
+
+  // The last day of the six months: still marked and first.
+  await page.clock.setFixedTime(new Date('2027-06-04T23:59:59Z'));
+  for (const [url, tile, name, label] of pages) {
+    await page.goto(url, { waitUntil: 'load' });
+    await expect(page.locator(`${tile} .site-new`)).toHaveCount(3);
+    expect(await names(tile, name)).toEqual(softwareNames.map(label));
+  }
+
+  // Six months to the day: no mark, and the tools return to their usual places.
+  await page.clock.setFixedTime(new Date('2027-06-05T00:00:00Z'));
+  for (const [url, tile, name, label] of pages) {
+    await page.goto(url, { waitUntil: 'load' });
+    await expect(page.locator(tile)).toHaveCount(9);
+    await expect(page.locator(`${tile} .site-new`)).toHaveCount(0);
+    expect(await names(tile, name)).toEqual(softwareOrder.map(label));
   }
 });

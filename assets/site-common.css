@@ -42,3 +42,7 @@ a[aria-label="Back to top"]{border-radius:8px}
   .site-tip.site-tip-self{position:relative}
   .site-tip.site-tip-self:hover::after,.site-tip.site-tip-self:focus::after{max-width:min(300px,78vw)}
 }
+
+/* "New" mark in the top right corner of a tile for a recently added item. The tile needs
+   position:relative. assets/site-new.js decides which items carry the mark. */
+.site-new{position:absolute;top:8px;right:8px;z-index:1;padding:0 7px;border-radius:4px;background:#ffa500;color:#0b2a4a;font-family:var(--font-heading);font-size:11px;line-height:19px;font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
