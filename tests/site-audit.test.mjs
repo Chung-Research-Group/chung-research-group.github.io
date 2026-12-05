@@ -168,6 +168,12 @@ test('every referenced site icon is shipped, every shipped icon is used, and eac
   assert.equal(icons.news({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'images/icons/news-award.svg');
   assert.equal(icons.news({ parts: [{ t: 'A paper was published online.' }] }), 'images/icons/news-paper.svg');
   assert.equal(icons.news({}), 'images/icons/news-media.svg');
+  assert.equal(icons.publicationTip({ topics: ['Machine Learning'] }), 'Icon: machine learning. It shows the main topic of the paper, chosen from its labels.');
+  assert.equal(icons.newsTip({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'Icon: award or fellowship. It shows the kind of news, chosen from the text of the item.');
+  // Every icon the rules can return has a meaning to show.
+  for (const match of iconRules.matchAll(/\['(images\/icons\/[a-z0-9-]+\.svg)', \//g)) {
+    assert.match(iconRules, new RegExp("'" + match[1].replace(/[.\/]/g, '\\$&') + "': '[a-z, ]+'"), match[1]);
+  }
   for (const file of requiredPages) {
     const html = sharedChrome(await readFile(new URL('../' + file, import.meta.url), 'utf8'), file);
     for (const match of html.matchAll(/images\/icons\/([a-z0-9-]+\.svg)/g)) referenced.add(match[1]);

@@ -53,6 +53,10 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-metric-summary{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 28px;margin:20px 0 0}
 .publication-metric-summary .publication-metric{font-size:16px;color:var(--color-text)}
 .publication-metric-note{font-weight:500;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
+.publication-number-icon{display:block;line-height:0}
+@media (max-width:1300px){
+  .publication-row,.publication-metrics-row,.publication-metric-summary,.publication-metric-legend{position:relative}
+}
 .publication-notes{margin:28px 0 0;padding:16px 0 0;border-top:1px solid #dfe6ec}
 .publication-metric-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:14px;line-height:24px;color:color-mix(in srgb, var(--color-text) 68%, transparent)}
 .publication-metric-legend span{display:inline-flex;align-items:flex-start;gap:6px}
@@ -132,8 +136,8 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       </div>
       <sc-if value="{{ metricSummary.show }}" hint-placeholder-val="{{ false }}">
         <div class="publication-metric-summary" data-publication-metric-summary>
-          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="percentile" title="Papers in each OpenAlex citation percentile band among works of the same subfield, type, and year. Each paper is counted once, in its highest band."><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
-          <sc-if value="{{ metricSummary.hasInfluential }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-summary="influential" title="Citations that Semantic Scholar classifies as highly influential for the citing paper, summed over the list."><img src="images/icons/metric-influential.svg" alt="" width="24" height="24"><span class="publication-metric-text"><span>{{ metricSummary.influentialText }}</span><span class="publication-metric-note">{{ metricSummary.influentialNote }}</span></span></span></sc-if>
+          <sc-if value="{{ metricSummary.hasBands }}" hint-placeholder-val="{{ false }}"><span class="publication-metric site-tip" data-publication-summary="percentile" data-tip="{{ metricSummary.bandTip }}" tabindex="0"><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24"><span class="publication-metric-text"><sc-for list="{{ metricSummary.bands }}" as="b" hint-placeholder-count="3"><span>{{ b.text }}</span></sc-for><span class="publication-metric-note">{{ metricSummary.bandNote }}</span></span></span></sc-if>
+          <sc-if value="{{ metricSummary.hasInfluential }}" hint-placeholder-val="{{ false }}"><span class="publication-metric site-tip" data-publication-summary="influential" data-tip="{{ metricSummary.influentialTip }}" tabindex="0"><img src="images/icons/metric-influential.svg" alt="" width="24" height="24"><span class="publication-metric-text"><span>{{ metricSummary.influentialText }}</span><span class="publication-metric-note">{{ metricSummary.influentialNote }}</span></span></span></sc-if>
         </div>
       </sc-if>
     </header>
@@ -167,7 +171,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           <div>
             <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="6">
               <div class="publication-row" data-publication-no="{{ p.no }}">
-                <div class="publication-number"><span>{{ p.dispNo }}</span><img src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></div>
+                <div class="publication-number"><span>{{ p.dispNo }}</span><span class="site-tip publication-number-icon" data-tip="{{ p.iconTip }}" tabindex="-1"><img src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></span></div>
                 <div class="publication-bibliography">
                   <p style="font-family:var(--font-heading);font-weight:800;font-size:21px;line-height:29px;margin:0"><a href="{{ p.html }}" style="color:inherit;text-decoration:none" style-hover="color:var(--color-accent)">{{ p.title }}</a></p>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0">
@@ -179,8 +183,8 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
                   <sc-if value="{{ p.note }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:25px;margin:6px 0 0;font-weight:700;color:var(--color-accent-800)">{{ p.note }}</p></sc-if>
                   <sc-if value="{{ p.hasEnrichment }}" hint-placeholder-val="{{ false }}">
                     <div data-publication-enrichment class="publication-metrics-row">
-                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span class="publication-metric" data-publication-metric="citations"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy"><span class="publication-metric-text"><span>{{ p.citeText }}</span><sc-for list="{{ p.citeOthers }}" as="c" hint-placeholder-count="1"><span class="publication-metric-alt">{{ c.text }}</span></sc-for></span></span></sc-if>
-                      <sc-for list="{{ p.indicators }}" as="m" hint-placeholder-count="2"><span class="publication-metric" data-publication-metric="{{ m.id }}" title="{{ m.title }}"><img src="{{ m.icon }}" alt="" width="24" height="24" loading="lazy"><span>{{ m.text }}</span></span></sc-for>
+                      <sc-if value="{{ p.citeText }}" hint-placeholder-val="{{ false }}"><span class="publication-metric site-tip" data-publication-metric="citations" data-tip="{{ metricTips.citations }}" tabindex="-1"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy"><span class="publication-metric-text"><span>{{ p.citeText }}</span><sc-for list="{{ p.citeOthers }}" as="c" hint-placeholder-count="1"><span class="publication-metric-alt">{{ c.text }}</span></sc-for></span></span></sc-if>
+                      <sc-for list="{{ p.indicators }}" as="m" hint-placeholder-count="2"><span class="publication-metric site-tip" data-publication-metric="{{ m.id }}" data-tip="{{ m.tip }}" tabindex="-1"><img src="{{ m.icon }}" alt="" width="24" height="24" loading="lazy"><span>{{ m.text }}</span></span></sc-for>
                     </div>
                   </sc-if>
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;align-items:center">
@@ -198,10 +202,10 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       </sc-if>
       <div class="publication-notes">
         <p class="publication-metric-legend" data-publication-metric-legend>
-          <span><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy">Citations by source</span>
-          <span title="Citations received divided by citations expected for works of the same subfield, type, and year. OpenAlex values are not comparable with Scopus FWCI."><img src="images/icons/metric-fwci.svg" alt="" width="24" height="24" loading="lazy">FWCI (OpenAlex), 1.0 = world average for the field and year</span>
-          <span><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24" loading="lazy">Top 1%, 5%, or 10% by citation percentile (OpenAlex)</span>
-          <span><img src="images/icons/metric-influential.svg" alt="" width="24" height="24" loading="lazy">Highly influential citations (Semantic Scholar)</span>
+          <span class="site-tip" data-tip="{{ metricTips.citations }}" tabindex="0"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy">Citations by source</span>
+          <span class="site-tip" data-tip="{{ metricTips.fwci }}" tabindex="0"><img src="images/icons/metric-fwci.svg" alt="" width="24" height="24" loading="lazy">FWCI (OpenAlex), 1.0 = world average for the field and year</span>
+          <span class="site-tip" data-tip="{{ metricTips.percentile }}" tabindex="0"><img src="images/icons/metric-percentile.svg" alt="" width="24" height="24" loading="lazy">Top 1%, 5%, or 10% by citation percentile (OpenAlex)</span>
+          <span class="site-tip" data-tip="{{ metricTips.influential }}" tabindex="0"><img src="images/icons/metric-influential.svg" alt="" width="24" height="24" loading="lazy">Highly influential citations (Semantic Scholar)</span>
         </p>
         <p data-publication-metadata-status style="font-size:14px;line-height:21px;margin:6px 0 0;color:color-mix(in srgb, var(--color-text) 68%, transparent)">{{ metadataStatus }}</p>
       </div>
@@ -300,6 +304,7 @@ class Component extends DCLogic {
         .filter(Boolean);
       p.reviewClass = p.reviewTopic || '';
       p.icon = window.MTAP_ICONS.publication(p);
+      p.iconTip = window.MTAP_ICONS.publicationTip(p);
     });
     const HCP = ['60', '48', '22', '19'];
     const p72 = full.find(p => p.no === '72');
@@ -319,6 +324,14 @@ class Component extends DCLogic {
     const jcrBandsByDoi = this.state.jcrBands?.displayAuthorized === true
       ? this.state.jcrBands.bandsByDoi
       : {};
+    // How each indicator is calculated. Shown when a reader points at, taps,
+    // or focuses an indicator.
+    const metricTips = {
+      citations: 'Citation counts as reported by each source in the metadata snapshot. The sources index different sets of citing works, so the counts differ.',
+      fwci: 'FWCI (OpenAlex) = citations received \u00f7 citations expected for works of the same subfield, type, and publication year. 1.0 is the world average; 2.0 is twice the expected count. Not comparable with Scopus FWCI.',
+      percentile: 'OpenAlex ranks the citation count of a paper against works of the same subfield, type, and publication year. The badge shows the highest band reached: top 1% (percentile 99 or above), top 5% (95 or above), or top 10% (90 or above).',
+      influential: 'A Semantic Scholar machine-learning model marks a citation as highly influential when the cited paper has a significant effect on the citing paper. Its factors include the number of citations to the paper and the text around each one. It needs the full text of the citing paper.'
+    };
     // Highest OpenAlex citation percentile band a paper reaches: 1, 5, 10, or 0.
     const percentileBandOf = (value) => (!Number.isFinite(value) ? 0
       : (value >= 0.99 ? 1 : (value >= 0.95 ? 5 : (value >= 0.9 ? 10 : 0))));
@@ -360,7 +373,7 @@ class Component extends DCLogic {
           id: 'fwci',
           icon: 'images/icons/metric-fwci.svg',
           text: 'FWCI ' + fwci.toFixed(2),
-          title: 'Field-weighted citation impact from OpenAlex: citations received divided by citations expected for works of the same subfield, type, and year. 1.0 is the world average. Not comparable with Scopus FWCI.'
+          tip: metricTips.fwci
         });
       }
       if (percentileBand) {
@@ -368,7 +381,7 @@ class Component extends DCLogic {
           id: 'percentile',
           icon: 'images/icons/metric-percentile.svg',
           text: 'Top ' + percentileBand + '% cited',
-          title: 'OpenAlex citation percentile ' + (citationPercentile * 100).toFixed(1) + ' among works of the same subfield, type, and year.'
+          tip: 'This paper: percentile ' + (citationPercentile * 100).toFixed(1) + '. ' + metricTips.percentile
         });
       }
       if (Number.isFinite(influentialCount) && influentialCount > 0) {
@@ -376,7 +389,7 @@ class Component extends DCLogic {
           id: 'influential',
           icon: 'images/icons/metric-influential.svg',
           text: formatCount(influentialCount) + ' highly influential',
-          title: 'Citations that Semantic Scholar classifies as highly influential for the citing paper.'
+          tip: metricTips.influential
         });
       }
       p.metadataSearch = [...(enrichment?.fields || []), ...(enrichment?.keywords || [])].join(' ');
@@ -441,6 +454,8 @@ class Component extends DCLogic {
         text: 'Top ' + band + '% \u00d7 ' + percentiles.filter(value => percentileBandOf(value) === band).length
       })),
       bandNote: 'papers \u00b7 OpenAlex citation percentile',
+      bandTip: metricTips.percentile + ' Each paper is counted once.',
+      influentialTip: metricTips.influential + ' The number here is the sum over all papers in the list.',
       hasInfluential: influentialTotal > 0,
       influentialText: influentialTotal.toLocaleString('en-US') + ' highly influential '
         + (influentialTotal === 1 ? 'citation' : 'citations') + ' in '
@@ -522,6 +537,7 @@ class Component extends DCLogic {
       return { ...base, items: allItems, hasSections: false, sections: [] };
     });
     return {
+      metricTips,
       metricSummary,
       metadataStatus,
       hcpCount: HCP.length,

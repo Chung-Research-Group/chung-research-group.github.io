@@ -13,6 +13,7 @@
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
+<script src="assets/site-icons.js"></script>
 <link rel="stylesheet" href="assets/site-common.css">
 </head>
 <body id="top">
@@ -27,6 +28,15 @@ body{margin:0;background:var(--color-bg)}
 a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 nav.nav a{font-size:19px;transition:transform .12s ease}nav.nav a:hover{transform:translateY(-2px)}
 a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
+.news-year{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px 48px;padding:32px 0;border-bottom:1px solid #dfe6ec}
+.news-year-title{font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:38px;letter-spacing:-0.015em;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent)}
+.news-year-count{display:block;margin-top:6px;font-family:var(--font-body);font-weight:400;font-size:17px;line-height:24px;letter-spacing:0;color:var(--color-text)}
+.news-row{position:relative;display:grid;grid-template-columns:96px 40px minmax(0,1fr);gap:0 20px;align-items:start;padding:14px 0;border-top:1px solid #dfe6ec}
+.news-row:first-child{border-top:0;padding-top:0}
+.news-date{font-family:var(--font-heading);font-weight:800;font-size:17.5px;line-height:28px;font-feature-settings:'tnum' 1;margin:6px 0 0;color:var(--color-accent-700)}
+.news-icon{display:block;line-height:0}
+.news-icon img{display:block;width:40px;height:40px}
+.news-text{font-size:18.5px;line-height:28px;margin:6px 0 0;color:var(--color-text)}
 
 /* responsive+scale v2 */
 body{zoom:0.88}
@@ -53,6 +63,11 @@ body{zoom:0.88}
   [style*="text-align:right"],[style*="text-align: right"]{text-align:left !important}
   img,image-slot,figure{max-width:100%}
   figure{height:auto !important;min-height:180px}
+  .news-year{grid-template-columns:1fr;gap:14px;padding:24px 0}
+  .news-row{grid-template-columns:40px minmax(0,1fr);gap:0 14px}
+  .news-icon{grid-column:1;grid-row:1 / span 2}
+  .news-date{grid-column:2;grid-row:1;margin:0;font-size:16px;line-height:22px}
+  .news-text{grid-column:2;grid-row:2;margin:2px 0 0}
 }
 </style>
 </helmet>
@@ -77,13 +92,14 @@ body{zoom:0.88}
     <hr style="height:2px;border:0;margin:0;background:var(--color-divider)">
 
     <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
-      <section style="display:grid;grid-template-columns:160px 1fr;gap:20px 48px;padding:32px 0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 18%, transparent)">
-        <h2 style="font-family:var(--font-heading);font-weight:800;font-size:34px;line-height:38px;letter-spacing:-0.015em;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent)">{{ y.year }}</h2>
+      <section class="news-year" data-news-year="{{ y.year }}">
+        <h2 class="news-year-title">{{ y.year }}<span class="news-year-count">{{ y.countText }}</span></h2>
         <div>
           <sc-for list="{{ y.items }}" as="item" hint-placeholder-count="6">
-            <div style="display:grid;grid-template-columns:110px 1fr;gap:0 24px;padding:12px 0;border-top:1px solid color-mix(in srgb, var(--color-text) 14%, transparent)">
-              <p style="font-family:var(--font-heading);font-weight:800;font-size:17.5px;line-height:28px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)">{{ item.date }}</p>
-              <p style="font-size:18.5px;line-height:28px;margin:0;color:var(--color-text)"><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}" style="font-weight:700;color:var(--color-accent-700);text-decoration:none">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}" style="font-weight:700;color:var(--color-text);text-decoration:none">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.b }}" hint-placeholder-val="{{ false }}"><strong style="font-weight:700">{{ seg.t }}</strong></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><strong style="font-weight:800;color:var(--color-accent-2-600)">{{ seg.t }}</strong></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p>
+            <div class="news-row" data-news-item>
+              <p class="news-date">{{ item.date }}</p>
+              <span class="site-tip news-icon" data-tip="{{ item.iconTip }}" tabindex="-1"><img src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
+              <p class="news-text"><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}" style="font-weight:700;color:var(--color-accent-700);text-decoration:none">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}" style="font-weight:700;color:var(--color-text);text-decoration:none">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.b }}" hint-placeholder-val="{{ false }}"><strong style="font-weight:700">{{ seg.t }}</strong></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><strong style="font-weight:800;color:var(--color-accent-2-600)">{{ seg.t }}</strong></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p>
             </div>
           </sc-for>
         </div>
@@ -115,8 +131,9 @@ class Component extends DCLogic {
     news.forEach(i => {
       let g = years.find(g0 => g0.year === i.year);
       if (!g) { g = { year: i.year, items: [] }; years.push(g); }
-      g.items.push({ date: i.date, parts: i.parts });
+      g.items.push({ date: i.date, parts: i.parts, icon: window.MTAP_ICONS.news(i), iconTip: window.MTAP_ICONS.newsTip(i) });
     });
+    years.forEach(g => { g.countText = g.items.length + (g.items.length === 1 ? ' item' : ' items'); });
     return { years };
   }
 }
