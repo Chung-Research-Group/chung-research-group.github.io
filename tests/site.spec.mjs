@@ -1998,3 +1998,176 @@ test('the New mark and the new-first order end six months after a tool was added
     expect(await names(tile, name)).toEqual(softwareOrder.map(label));
   }
 });
+
+const heroGuests = [
+  ['Gases', [
+    ['h2', 'Hydrogen', 'Hydrogen (H₂)'],
+    ['n2', 'Nitrogen', 'Nitrogen (N₂)'],
+    ['o2', 'Oxygen', 'Oxygen (O₂)'],
+    ['co2', 'Carbon dioxide', 'Carbon dioxide (CO₂)'],
+    ['h2o', 'Water', 'Water (H₂O)'],
+    ['ch4', 'Methane', 'Methane (CH₄)']
+  ]],
+  ['Hydrocarbons', [
+    ['ethane', 'Ethane', 'Ethane (C₂H₆)'],
+    ['ethylene', 'Ethylene', 'Ethylene (C₂H₄)'],
+    ['hexane', 'n-Hexane', 'n-Hexane (C₆H₁₄)'],
+    ['dimethylbutane', '2,2-Dimethylbutane', '2,2-Dimethylbutane, a branched isomer of hexane'],
+    ['o-xylene', 'ortho-Xylene', 'o-Xylene'],
+    ['m-xylene', 'meta-Xylene', 'm-Xylene'],
+    ['p-xylene', 'para-Xylene', 'p-Xylene']
+  ]],
+  ['Fluorinated & ions', [
+    ['sf6', 'Sulfur hexafluoride', 'Sulfur hexafluoride (SF₆)'],
+    ['cfc', 'CFC-12', 'CFC-12 (CCl₂F₂)'],
+    ['pfoa', 'PFOA', 'PFOA (perfluorooctanoic acid)'],
+    ['plasma-ion', 'Plasma ion', 'Plasma ion (CF₃⁺)'],
+    ['lithium', 'Hydrated lithium ion', 'Hydrated lithium ion (Li⁺ with its water shell)']
+  ]]
+];
+
+test('hero lists the guest molecules in three labelled groups and names each one', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/index.html', { waitUntil: 'load' });
+  const gallery = page.locator('.hero-guests');
+  await expect(gallery).toHaveAttribute('role', 'group');
+  await expect(gallery).toHaveAttribute('aria-label', 'Molecules and ions we study');
+  await expect(gallery.locator('.hero-guest-label')).toHaveText(heroGuests.map(([label]) => label));
+
+  const found = await gallery.locator('.hero-guest-group').evaluateAll(groups => groups.map(group =>
+    [...group.querySelectorAll('.hero-guest')].map(guest => {
+      const image = guest.querySelector('img');
+      return {
+        src: image.getAttribute('src'), alt: image.getAttribute('alt'), size: `${image.getAttribute('width')}x${image.getAttribute('height')}`,
+        role: guest.getAttribute('role'), label: guest.getAttribute('aria-label'), tip: guest.dataset.tip, tabindex: guest.getAttribute('tabindex'),
+        tipClass: guest.classList.contains('site-tip') && guest.classList.contains('site-tip-self')
+      };
+    })));
+  expect(found).toEqual(heroGuests.map(([, guests]) => guests.map(([slug, label, tip]) => ({
+    src: `images/icons/molecule-${slug}.svg`, alt: '', size: '48x48', role: 'img', label, tip, tabindex: '-1', tipClass: true
+  }))));
+  const guests = gallery.locator('.hero-guest');
+  await expect(guests).toHaveCount(18);
+  await expect.poll(() => guests.locator('img').evaluateAll(images => images
+    .filter(image => !image.complete || !image.naturalWidth)
+    .map(image => image.getAttribute('src')))).toEqual([]);
+
+  // Wide screen: one line for each group, the label at the left, 48 px molecules, clear of the pore figure.
+  const layout = () => page.evaluate(() => {
+    const figure = document.querySelector('.mof-figure').getBoundingClientRect();
+    return {
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      figureLeft: figure.left, figureTop: figure.top,
+      groups: [...document.querySelectorAll('.hero-guest-group')].map(group => {
+        const label = group.querySelector('.hero-guest-label').getBoundingClientRect();
+        const boxes = [...group.querySelectorAll('.hero-guest img')].map(image => image.getBoundingClientRect());
+        return {
+          labelRight: label.right, labelBottom: label.bottom, labelTop: label.top,
+          lines: new Set(boxes.map(box => Math.round(box.top))).size,
+          left: Math.min(...boxes.map(box => box.left)), right: Math.max(...boxes.map(box => box.right)),
+          top: Math.min(...boxes.map(box => box.top)), bottom: Math.max(...boxes.map(box => box.bottom)),
+          width: boxes[0].width, height: boxes[0].height
+        };
+      })
+    };
+  });
+  const wide = await layout();
+  expect(wide.overflow).toBeLessThanOrEqual(0);
+  for (const group of wide.groups) {
+    expect(group.lines).toBe(1);
+    expect(group.left).toBeGreaterThanOrEqual(group.labelRight);
+    expect(group.right).toBeLessThan(wide.figureLeft);
+    expect(Math.abs(group.width - group.height)).toBeLessThan(0.5);
+  }
+  // The molecules of the three groups start at the same x position.
+  expect(Math.max(...wide.groups.map(group => group.left)) - Math.min(...wide.groups.map(group => group.left))).toBeLessThan(1);
+  expect(wide.groups[0].bottom).toBeLessThanOrEqual(wide.groups[1].top);
+  expect(wide.groups[1].bottom).toBeLessThanOrEqual(wide.groups[2].top);
+
+  // A narrow desktop window keeps one line for each group with slightly smaller molecules.
+  await page.setViewportSize({ width: 880, height: 900 });
+  const narrow = await layout();
+  expect(narrow.overflow).toBeLessThanOrEqual(0);
+  for (const group of narrow.groups) {
+    expect(group.lines).toBe(1);
+    expect(group.left).toBeGreaterThanOrEqual(group.labelRight);
+    expect(group.right).toBeLessThan(narrow.figureLeft);
+    expect(group.width).toBeLessThan(wide.groups[0].width);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // The name shows on hover.
+  const lithium = gallery.locator('.hero-guest[aria-label="Hydrated lithium ion"]');
+  expect(await lithium.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
+  await lithium.hover();
+  expect(await lithium.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify(heroGuests[2][1][4][2]));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.mouse.move(0, 0);
+
+  // Phone: the label is above its molecules, the molecules are 40 px, and a tap shows the name.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const phone = await layout();
+  expect(phone.overflow).toBeLessThanOrEqual(0);
+  for (const group of phone.groups) {
+    expect(group.top).toBeGreaterThanOrEqual(group.labelBottom);
+    expect(group.lines).toBeLessThanOrEqual(2);
+    expect(group.right).toBeLessThanOrEqual(390);
+    expect(group.bottom).toBeLessThanOrEqual(phone.figureTop);
+  }
+  const pfoa = gallery.locator('.hero-guest[aria-label="PFOA"]');
+  await pfoa.scrollIntoViewIfNeeded();
+  await pfoa.click();
+  expect(await pfoa.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify('PFOA (perfluorooctanoic acid)'));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+for (const file of ['index.html', 'News.dc.html', 'Publications.dc.html']) {
+  test(`navigation of ${file} stays inside a narrow desktop window`, async ({ page }) => {
+    const measure = () => page.evaluate(() => {
+      const nav = document.querySelector('nav.nav');
+      const links = [...nav.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+      return {
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        right: Math.max(...links.map(box => box.right)),
+        width: document.documentElement.clientWidth,
+        lines: new Set(links.map(box => Math.round(box.top + box.height / 2))).size
+      };
+    });
+    await page.setViewportSize({ width: 860, height: 800 });
+    await page.goto(`/${file}`, { waitUntil: 'load' });
+    await expect(page.locator('nav.nav a.btn-primary')).toBeVisible();
+    const narrow = await measure();
+    expect(narrow.overflow).toBeLessThanOrEqual(0);
+    expect(narrow.right).toBeLessThanOrEqual(narrow.width);
+    // The last link moves to a second line when the links do not fit beside the group name.
+    expect(narrow.lines).toBeLessThanOrEqual(2);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const wide = await measure();
+    expect(wide.overflow).toBeLessThanOrEqual(0);
+    expect(wide.right).toBeLessThanOrEqual(wide.width);
+    expect(wide.lines).toBe(1);
+  });
+}
+
+test('a link to a group member stops below the two-line navigation on a narrow desktop window', async ({ page }) => {
+  await page.setViewportSize({ width: 860, height: 800 });
+  await page.goto('/People.dc.html', { waitUntil: 'load' });
+  await expect(page.locator('#p-chung')).toBeVisible();
+  // A browser moves to a link target the same way as scrollIntoView, with the scroll margin.
+  const gap = await page.evaluate(() => {
+    // Targets with at least one more screen of page below them, so the page can scroll that far.
+    const targets = [...document.querySelectorAll('main [id]')].filter(element => {
+      const top = element.getBoundingClientRect().top + scrollY;
+      return element.getClientRects().length && top > 400 && top + innerHeight < document.documentElement.scrollHeight;
+    });
+    const target = targets[targets.length - 1];
+    document.documentElement.style.scrollBehavior = 'auto';
+    target.scrollIntoView({ block: 'start' });
+    const nav = document.querySelector('nav.nav').getBoundingClientRect();
+    return { count: targets.length, scrolled: scrollY, navHeight: nav.height, clear: target.getBoundingClientRect().top - nav.bottom };
+  });
+  expect(gap.count).toBeGreaterThan(0);
+  expect(gap.scrolled).toBeGreaterThan(0);
+  expect(gap.clear).toBeGreaterThanOrEqual(0);
+});
