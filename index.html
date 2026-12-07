@@ -115,8 +115,25 @@ body{zoom:0.88}
 @media(max-width:840px){.hero-eyebrow{font-size:11px;margin-bottom:14px}.home-hero h1 .hero-words{font-size:inherit!important}}
 @media(prefers-reduced-motion:reduce){.hero-term{transition:none}}
 .mof-figure{margin:0;min-width:0}
-.hero-guests{display:flex;gap:16px;margin-top:28px}
-.hero-guests img{flex:none;width:48px;height:48px}
+.hero-guests{display:grid;row-gap:10px;margin-top:28px}
+.hero-guest-group{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:center;column-gap:12px}
+.hero-guest-label{font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700)}
+.hero-guest-row{display:flex;flex-wrap:wrap;gap:8px 10px}
+.hero-guest{flex:none;line-height:0}
+.hero-guest img{display:block;width:48px;height:48px}
+/* A narrow desktop window: smaller molecules keep each group on one line. */
+@media(max-width:1000px){.hero-guest-row{gap:8px}.hero-guest img{width:44px;height:44px}}
+@media(max-width:840px){
+  .hero-guests{row-gap:12px;margin-top:22px}
+  .hero-guest-group{grid-template-columns:1fr;row-gap:4px}
+  .hero-guest-label{font-size:11px}
+  .hero-guest-row{position:relative;gap:6px 8px}
+  .hero-guest img{width:40px;height:40px}
+  /* On a phone the name starts at the left edge of the row and takes the place of the group
+     label, clear of the other rows. On wider screens it stays on the molecule. */
+  .hero-guest.site-tip.site-tip-self{position:static}
+  .hero-guest.site-tip.site-tip-self:hover::after,.hero-guest.site-tip.site-tip-self:focus::after{bottom:calc(100% + 2px);max-width:100%;padding:3px 10px;font-size:13px;line-height:18px}
+}
 .mof-stage{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:transparent}
 .mof-stage img,.mof-stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mof-stage canvas{visibility:hidden}
@@ -166,7 +183,12 @@ body{zoom:0.88}
           <p class="hero-eyebrow">Computation · Intelligence · Materials</p>
           <h1 aria-label="Agentic computing and superintelligence for materials and chemical discovery."><span class="hero-words" aria-hidden="true"><span class="hero-term is-active">Agentic computing</span><span class="hero-term">Superintelligence</span></span><span class="hero-purpose" aria-hidden="true">for materials &amp; chemical discovery.</span></h1>
           <button class="hero-words-toggle" type="button" aria-label="Pause headline" title="Pause headline" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></button>
-          <div class="hero-guests"><img src="images/icons/molecule-co2.svg" alt="" width="48" height="48"><img src="images/icons/molecule-h2o.svg" alt="" width="48" height="48"><img src="images/icons/molecule-ch4.svg" alt="" width="48" height="48"></div>
+          <!-- Guest molecules and ions the group studies. One colour for each element; see README.md. -->
+          <div class="hero-guests" role="group" aria-label="Molecules and ions we study">
+            <div class="hero-guest-group"><span class="hero-guest-label">Gases</span><span class="hero-guest-row"><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Hydrogen" data-tip="Hydrogen (H₂)" tabindex="-1"><img src="images/icons/molecule-h2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Nitrogen" data-tip="Nitrogen (N₂)" tabindex="-1"><img src="images/icons/molecule-n2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Oxygen" data-tip="Oxygen (O₂)" tabindex="-1"><img src="images/icons/molecule-o2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Carbon dioxide" data-tip="Carbon dioxide (CO₂)" tabindex="-1"><img src="images/icons/molecule-co2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Water" data-tip="Water (H₂O)" tabindex="-1"><img src="images/icons/molecule-h2o.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Methane" data-tip="Methane (CH₄)" tabindex="-1"><img src="images/icons/molecule-ch4.svg" alt="" width="48" height="48"></span></span></div>
+            <div class="hero-guest-group"><span class="hero-guest-label">Hydrocarbons</span><span class="hero-guest-row"><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Ethane" data-tip="Ethane (C₂H₆)" tabindex="-1"><img src="images/icons/molecule-ethane.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Ethylene" data-tip="Ethylene (C₂H₄)" tabindex="-1"><img src="images/icons/molecule-ethylene.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="n-Hexane" data-tip="n-Hexane (C₆H₁₄)" tabindex="-1"><img src="images/icons/molecule-hexane.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="2,2-Dimethylbutane" data-tip="2,2-Dimethylbutane, a branched isomer of hexane" tabindex="-1"><img src="images/icons/molecule-dimethylbutane.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="ortho-Xylene" data-tip="o-Xylene" tabindex="-1"><img src="images/icons/molecule-o-xylene.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="meta-Xylene" data-tip="m-Xylene" tabindex="-1"><img src="images/icons/molecule-m-xylene.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="para-Xylene" data-tip="p-Xylene" tabindex="-1"><img src="images/icons/molecule-p-xylene.svg" alt="" width="48" height="48"></span></span></div>
+            <div class="hero-guest-group"><span class="hero-guest-label">Fluorinated &amp; ions</span><span class="hero-guest-row"><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Sulfur hexafluoride" data-tip="Sulfur hexafluoride (SF₆)" tabindex="-1"><img src="images/icons/molecule-sf6.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="CFC-12" data-tip="CFC-12 (CCl₂F₂)" tabindex="-1"><img src="images/icons/molecule-cfc.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="PFOA" data-tip="PFOA (perfluorooctanoic acid)" tabindex="-1"><img src="images/icons/molecule-pfoa.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Plasma ion" data-tip="Plasma ion (CF₃⁺)" tabindex="-1"><img src="images/icons/molecule-plasma-ion.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Hydrated lithium ion" data-tip="Hydrated lithium ion (Li⁺ with its water shell)" tabindex="-1"><img src="images/icons/molecule-lithium.svg" alt="" width="48" height="48"></span></span></div>
+          </div>
         </div>
         <figure class="mof-figure" data-mof-viewer="data/mof-gallery.json?v=20261010-upright">
           <div class="mof-stage">

@@ -76,12 +76,28 @@ def star(cx: float, cy: float, outer: float, inner: float) -> str:
     return "M" + "L".join(points) + "z"
 
 
-def face(cx: float, cy: float) -> str:
+def face(cx: float, cy: float, color: str = NAVY, scale: float = 1.0) -> str:
+    """Two eyes and a smile. A smaller scale fits a smaller atom; white reads on a dark atom."""
+    smile = f"M{number(cx - 2.8 * scale)} {number(cy + 3 * scale)}q{number(2.8 * scale)} {number(2.5 * scale)} {number(5.6 * scale)} 0"
+    attrs = {"stroke_width": number(2 * scale)}
+    if color != NAVY:
+        attrs["stroke"] = color
     return (
-        circle(cx - 3.5, cy - 1, 1.5, fill=NAVY, stroke="none")
-        + circle(cx + 3.5, cy - 1, 1.5, fill=NAVY, stroke="none")
-        + path(f"M{number(cx - 2.8)} {number(cy + 3)}q2.8 2.5 5.6 0", stroke_width="2")
+        circle(cx - 3.5 * scale, cy - 1 * scale, 1.5 * scale, fill=color, stroke="none")
+        + circle(cx + 3.5 * scale, cy - 1 * scale, 1.5 * scale, fill=color, stroke="none")
+        + path(smile, **attrs)
     )
+
+
+def charge(cx: float, cy: float) -> str:
+    """A small white disc with a plus sign, for a positive ion."""
+    return circle(cx, cy, 4.2, fill=WHITE) + path(f"M{number(cx - 2.1)} {number(cy)}h4.2M{number(cx)} {number(cy - 2.1)}v4.2", stroke_width="2")
+
+
+def ring(cx: float, cy: float, radius: float) -> str:
+    """A hexagon with a vertex at the top, for an aromatic ring."""
+    points = [f"{cx + radius * math.cos(math.radians(90 - 60 * k)):.2f} {cy - radius * math.sin(math.radians(90 - 60 * k)):.2f}" for k in range(6)]
+    return "M" + "L".join(points) + "z"
 
 
 def orbit(cx: float, cy: float, rx: float, ry: float, degrees: float) -> str:
@@ -335,26 +351,143 @@ ICONS["news-media"] = (40, (
     + highlight("M23.1 13.5l-5 2.75")
 ))
 
-# ---------- hero gas molecules, 48 (centre atom r 10, outer atoms r 6.5) ----------
+# ---------- hero guest molecules, 48 ----------
+# One colour for each element, from the site palette: carbon sky, hydrogen pale blue, oxygen
+# orange, nitrogen deep blue, fluorine and chlorine green (chlorine is the larger atom), sulfur
+# orange, lithium deep blue. Atoms overlap in place of bond sticks, and one atom of each
+# molecule carries the face. Hexane isomers use one bead for each CH3, CH2 or C group; in PFOA
+# a green bead is one CF2 or CF3 group.
+CARBON, HYDROGEN, OXYGEN, NITROGEN, HALOGEN, SULFUR, LITHIUM = SKY, TINT, ORANGE, DEEP, GREEN, ORANGE, DEEP
+
+
+def atoms(positions, radius: float, fill: str) -> str:
+    return "".join(circle(x, y, radius, fill=fill) for x, y in positions)
+
+
+def around(cx: float, cy: float, distance: float, degrees) -> list:
+    """Points at a distance from a centre; 0 degrees is right and 90 degrees is up."""
+    return [(cx + distance * math.cos(math.radians(d)), cy - distance * math.sin(math.radians(d))) for d in degrees]
+
+
+# Small gases: centre atom r 10, outer atoms r 6.5; diatomics are two equal atoms.
+ICONS["molecule-h2"] = (48, (
+    circle(16.5, 24, 8, fill=HYDROGEN)
+    + circle(31.5, 24, 8, fill=HYDROGEN)
+    + highlight("M12.2 20.4q.9-1.9 2.8-2.7")
+    + face(31.5, 24, scale=0.85)
+))
+ICONS["molecule-n2"] = (48, (
+    circle(14.5, 24, 10.25, fill=NITROGEN)
+    + circle(33.5, 24, 10.25, fill=NITROGEN)
+    + highlight("M8.6 19.6q1.1-2.4 3.5-3.4")
+    + face(33.5, 24, color=WHITE)
+))
+ICONS["molecule-o2"] = (48, (
+    circle(14.5, 24, 10.25, fill=OXYGEN)
+    + circle(33.5, 24, 10.25, fill=OXYGEN)
+    + highlight("M8.6 19.6q1.1-2.4 3.5-3.4")
+    + face(33.5, 24)
+))
 ICONS["molecule-co2"] = (48, (
-    circle(8.5, 24, 6.5, fill=ORANGE)
-    + circle(39.5, 24, 6.5, fill=ORANGE)
-    + circle(24, 24, 10, fill=TINT)
+    atoms(((8.5, 24), (39.5, 24)), 6.5, OXYGEN)
+    + circle(24, 24, 10, fill=CARBON)
     + highlight("M5.6 21.6q.8-1.6 2.4-2.2")
     + face(24, 24)
 ))
 ICONS["molecule-h2o"] = (48, (
-    circle(11.5, 31, 6.5, fill=TINT)
-    + circle(36.5, 31, 6.5, fill=TINT)
-    + circle(24, 21, 10, fill=SKY)
+    atoms(((11.5, 31), (36.5, 31)), 6.5, HYDROGEN)
+    + circle(24, 21, 10, fill=OXYGEN)
     + highlight("M17.6 17.4q1.2-2.6 3.8-3.6")
     + face(24, 21)
 ))
 ICONS["molecule-ch4"] = (48, (
-    "".join(circle(x, y, 6.5, fill=TINT) for x, y in ((12.5, 12.5), (35.5, 12.5), (12.5, 35.5), (35.5, 35.5)))
-    + circle(24, 24, 10, fill=GREEN)
+    atoms(((12.5, 12.5), (35.5, 12.5), (12.5, 35.5), (35.5, 35.5)), 6.5, HYDROGEN)
+    + circle(24, 24, 10, fill=CARBON)
     + highlight("M17.6 20.4q1.2-2.6 3.8-3.6")
     + face(24, 24)
+))
+
+# Hydrocarbons.
+ICONS["molecule-ethane"] = (48, (
+    atoms(((7.5, 24), (12.5, 12.5), (12.5, 35.5), (40.5, 24), (35.5, 12.5), (35.5, 35.5)), 5, HYDROGEN)
+    + circle(17.5, 24, 8.5, fill=CARBON)
+    + circle(30.5, 24, 8.5, fill=CARBON)
+    + highlight("M12.6 20.4q.9-1.9 2.8-2.7")
+    + face(30.5, 24, scale=0.85)
+))
+ICONS["molecule-ethylene"] = (48, (
+    atoms(((9.5, 14), (9.5, 34), (38.5, 14), (38.5, 34)), 5, HYDROGEN)
+    + circle(17.5, 24, 8.5, fill=CARBON)
+    + circle(30.5, 24, 8.5, fill=CARBON)
+    + highlight("M12.6 20.4q.9-1.9 2.8-2.7")
+    + face(30.5, 24, scale=0.85)
+))
+ICONS["molecule-hexane"] = (48, (
+    atoms(((6.5, 28), (13.3, 21), (20.1, 28), (26.9, 21), (33.7, 28)), 5, CARBON)
+    + circle(39.5, 20.5, 7, fill=CARBON)
+    + face(39.5, 20.5, scale=0.75)
+))
+ICONS["molecule-dimethylbutane"] = (48, (
+    atoms(((40, 19.5), (31.5, 24), (8, 24), (20, 11.5), (20, 36.5)), 5, CARBON)
+    + circle(20, 24, 7.5, fill=CARBON)
+    + face(20, 24, scale=0.8)
+))
+ICONS["molecule-o-xylene"] = (48, (
+    atoms(((19, 13), (32.69, 20.9)), 4.8, CARBON)
+    + path(ring(19, 28.8, 11), fill=CARBON)
+    + face(19, 28.8)
+))
+ICONS["molecule-m-xylene"] = (48, (
+    atoms(((19.5, 13), (33.18, 36.7)), 4.8, CARBON)
+    + path(ring(19.5, 28.8, 11), fill=CARBON)
+    + face(19.5, 28.8)
+))
+ICONS["molecule-p-xylene"] = (48, (
+    atoms(((24, 8.2), (24, 39.8)), 4.8, CARBON)
+    + path(ring(24, 24, 11), fill=CARBON)
+    + face(24, 24)
+))
+
+# Fluorinated compounds and ions.
+ICONS["molecule-sf6"] = (48, (
+    atoms(around(24, 24, 13.5, (90, 30, 330, 270, 210, 150)), 5.5, HALOGEN)
+    + circle(24, 24, 9.5, fill=SULFUR)
+    + face(24, 24)
+))
+ICONS["molecule-cfc"] = (48, (
+    atoms(((13.5, 13.5), (34.5, 13.5)), 5.2, HALOGEN)
+    + atoms(((13, 34), (35, 34)), 7, HALOGEN)
+    + circle(24, 24, 9.5, fill=CARBON)
+    + face(24, 24)
+))
+ICONS["molecule-pfoa"] = (48, (
+    # Seven fluorinated carbons rise from the lower left to the acid head with its two oxygens.
+    atoms([(5.8 + 4.558 * k + (1.15 if k % 2 == 0 else -1.15), 36.5 - 2.65 * k + (1.98 if k % 2 == 0 else -1.98)) for k in range(7)], 4.1, HALOGEN)
+    + atoms(((29.8, 9.2), (42.2, 7.4)), 3.6, OXYGEN)
+    + circle(37, 14.5, 6.6, fill=CARBON)
+    + face(37, 14.5, scale=0.72)
+))
+ICONS["molecule-plasma-ion"] = (48, (
+    path("M9.5 3.5l-5 7.5h4l-1.5 6 6.5-8.5H9.2l2-5z", fill=ORANGE, stroke_width="2")
+    + atoms(around(22, 27, 13.5, (90, 210, 330)), 5.8, HALOGEN)
+    + circle(22, 27, 9.5, fill=CARBON)
+    + face(22, 27)
+    + charge(40.5, 9.5)
+))
+def hydrated(cx: float, cy: float, core: float, directions, shell: float, oxygen: float, hydrogen: float, reach: float) -> str:
+    """Water molecules around an ion, each with its oxygen toward the ion."""
+    return "".join(
+        atoms(around(ox, oy, reach, (direction - 55, direction + 55)), hydrogen, HYDROGEN) + circle(ox, oy, oxygen, fill=OXYGEN)
+        for direction, (ox, oy) in zip(directions, around(cx, cy, shell, directions))
+    )
+
+
+# Three waters of the hydration shell are drawn; a fourth would sit behind the ion.
+ICONS["molecule-lithium"] = (48, (
+    hydrated(24, 25, 7.5, (90, 210, 330), 12, 5.6, 3.6, 7.8)
+    + circle(24, 25, 7.5, fill=LITHIUM)
+    + face(24, 25, color=WHITE, scale=0.8)
+    + charge(41.5, 7)
 ))
 
 # ---------- mascot, 40: a framework cage with four nodes ----------
