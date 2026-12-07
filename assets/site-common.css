@@ -28,6 +28,8 @@ a[aria-label="Back to top"]{border-radius:8px}
 @media(min-width:841px){nav.nav a{white-space:nowrap}}
 /* When the links do not fit on one line with the group name, the last link moves to a second line at the right. */
 @media(min-width:841px){nav.nav{flex-wrap:wrap!important;justify-content:flex-end!important;row-gap:6px}nav.nav .nav-brand{margin-right:auto}}
+/* A two-line navigation is about 111 px tall, so a link to a part of a page stops below it. */
+@media(min-width:841px) and (max-width:1000px){html [id]{scroll-margin-top:124px}}
 @media(max-width:1099px){nav.nav a:not(.btn-primary) img{display:none}}
 
 /* Explanation on hover, tap or focus. The text is in data-tip. Up to 1300 px wide the box

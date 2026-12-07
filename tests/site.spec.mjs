@@ -2149,3 +2149,25 @@ for (const file of ['index.html', 'News.dc.html', 'Publications.dc.html']) {
     expect(wide.lines).toBe(1);
   });
 }
+
+test('a link to a group member stops below the two-line navigation on a narrow desktop window', async ({ page }) => {
+  await page.setViewportSize({ width: 860, height: 800 });
+  await page.goto('/People.dc.html', { waitUntil: 'load' });
+  await expect(page.locator('#p-chung')).toBeVisible();
+  // A browser moves to a link target the same way as scrollIntoView, with the scroll margin.
+  const gap = await page.evaluate(() => {
+    // Targets with at least one more screen of page below them, so the page can scroll that far.
+    const targets = [...document.querySelectorAll('main [id]')].filter(element => {
+      const top = element.getBoundingClientRect().top + scrollY;
+      return element.getClientRects().length && top > 400 && top + innerHeight < document.documentElement.scrollHeight;
+    });
+    const target = targets[targets.length - 1];
+    document.documentElement.style.scrollBehavior = 'auto';
+    target.scrollIntoView({ block: 'start' });
+    const nav = document.querySelector('nav.nav').getBoundingClientRect();
+    return { count: targets.length, scrolled: scrollY, navHeight: nav.height, clear: target.getBoundingClientRect().top - nav.bottom };
+  });
+  expect(gap.count).toBeGreaterThan(0);
+  expect(gap.scrolled).toBeGreaterThan(0);
+  expect(gap.clear).toBeGreaterThanOrEqual(0);
+});
