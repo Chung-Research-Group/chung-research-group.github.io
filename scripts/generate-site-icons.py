@@ -94,12 +94,6 @@ def charge(cx: float, cy: float) -> str:
     return circle(cx, cy, 4.2, fill=WHITE) + path(f"M{number(cx - 2.1)} {number(cy)}h4.2M{number(cx)} {number(cy - 2.1)}v4.2", stroke_width="2")
 
 
-def ring(cx: float, cy: float, radius: float) -> str:
-    """A hexagon with a vertex at the top, for an aromatic ring."""
-    points = [f"{cx + radius * math.cos(math.radians(90 - 60 * k)):.2f} {cy - radius * math.sin(math.radians(90 - 60 * k)):.2f}" for k in range(6)]
-    return "M" + "L".join(points) + "z"
-
-
 def orbit(cx: float, cy: float, rx: float, ry: float, degrees: float) -> str:
     dx = rx * math.cos(math.radians(degrees))
     dy = rx * math.sin(math.radians(degrees))
@@ -404,47 +398,6 @@ ICONS["molecule-ch4"] = (48, (
     atoms(((12.5, 12.5), (35.5, 12.5), (12.5, 35.5), (35.5, 35.5)), 6.5, HYDROGEN)
     + circle(24, 24, 10, fill=CARBON)
     + highlight("M17.6 20.4q1.2-2.6 3.8-3.6")
-    + face(24, 24)
-))
-
-# Hydrocarbons.
-ICONS["molecule-ethane"] = (48, (
-    atoms(((7.5, 24), (12.5, 12.5), (12.5, 35.5), (40.5, 24), (35.5, 12.5), (35.5, 35.5)), 5, HYDROGEN)
-    + circle(17.5, 24, 8.5, fill=CARBON)
-    + circle(30.5, 24, 8.5, fill=CARBON)
-    + highlight("M12.6 20.4q.9-1.9 2.8-2.7")
-    + face(30.5, 24, scale=0.85)
-))
-ICONS["molecule-ethylene"] = (48, (
-    atoms(((9.5, 14), (9.5, 34), (38.5, 14), (38.5, 34)), 5, HYDROGEN)
-    + circle(17.5, 24, 8.5, fill=CARBON)
-    + circle(30.5, 24, 8.5, fill=CARBON)
-    + highlight("M12.6 20.4q.9-1.9 2.8-2.7")
-    + face(30.5, 24, scale=0.85)
-))
-ICONS["molecule-hexane"] = (48, (
-    atoms(((6.5, 28), (13.3, 21), (20.1, 28), (26.9, 21), (33.7, 28)), 5, CARBON)
-    + circle(39.5, 20.5, 7, fill=CARBON)
-    + face(39.5, 20.5, scale=0.75)
-))
-ICONS["molecule-dimethylbutane"] = (48, (
-    atoms(((40, 19.5), (31.5, 24), (8, 24), (20, 11.5), (20, 36.5)), 5, CARBON)
-    + circle(20, 24, 7.5, fill=CARBON)
-    + face(20, 24, scale=0.8)
-))
-ICONS["molecule-o-xylene"] = (48, (
-    atoms(((19, 13), (32.69, 20.9)), 4.8, CARBON)
-    + path(ring(19, 28.8, 11), fill=CARBON)
-    + face(19, 28.8)
-))
-ICONS["molecule-m-xylene"] = (48, (
-    atoms(((19.5, 13), (33.18, 36.7)), 4.8, CARBON)
-    + path(ring(19.5, 28.8, 11), fill=CARBON)
-    + face(19.5, 28.8)
-))
-ICONS["molecule-p-xylene"] = (48, (
-    atoms(((24, 8.2), (24, 39.8)), 4.8, CARBON)
-    + path(ring(24, 24, 11), fill=CARBON)
     + face(24, 24)
 ))
 
