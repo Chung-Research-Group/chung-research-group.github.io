@@ -2008,15 +2008,6 @@ const heroGuests = [
     ['h2o', 'Water', 'Water (H₂O)'],
     ['ch4', 'Methane', 'Methane (CH₄)']
   ]],
-  ['Hydrocarbons', [
-    ['ethane', 'Ethane', 'Ethane (C₂H₆)'],
-    ['ethylene', 'Ethylene', 'Ethylene (C₂H₄)'],
-    ['hexane', 'n-Hexane', 'n-Hexane (C₆H₁₄)'],
-    ['dimethylbutane', '2,2-Dimethylbutane', '2,2-Dimethylbutane, a branched isomer of hexane'],
-    ['o-xylene', 'ortho-Xylene', 'o-Xylene'],
-    ['m-xylene', 'meta-Xylene', 'm-Xylene'],
-    ['p-xylene', 'para-Xylene', 'p-Xylene']
-  ]],
   ['Fluorinated & ions', [
     ['sf6', 'Sulfur hexafluoride', 'Sulfur hexafluoride (SF₆)'],
     ['cfc', 'CFC-12', 'CFC-12 (CCl₂F₂)'],
@@ -2026,7 +2017,7 @@ const heroGuests = [
   ]]
 ];
 
-test('hero lists the guest molecules in three labelled groups and names each one', async ({ page }) => {
+test('hero lists the guest molecules in two labelled groups and names each one', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/index.html', { waitUntil: 'load' });
@@ -2048,7 +2039,7 @@ test('hero lists the guest molecules in three labelled groups and names each one
     src: `images/icons/molecule-${slug}.svg`, alt: '', size: '48x48', role: 'img', label, tip, tabindex: '-1', tipClass: true
   }))));
   const guests = gallery.locator('.hero-guest');
-  await expect(guests).toHaveCount(18);
+  await expect(guests).toHaveCount(11);
   await expect.poll(() => guests.locator('img').evaluateAll(images => images
     .filter(image => !image.complete || !image.naturalWidth)
     .map(image => image.getAttribute('src')))).toEqual([]);
@@ -2083,9 +2074,8 @@ test('hero lists the guest molecules in three labelled groups and names each one
   // The molecules of the three groups start at the same x position.
   expect(Math.max(...wide.groups.map(group => group.left)) - Math.min(...wide.groups.map(group => group.left))).toBeLessThan(1);
   expect(wide.groups[0].bottom).toBeLessThanOrEqual(wide.groups[1].top);
-  expect(wide.groups[1].bottom).toBeLessThanOrEqual(wide.groups[2].top);
 
-  // A narrow desktop window keeps one line for each group with slightly smaller molecules.
+  // A narrow desktop window keeps one line for each group at full size.
   await page.setViewportSize({ width: 880, height: 900 });
   const narrow = await layout();
   expect(narrow.overflow).toBeLessThanOrEqual(0);
@@ -2093,7 +2083,7 @@ test('hero lists the guest molecules in three labelled groups and names each one
     expect(group.lines).toBe(1);
     expect(group.left).toBeGreaterThanOrEqual(group.labelRight);
     expect(group.right).toBeLessThan(narrow.figureLeft);
-    expect(group.width).toBeLessThan(wide.groups[0].width);
+    expect(group.width).toBe(wide.groups[0].width);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
 
@@ -2101,7 +2091,7 @@ test('hero lists the guest molecules in three labelled groups and names each one
   const lithium = gallery.locator('.hero-guest[aria-label="Hydrated lithium ion"]');
   expect(await lithium.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
   await lithium.hover();
-  expect(await lithium.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify(heroGuests[2][1][4][2]));
+  expect(await lithium.evaluate(element => getComputedStyle(element, '::after').content)).toBe(JSON.stringify(heroGuests[1][1][4][2]));
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.mouse.move(0, 0);
 
