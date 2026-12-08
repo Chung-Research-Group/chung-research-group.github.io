@@ -56,7 +56,7 @@ A tile for a recently added tool shows a "New" mark in its top right corner and 
 
 `People.dc.html` shows the members as cards in a grid. Each card ends with the record of that person in the publication list: the number of publications, the number as first or co-first author, and a list that opens on demand. Alumni rows show the number of publications. The page matches a person to an author by the full given name and family name in `data/publication-bibliography.json`. If the bibliography spells a name differently, add `author: 'Family, Given'` to that person in `people-data.js`.
 
-`Software & Data.dc.html` shows one tile for each tool, and the homepage shows the same tools as small tiles. On a pointer device, a tile shows its description on hover or keyboard focus. On a touch screen or a narrow screen, the software page always shows the description. To add a tool, add its icon to the generator, add a record to `tools` in `Software & Data.dc.html`, and add a tile to the homepage.
+`Software & Data.dc.html` shows one tile for each tool, and the homepage shows the same tools as small tiles. On a pointer device, a tile shows its description on hover or keyboard focus. On a touch screen or a narrow screen, the software page always shows the description. On a wide screen both pages show the tiles in two rows of five (the homepage uses one row of ten from 1700 px), so the list should stay at ten tools or change these layouts. To add a tool, add its icon to the generator, add a record to `tools` in `Software & Data.dc.html`, and add a tile to the homepage.
 
 ## Homepage crystal structures
 

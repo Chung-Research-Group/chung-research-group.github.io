@@ -259,6 +259,17 @@ ICONS["tool-raspa3-mbx"] = (56, (
     + circle(34.5, 49.5, 4, fill=TINT)
     + circle(41, 41, 8, fill=SKY)
 ))
+ICONS["tool-mixisobench"] = (56, (
+    # Two pure-component isotherms (sky blue and orange), the band of the model predictions
+    # around the first, and measured binary points on both.
+    path("M10.5 44C14 18 29 6 50.5 4.5V20C33 21.5 20.5 29.5 10.5 44z", fill=TINT)
+    + path("M6.5 5v43h44")
+    + path("M10.5 44C16 25 28 14.5 50 12", stroke_width="7")
+    + path("M10.5 44C16 25 28 14.5 50 12", stroke=SKY, stroke_width="3.5")
+    + path("M10.5 44C21 37 32 32.5 50 30.5", stroke_width="7")
+    + path("M10.5 44C21 37 32 32.5 50 30.5", stroke=ORANGE, stroke_width="3.5")
+    + "".join(circle(x, y, 4, fill=GREEN) for x, y in ((24.5, 21.2), (38, 14.5), (28.5, 34.8), (41, 31.6)))
+))
 
 # ---------- publication topics, 40 ----------
 ICONS["topic-reaction"] = (40, (

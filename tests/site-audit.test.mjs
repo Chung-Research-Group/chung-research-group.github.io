@@ -329,6 +329,8 @@ test('the New mark lasts six months from the date an item was added', async () =
   assert.equal(marks.isNew('CMoNet', at('2026-12-05T00:00:00Z')), true);
   assert.equal(marks.isNew('CMoNet', at('2027-06-04T23:59:59Z')), true);
   assert.equal(marks.isNew('CMoNet', at('2027-06-05T00:00:00Z')), false);
+  assert.equal(marks.isNew('MixIsoBench', at('2027-06-08T23:59:59Z')), true);
+  assert.equal(marks.isNew('MixIsoBench', at('2027-06-09T00:00:00Z')), false);
   assert.equal(marks.isNew('PACMAN', at('2026-12-06T00:00:00Z')), false);
   assert.equal(marks.isNew('Unknown', at('2026-12-06T00:00:00Z')), false);
   const items = [{ name: 'PACMAN' }, { name: 'CMoNet' }, { name: 'AIM' }, { name: 'IsoMPD' }];

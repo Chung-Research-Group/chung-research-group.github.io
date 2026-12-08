@@ -7,7 +7,8 @@
   const added = {
     'RASPA3-MBX': '2026-12-05',
     'IsoMPD': '2026-12-05',
-    'CMoNet': '2026-12-05'
+    'CMoNet': '2026-12-05',
+    'MixIsoBench': '2026-12-09'
   };
   const rank = Object.keys(added);
   const expiry = (date) => {
