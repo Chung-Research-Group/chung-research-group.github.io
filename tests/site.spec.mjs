@@ -1546,7 +1546,7 @@ test('lab statistics explain unavailable annual history and fail safely without 
 // MixIsoBench on 2026-12-09. Tests that depend on the order fix the clock, so they
 // do not change when the mark expires.
 const softwareOrder = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'MixIsoBench', 'SESAMI-APP'];
-const recentSoftware = ['RASPA3-MBX', 'IsoMPD', 'CMoNet', 'MixIsoBench'];
+const recentSoftware = ['MixIsoBench', 'RASPA3-MBX', 'IsoMPD', 'CMoNet'];
 const softwareNames = [...recentSoftware, ...softwareOrder.filter(name => !recentSoftware.includes(name))];
 const whileNew = new Date('2026-12-10T00:00:00Z');
 const homeName = (name) => (name === 'CoRE MOF Database' ? 'CoRE MOF' : name);
