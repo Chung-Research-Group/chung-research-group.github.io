@@ -5,6 +5,7 @@
 (function (root) {
   const MONTHS = 6;
   const added = {
+    'MixIsoBench': '2026-12-09',
     'RASPA3-MBX': '2026-12-05',
     'IsoMPD': '2026-12-05',
     'CMoNet': '2026-12-05'

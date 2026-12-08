@@ -64,10 +64,10 @@ test.describe('static content without JavaScript', () => {
   test('publication, member, software and recruiting information remain readable', async ({ page }) => {
     await page.goto('/index.html');
     await expect(page.locator('.mof-poster')).toBeVisible();
-    await expect(page.locator('.resource-card')).toHaveCount(9);
+    await expect(page.locator('.resource-card')).toHaveCount(10);
     await expect(page.getByRole('button', { name: /rotation/ })).toHaveCount(0);
     await page.goto('/Software%20%26%20Data.dc.html');
-    await expect(page.locator('.tool-tile')).toHaveCount(9);
+    await expect(page.locator('.tool-tile')).toHaveCount(10);
     await expect(page.locator('.tool-tile', { hasText: 'CoRE MOF Database' }).locator('.tool-tile-desc')).toHaveText(/curated experimental MOF database/);
     await page.goto('/Publications.dc.html');
     await expect(page.getByRole('heading', { name: 'Publications.' })).toBeVisible();
@@ -1541,13 +1541,14 @@ test('lab statistics explain unavailable annual history and fail safely without 
   await expect(page.locator('.statistics-summary-grid')).toHaveCount(0);
 });
 
-// The usual order of the tools, and the order while the three tools added on
-// 2026-12-05 keep the New mark (six months; see assets/site-new.js). Tests that
-// depend on the order fix the clock, so they do not change when the mark expires.
-const softwareOrder = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'SESAMI-APP'];
-const recentSoftware = ['RASPA3-MBX', 'IsoMPD', 'CMoNet'];
+// The usual order of the tools, and the order while the tools added in December 2026
+// keep the New mark (six months; see assets/site-new.js): three on 2026-12-05 and
+// MixIsoBench on 2026-12-09. Tests that depend on the order fix the clock, so they
+// do not change when the mark expires.
+const softwareOrder = ['CoRE MOF Database', 'PACMAN', 'MOFClassifier', 'CMoNet', 'IsoMPD', 'GWP Estimator', 'RASPA3-MBX', 'AIM', 'MixIsoBench', 'SESAMI-APP'];
+const recentSoftware = ['MixIsoBench', 'RASPA3-MBX', 'IsoMPD', 'CMoNet'];
 const softwareNames = [...recentSoftware, ...softwareOrder.filter(name => !recentSoftware.includes(name))];
-const whileNew = new Date('2026-12-06T00:00:00Z');
+const whileNew = new Date('2026-12-10T00:00:00Z');
 const homeName = (name) => (name === 'CoRE MOF Database' ? 'CoRE MOF' : name);
 
 test('homepage icons load as decoration and software tiles describe themselves on hover', async ({ page }) => {
@@ -1597,10 +1598,19 @@ test('software tiles fit one screen and reveal descriptions on hover and keyboar
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/Software%20%26%20Data.dc.html');
   const tiles = page.locator('.tool-tile');
-  await expect(tiles).toHaveCount(9);
+  await expect(tiles).toHaveCount(10);
   await expect(page.locator('h2.tool-tile-name')).toHaveText(softwareNames);
   const last = await tiles.last().boundingBox();
   expect(last.y + last.height).toBeLessThanOrEqual(900);
+  // Two rows of five tiles, and every description fits its tile.
+  const rows = await tiles.evaluateAll(cards => cards.reduce((counts, card) => {
+    const top = Math.round(card.getBoundingClientRect().top);
+    counts[top] = (counts[top] || 0) + 1;
+    return counts;
+  }, {}));
+  expect(Object.values(rows)).toEqual([5, 5]);
+  expect(await page.locator('.tool-tile-back').evaluateAll(backs => backs.filter(back => back.scrollHeight - back.clientHeight > 1).length)).toBe(0);
+  await expect(tiles.filter({ hasText: 'MixIsoBench' })).toHaveAttribute('href', 'https://chung-research-group.github.io/MixIsoBench/');
 
   const tile = tiles.filter({ hasText: 'PACMAN' });
   const front = tile.locator('.tool-tile-front'), back = tile.locator('.tool-tile-back');
@@ -1627,8 +1637,8 @@ test('software descriptions stay visible on narrow screens', async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/Software%20%26%20Data.dc.html');
   const descriptions = page.locator('.tool-tile-desc');
-  await expect(descriptions).toHaveCount(9);
-  for (const index of [0, 4, 8]) {
+  await expect(descriptions).toHaveCount(10);
+  for (const index of [0, 4, 9]) {
     await descriptions.nth(index).scrollIntoViewIfNeeded();
     await expect(descriptions.nth(index)).toBeVisible();
     await expect(page.locator('.tool-tile-back').nth(index)).toHaveCSS('opacity', '1');
@@ -1895,12 +1905,13 @@ test('homepage ends with one Group Activities photo for each year, newest first'
 });
 
 test('a software tile in the upper row shows its description above the tiles of the lower row', async ({ page }) => {
-  // Below 1400 px the nine tiles wrap to two rows, so a description of the
+  // Below 1700 px the ten tiles form two rows of five, so a description of the
   // upper row falls on the lower row.
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/index.html', { waitUntil: 'load' });
   const cards = page.locator('.resource-card');
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
+  expect(await cards.evaluateAll(tiles => new Set(tiles.map(tile => Math.round(tile.getBoundingClientRect().top))).size)).toBe(2);
   const upper = cards.nth(2);
   await upper.scrollIntoViewIfNeeded();
   expect(await upper.evaluate(card => getComputedStyle(card).zIndex)).toBe('auto');
@@ -1936,9 +1947,9 @@ test('recently added tools carry a New mark in the top right corner of their til
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(url, { waitUntil: 'load' });
-      await expect(page.locator(tile)).toHaveCount(9);
+      await expect(page.locator(tile)).toHaveCount(10);
       const marks = page.locator(`${tile} .site-new`);
-      await expect(marks).toHaveText(['New', 'New', 'New']);
+      await expect(marks).toHaveText(recent.map(() => 'New'));
       const placed = await marks.evaluateAll((elements, [tileSelector, nameSelector]) => elements.map(mark => {
         const card = mark.closest(tileSelector);
         const box = mark.getBoundingClientRect();
@@ -1954,9 +1965,9 @@ test('recently added tools carry a New mark in the top right corner of their til
       expect(placed.map(mark => mark.name)).toEqual(recent);
       // The marked tiles are the first tiles.
       expect(await page.locator(tile).evaluateAll((cards, nameSelector) =>
-        cards.slice(0, 3).map(card => card.querySelector(nameSelector).textContent.trim()), name)).toEqual(recent);
+        cards.slice(0, 4).map(card => card.querySelector(nameSelector).textContent.trim()), name)).toEqual(recent.map(homeName));
       expect(await page.locator(tile).evaluateAll(cards => cards.map(card => !!card.querySelector('.site-new')))).toEqual(
-        [true, true, true, false, false, false, false, false, false]);
+        softwareNames.map(tool => recent.includes(tool)));
       for (const mark of placed) {
         expect(mark.right).toBeGreaterThanOrEqual(0);
         expect(mark.right).toBeLessThan(12);
@@ -1981,19 +1992,28 @@ test('the New mark and the new-first order end six months after a tool was added
   const names = (tile, name) => page.locator(tile).evaluateAll((cards, nameSelector) =>
     cards.map(card => card.querySelector(nameSelector).textContent.trim()), name);
 
-  // The last day of the six months: still marked and first.
+  // The last day of the six months for the tools added on 2026-12-05: all still marked and first.
   await page.clock.setFixedTime(new Date('2027-06-04T23:59:59Z'));
   for (const [url, tile, name, label] of pages) {
     await page.goto(url, { waitUntil: 'load' });
-    await expect(page.locator(`${tile} .site-new`)).toHaveCount(3);
+    await expect(page.locator(`${tile} .site-new`)).toHaveCount(4);
     expect(await names(tile, name)).toEqual(softwareNames.map(label));
   }
 
-  // Six months to the day: no mark, and the tools return to their usual places.
+  // Six months to the day: those three return to their usual places; MixIsoBench keeps its mark.
   await page.clock.setFixedTime(new Date('2027-06-05T00:00:00Z'));
+  const later = ['MixIsoBench', ...softwareOrder.filter(tool => tool !== 'MixIsoBench')];
   for (const [url, tile, name, label] of pages) {
     await page.goto(url, { waitUntil: 'load' });
-    await expect(page.locator(tile)).toHaveCount(9);
+    await expect(page.locator(`${tile} .site-new`)).toHaveCount(1);
+    expect(await names(tile, name)).toEqual(later.map(label));
+  }
+
+  // Six months after 2026-12-09: no mark, and every tool is in its usual place.
+  await page.clock.setFixedTime(new Date('2027-06-09T00:00:00Z'));
+  for (const [url, tile, name, label] of pages) {
+    await page.goto(url, { waitUntil: 'load' });
+    await expect(page.locator(tile)).toHaveCount(10);
     await expect(page.locator(`${tile} .site-new`)).toHaveCount(0);
     expect(await names(tile, name)).toEqual(softwareOrder.map(label));
   }

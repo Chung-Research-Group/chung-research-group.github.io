@@ -259,6 +259,18 @@ ICONS["tool-raspa3-mbx"] = (56, (
     + circle(34.5, 49.5, 4, fill=TINT)
     + circle(41, 41, 8, fill=SKY)
 ))
+# MixIsoBench: the mark of its logo (docs/assets/mixisobench-logo.svg in its repository), scaled
+# to this grid. Two pure-component isotherms, sky blue above and orange below, and four measured
+# points on each, as white discs with a green ring.
+MIXISOBENCH_UPPER = "M10.35 45.15L10.97 42.25L11.58 39.77L12.20 37.64L12.82 35.78L13.43 34.14L14.05 32.69L16.52 28.25L18.99 25.19L21.45 22.96L23.92 21.27L26.39 19.93L28.86 18.85L31.32 17.97L33.79 17.22L36.26 16.59L38.73 16.04L41.20 15.57L43.66 15.15L46.13 14.78L47.37 14.61"
+MIXISOBENCH_LOWER = "M10.35 45.15L10.97 44.40L11.58 43.70L12.20 43.05L12.82 42.43L13.43 41.85L14.05 41.31L16.52 39.41L18.99 37.87L21.45 36.60L23.92 35.52L26.39 34.61L28.86 33.81L31.32 33.12L33.79 32.52L36.26 31.98L38.73 31.50L41.20 31.07L43.66 30.68L46.13 30.32L47.37 30.16"
+ICONS["tool-mixisobench"] = (56, (
+    path("M6.5 6v43h44.5")
+    + path(MIXISOBENCH_LOWER, stroke_width="6.6") + path(MIXISOBENCH_LOWER, stroke=ORANGE, stroke_width="3.4")
+    + path(MIXISOBENCH_UPPER, stroke_width="6.6") + path(MIXISOBENCH_UPPER, stroke=SKY, stroke_width="3.4")
+    + "".join(circle(x, y, 3.2, fill=WHITE, stroke=GREEN, stroke_width="2.3") for x, y in (
+        (14.79, 40.7), (23.67, 35.62), (35.52, 32.14), (47.37, 30.16), (14.79, 31.16), (23.67, 21.42), (35.52, 16.77), (47.37, 14.61)))
+))
 
 # ---------- publication topics, 40 ----------
 ICONS["topic-reaction"] = (40, (
