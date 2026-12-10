@@ -1633,6 +1633,29 @@ test('software tiles fit one screen and reveal descriptions on hover and keyboar
   await expect(tiles.filter({ hasText: 'RASPA3-MBX' })).toHaveAttribute('href', 'https://github.com/Chung-Research-Group/RASPA3-MBX');
 });
 
+test('IsoMPD links separately to the web app and source on desktop and mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/Software%20%26%20Data.dc.html');
+  const appLink = page.getByRole('link', { name: 'Open the IsoMPD web app', exact: true });
+  const sourceLink = page.locator('.tool-tile', { hasText: 'IsoMPD' });
+  await expect(appLink).toBeVisible();
+  await expect(appLink).toHaveAttribute('href', 'https://chung-research-group.github.io/IsoMPD/');
+  await expect(sourceLink).toHaveAttribute('href', 'https://github.com/Chung-Research-Group/IsoMPD');
+  expect(await appLink.evaluate(link => link.parentElement.querySelector('.tool-tile') !== null && link.parentElement.closest('a') === null)).toBe(true);
+  await sourceLink.hover();
+  await expect(sourceLink.locator('.tool-tile-link')).toHaveText(/Source code on GitHub/);
+  await appLink.focus();
+  await expect(appLink).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await appLink.scrollIntoViewIfNeeded();
+  await expect(appLink).toBeInViewport();
+  await expect(sourceLink.locator('.tool-tile-back')).toHaveCSS('opacity', '1');
+  const description = await sourceLink.locator('.tool-tile-back').boundingBox();
+  const app = await appLink.boundingBox();
+  expect(description.y + description.height).toBeLessThanOrEqual(app.y + 1);
+});
+
 test('software descriptions stay visible on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/Software%20%26%20Data.dc.html');
