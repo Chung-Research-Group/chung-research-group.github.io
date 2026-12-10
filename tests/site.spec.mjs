@@ -1641,7 +1641,7 @@ test('IsoMPD links separately to the web app and source on desktop and mobile', 
   await expect(appLink).toBeVisible();
   await expect(appLink).toHaveAttribute('href', 'https://chung-research-group.github.io/IsoMPD/');
   await expect(sourceLink).toHaveAttribute('href', 'https://github.com/Chung-Research-Group/IsoMPD');
-  expect(await appLink.evaluate(link => link.parentElement.querySelector('.tool-tile') !== null && link.parentElement.closest('a') === null)).toBe(true);
+  expect(await appLink.evaluate(link => link.parentElement.matches('.tool-tile-shell--app') && link.parentElement.querySelector('.tool-tile') !== null && link.parentElement.closest('a') === null)).toBe(true);
   await sourceLink.hover();
   await expect(sourceLink.locator('.tool-tile-link')).toHaveText(/Source code on GitHub/);
   await appLink.focus();
