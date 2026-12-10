@@ -58,6 +58,17 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
 .tool-tile-back strong{display:none;font-family:var(--font-heading);font-size:17px;line-height:1.3;font-weight:800}
 .tool-tile-desc{font-size:15px;line-height:1.5}
 .tool-tile-link{font-size:15px;line-height:1.4;font-weight:700;color:var(--color-accent-700)}
+.tool-tile-shell{display:contents}
+.tool-tile-shell--app{display:grid;position:relative;min-width:0}
+.tool-tile-shell--app>.tool-tile{padding-bottom:48px}
+.tool-tile-app{position:absolute;z-index:2;inset:auto 10px 9px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 8px;border-radius:5px;background:var(--color-accent-100);color:var(--color-accent-700);font-size:15px;font-weight:700;text-align:center;text-decoration:none}
+.tool-tile-app:hover,.tool-tile-app:focus-visible{color:var(--color-accent-800);background:var(--color-accent-200);text-decoration:underline}
+.tool-tile-app:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+@media(hover:hover) and (min-width:841px){
+  .tool-tile-shell--app>.tool-tile{padding-bottom:0}
+  .tool-tile-shell--app .tool-tile-front{padding-bottom:58px}
+  .tool-tile-shell--app .tool-tile-back{bottom:46px}
+}
 @media(hover:hover) and (min-width:841px){
   .tool-hint{display:block}
   .tool-tile{min-height:192px}
@@ -103,11 +114,16 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
       <p class="tool-hint">Hover over a tile, or focus it with the keyboard, to read its description.</p>
       <div class="tool-grid">
         <sc-for list="{{ tools }}" as="t" hint-placeholder-count="10">
-          <a class="tool-tile" href="{{ t.url }}">
-            <span class="tool-tile-front"><img src="{{ t.icon }}" alt="" width="56" height="56" loading="lazy"><span class="tool-tile-title"><h2 class="tool-tile-name">{{ t.name }}</h2><span class="tool-tile-kind" style="color:{{ t.c }}">{{ t.kind }}</span></span></span>
-            <span class="tool-tile-back"><strong>{{ t.name }}</strong><span class="tool-tile-desc">{{ t.desc }}</span><span class="tool-tile-link">{{ t.linkLabel }} ↗</span></span>
-            <sc-if value="{{ t.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if>
-          </a>
+          <div class="tool-tile-shell {{ t.appTileClass }}">
+            <a class="tool-tile" href="{{ t.url }}">
+              <span class="tool-tile-front"><img src="{{ t.icon }}" alt="" width="56" height="56" loading="lazy"><span class="tool-tile-title"><h2 class="tool-tile-name">{{ t.name }}</h2><span class="tool-tile-kind" style="color:{{ t.c }}">{{ t.kind }}</span></span></span>
+              <span class="tool-tile-back"><strong>{{ t.name }}</strong><span class="tool-tile-desc">{{ t.desc }}</span><span class="tool-tile-link">{{ t.linkLabel }} ↗</span></span>
+              <sc-if value="{{ t.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if>
+            </a>
+            <sc-if value="{{ t.appUrl }}" hint-placeholder-val="{{ false }}">
+              <a class="tool-tile-app" href="{{ t.appUrl }}" aria-label="Open the IsoMPD web app">Open the web app <span aria-hidden="true">↗</span></a>
+            </sc-if>
+          </div>
         </sc-for>
       </div>
     </section>
@@ -137,7 +153,7 @@ class Component extends DCLogic {
         desc: 'A machine learning approach for validating computation-ready metal–organic frameworks.' },
       { name: 'CMoNet', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-cmonet.svg', url: github + 'CMoNet', linkLabel: 'Source code on GitHub',
         desc: 'A charge-aware multi-modal neural network that predicts the water affinity of MOFs and classifies them as hydrophilic or hydrophobic.' },
-      { name: 'IsoMPD', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub',
+      { name: 'IsoMPD', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-isompd.svg', url: github + 'IsoMPD', linkLabel: 'Source code on GitHub', appUrl: 'https://chung-research-group.github.io/IsoMPD/',
         desc: 'Predicts the macrostate probability distribution of CO₂, CH₄, or N₂ in a MOF from two short simulations per gas, which gives the isotherms from 250 to 350 K.' },
       { name: 'GWP Estimator', kind: 'Machine learning', c: learning, icon: 'images/icons/tool-gwp-estimator.svg', url: 'GWP-estimator.dc.html', linkLabel: 'Details & citation',
         desc: 'A machine learning model that predicts the atmospheric lifetime and the global warming potential (GWP) of small molecules.' },
@@ -151,7 +167,7 @@ class Component extends DCLogic {
         desc: 'An accessible interface for surface area calculation of materials from adsorption isotherms, going beyond standard BET analysis.' }
     ];
     // assets/site-new.js adds the New mark and lists new tools first.
-    return { tools: window.MTAP_NEW.mark(tools) };
+    return { tools: window.MTAP_NEW.mark(tools.map(t => ({ ...t, appTileClass: t.appUrl ? 'tool-tile-shell--app' : '' }))) };
   }
 }
 </script>
