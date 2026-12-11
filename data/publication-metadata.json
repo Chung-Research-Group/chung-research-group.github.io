@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-11T17:26:29.857Z",
+  "snapshotUpdatedAt": "2026-12-11T19:53:13.772Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
+      "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
     },
     "openAlex": {
       "status": "ok",
@@ -30,7 +30,7 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4798,
+    "semanticScholarCitations": 4809,
     "openAlexCitations": 6450,
     "googleScholarCitations": 6355
   },
@@ -1080,7 +1080,7 @@
         "paperId": "ae38a7f6144111041fa59334f7455f2c0c05c063",
         "url": "https://www.semanticscholar.org/paper/ae38a7f6144111041fa59334f7455f2c0c05c063",
         "title": "Integrating Macrostate Probability Distributions with Swing Adsorption Modeling for Binary/Ternary Gas Separation",
-        "citationCount": 0,
+        "citationCount": 1,
         "influentialCitationCount": 0,
         "referenceCount": 53,
         "fields": [
@@ -1157,7 +1157,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -1456,7 +1456,7 @@
         "paperId": "229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "url": "https://www.semanticscholar.org/paper/229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "title": "MOFClassifier: A Machine Learning Approach for Validating Computation-Ready Metal-Organic Frameworks.",
-        "citationCount": 17,
+        "citationCount": 18,
         "influentialCitationCount": 0,
         "referenceCount": 7,
         "fields": [
@@ -1558,7 +1558,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-01T21:36:22.744Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -1906,7 +1906,7 @@
         "paperId": "491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "url": "https://www.semanticscholar.org/paper/491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "title": "CoRE MOF DB: A curated experimental metal-organic framework database with machine-learned properties for integrated material-process screening",
-        "citationCount": 128,
+        "citationCount": 130,
         "influentialCitationCount": 1,
         "referenceCount": 146,
         "fields": [
@@ -2017,7 +2017,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-09T17:02:03.149Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -2498,7 +2498,7 @@
         "paperId": "b2c33705cd487f0fd79782db57247e8e107745e0",
         "url": "https://www.semanticscholar.org/paper/b2c33705cd487f0fd79782db57247e8e107745e0",
         "title": "Computational Exploration of Adsorption-Based Hydrogen Storage in Mg-Alkoxide Functionalized Covalent-Organic Frameworks (COFs): Force-Field and Machine Learning Models.",
-        "citationCount": 17,
+        "citationCount": 18,
         "influentialCitationCount": 0,
         "referenceCount": 49,
         "fields": [
@@ -2614,7 +2614,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-08-27T14:20:58.566Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -2804,7 +2804,7 @@
         "paperId": "e86066b21125618a2ce45ddc393277597380d34c",
         "url": "https://www.semanticscholar.org/paper/e86066b21125618a2ce45ddc393277597380d34c",
         "title": "PACMAN: A Robust Partial Atomic Charge Predicter for Nanoporous Materials Based on Crystal Graph Convolution Networks.",
-        "citationCount": 47,
+        "citationCount": 48,
         "influentialCitationCount": 1,
         "referenceCount": 66,
         "fields": [
@@ -2923,7 +2923,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-05T12:17:10.213Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -4010,7 +4010,7 @@
         "paperId": "8591a9b7e65fa0516a1219799b87db1795018306",
         "url": "https://www.semanticscholar.org/paper/8591a9b7e65fa0516a1219799b87db1795018306",
         "title": "High-Throughput, Multiscale Computational Screening of Metal–Organic Frameworks for Xe/Kr Separation with Machine-Learned Parameters",
-        "citationCount": 16,
+        "citationCount": 17,
         "influentialCitationCount": 1,
         "referenceCount": 57,
         "fields": [
@@ -4113,7 +4113,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-10-03T09:17:10.248Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7500,7 +7500,7 @@
         "paperId": "47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "url": "https://www.semanticscholar.org/paper/47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 778,
+        "citationCount": 780,
         "influentialCitationCount": 23,
         "referenceCount": 75,
         "fields": [
@@ -7617,7 +7617,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -9924,7 +9924,7 @@
         "paperId": "830353689e68e8d68002fff4699c43557761f079",
         "url": "https://www.semanticscholar.org/paper/830353689e68e8d68002fff4699c43557761f079",
         "title": "High-Throughput Screening of Metal-Organic Frameworks for CO2 Capture in the Presence of Water.",
-        "citationCount": 23,
+        "citationCount": 24,
         "influentialCitationCount": 0,
         "referenceCount": 58,
         "fields": [
@@ -10071,7 +10071,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-30T14:01:07.460Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10451,7 +10451,7 @@
         "paperId": "6efacf8930daa62031b27237227bdccbfb0c20b4",
         "url": "https://www.semanticscholar.org/paper/6efacf8930daa62031b27237227bdccbfb0c20b4",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 671,
+        "citationCount": 672,
         "influentialCitationCount": 10,
         "referenceCount": 35,
         "fields": [
@@ -10593,7 +10593,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
+          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
