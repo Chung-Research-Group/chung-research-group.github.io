@@ -11,7 +11,7 @@
     ['images/icons/topic-adsorption.svg', /Adsorption|Capture|Separation|Storage|Adsorber|Membrane|Upgrading|Sweetening|Nanofiltration|Distillation|Chiller/]
   ];
   const newsRules = [
-    ['images/icons/news-award.svg', /\b(award|prize|won|fellowship|scholarship|challenge)\b/i],
+    ['images/icons/news-award.svg', /\b(awards?|awarded|grants?|prize|won|fellowship|scholarship|challenge)\b/i],
     ['images/icons/news-people.svg', /\b(joins?|joined|defended|graduates?|graduated|visiting|welcome)\b/i],
     ['images/icons/news-media.svg', /\b(quoted|featured|interview|highlighted|press)\b/i],
     ['images/icons/news-paper.svg', /\b(papers?|published|article|review)\b/i]
