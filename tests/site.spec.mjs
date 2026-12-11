@@ -1559,7 +1559,8 @@ test('homepage icons load as decoration and software tiles describe themselves o
   await expect(page.locator('[data-home-publication] img.home-row-icon')).toHaveCount(3);
   await expect(page.locator('[data-home-news] img.home-row-icon')).toHaveCount(3);
   // Each row icon names its meaning on hover, tap or pointer focus.
-  const homeTips = await page.locator('[data-home-publication] .home-row-tip, [data-home-news] .home-row-tip').evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  const tipsOf = selector => page.locator(selector).evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  const homeTips = [...await tipsOf('[data-home-publication] .home-row-tip'), ...await tipsOf('[data-home-news] .home-row-tip')];
   expect(homeTips).toHaveLength(6);
   const paperMeanings = ['Review', 'Battery and electrochemistry', 'Machine learning', 'Data curation and infrastructure', 'Reaction and catalysis', 'Adsorption and separation', 'Molecular simulation and theory'];
   const newsMeanings = ['Award', 'Group members', 'Media and announcements', 'Publication'];
@@ -1898,7 +1899,8 @@ test('homepage ends with one Group Activities photo for each year, newest first'
   await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-activities.svg');
   await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
   // It is the last section of the page, after News.
-  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Group activities']);
+  // News and the latest publications come right after the hero, above Software & data; Group Activities is last.
+  expect(await page.locator('main [data-screen-label]').evaluateAll(sections => sections.map(s => s.dataset.screenLabel))).toEqual(['Hero', 'News', 'Latest publications', 'Software and data', 'Group activities']);
 
   const photos = section.locator('[data-home-activity]');
   const years = await photos.evaluateAll(figures => figures.map(figure => figure.dataset.homeActivity));
@@ -1928,7 +1930,7 @@ test('homepage ends with one Group Activities photo for each year, newest first'
 });
 
 test('a software tile in the upper row shows its description above the tiles of the lower row', async ({ page }) => {
-  // Below 1700 px the ten tiles form two rows of five, so a description of the
+  // The ten tiles form two rows of five, so a description of the
   // upper row falls on the lower row.
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/index.html', { waitUntil: 'load' });
@@ -2203,4 +2205,64 @@ test('a link to a group member stops below the two-line navigation on a narrow d
   expect(gap.count).toBeGreaterThan(0);
   expect(gap.scrolled).toBeGreaterThan(0);
   expect(gap.clear).toBeGreaterThanOrEqual(0);
+});
+
+test('homepage puts the statement under the headline and news beside the latest publications', async ({ page }) => {
+  for (const [width, columns] of [[1440, 2], [1024, 1], [390, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/index.html', { waitUntil: 'load' });
+    await expect(page.locator('.hero-copy > .home-hero-intro')).toHaveCount(1);
+    const layout = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const news = box('.home-updates [data-screen-label="News"]'), pubs = box('.home-updates [data-screen-label="Latest publications"]');
+      const heading = [...document.querySelectorAll('.home-section-heading')].map(header => {
+        const title = header.querySelector('h2').getBoundingClientRect(), link = header.querySelector(':scope > a').getBoundingClientRect();
+        return Math.round(link.top) >= Math.round(title.bottom) ? 0 : Math.abs((title.top + title.bottom) / 2 - (link.top + link.bottom) / 2);
+      });
+      return {
+        intro: box('.home-hero-intro'), h1: box('.home-hero h1'), guests: box('.hero-guests'),
+        news, pubs, software: box('[data-screen-label="Software and data"]'), heading,
+        overflow: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+    expect(layout.overflow).toBeLessThanOrEqual(0);
+    expect(layout.intro.top).toBeGreaterThanOrEqual(layout.h1.bottom);
+    expect(layout.intro.bottom).toBeLessThanOrEqual(layout.guests.top);
+    if (columns === 2) {
+      expect(Math.abs(layout.news.top - layout.pubs.top)).toBeLessThan(1);
+      expect(layout.pubs.left).toBeGreaterThan(layout.news.right);
+    } else {
+      expect(layout.pubs.top).toBeGreaterThanOrEqual(layout.news.bottom);
+    }
+    expect(layout.software.top).toBeGreaterThanOrEqual(Math.max(layout.news.bottom, layout.pubs.bottom));
+    // Each "All ..." link sits on the line of its heading, or on its own line below it on a phone.
+    for (const offset of layout.heading) expect(offset).toBeLessThan(2);
+  }
+});
+
+test('pages keep at most 1440 px of content on a wide screen, centred, with the navigation aligned to it', async ({ page }) => {
+  for (const file of ['index.html', 'News.dc.html', 'People.dc.html', 'Publications.dc.html', 'Software%20%26%20Data.dc.html']) {
+    const spans = [];
+    for (const width of [1920, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${file}`, { waitUntil: 'load' });
+      const box = await page.evaluate(() => {
+        const links = [...document.querySelectorAll('nav.nav a')].map(link => link.getBoundingClientRect());
+        const heading = document.querySelector('main h1').getBoundingClientRect();
+        return {
+          left: Math.min(...links.map(link => link.left)), right: Math.max(...links.map(link => link.right)),
+          heading: heading.left, width: document.documentElement.clientWidth,
+          overflow: document.documentElement.scrollWidth - innerWidth
+        };
+      });
+      expect(box.overflow).toBeLessThanOrEqual(0);
+      // Centred: the same margin on both sides, and the page heading starts at the left edge of the navigation.
+      expect(Math.abs(box.left - (box.width - box.right))).toBeLessThan(3);
+      expect(Math.abs(box.heading - box.left)).toBeLessThan(3);
+      spans.push(box.right - box.left);
+    }
+    // The content does not grow past the maximum width.
+    expect(Math.abs(spans[0] - spans[1])).toBeLessThan(2);
+    expect(spans[0]).toBeLessThan(1920 * 0.8);
+  }
 });
