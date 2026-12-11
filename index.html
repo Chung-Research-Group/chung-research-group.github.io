@@ -38,8 +38,8 @@ nav.nav a{font-size:19px;transition:transform .12s ease}nav.nav a:hover{transfor
 a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 
 /* A quiet hierarchy: introduction, research, tools, then recent activity. */
-.home-section{padding:44px 0;border-top:1px solid #dfe6ec}
-.home-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
+.home-section{padding:40px 0;border-top:1px solid #dfe6ec}
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
 .home-section-heading h2{display:flex;align-items:center;gap:14px;font-family:var(--font-heading);font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:0;font-weight:700}
 .home-section-heading h2 img{flex:none;width:32px;height:32px}
 .home-row-icon{flex:none;width:40px;height:40px}
@@ -64,6 +64,20 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .home-news-item time{font-size:15px;line-height:28px;white-space:nowrap;color:#536373}
 .home-news-item p{font-size:18px;line-height:28px;margin:0}
 .home-news-item a{color:inherit;text-underline-offset:3px}
+/* News and publications share one band, in two columns on a wide screen. */
+.home-updates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;padding:40px 0;border-top:1px solid #dfe6ec}
+.home-updates>.home-section{padding:0;border-top:0;min-width:0}
+.home-updates .home-section-heading{margin-bottom:18px}
+.home-updates .home-news-item{padding:10px 0}
+.home-updates .home-news-body{grid-template-columns:1fr;gap:2px}
+.home-updates .home-news-item time{font-size:14px;line-height:22px}
+.home-updates .home-news-item p{font-size:17px;line-height:26px}
+.home-updates .home-publication{padding:14px 0}
+.home-updates .home-publication:first-child{padding-top:10px}
+.home-updates .home-publication h3{font-size:17px;line-height:26px}
+.home-updates .home-publication-meta{margin-top:6px}
+.home-updates .home-publication-meta p{font-size:14px;line-height:22px}
+@media(max-width:1099px){.home-updates{grid-template-columns:1fr}.home-updates>.home-section+.home-section{padding-top:36px;border-top:1px solid #dfe6ec}}
 
 /* responsive+scale v2 */
 body{zoom:0.88}
@@ -97,10 +111,10 @@ body{zoom:0.88}
 }
 
 /* The structure supports the headline; copy retains the full reading width. */
-.home-hero{padding:36px 0 44px}
+.home-hero{padding:32px 0 36px}
 .home-hero-top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);gap:24px 36px;align-items:center}
 .home-hero h1{font-family:var(--font-heading);font-weight:800;font-size:clamp(48px,4.6vw,72px);line-height:1.06;letter-spacing:-.025em;margin:0}
-.home-hero-intro{font-size:22px;line-height:1.65;font-weight:600;margin:24px 0 0;color:#263c4c}
+.home-hero-intro{font-size:19px;line-height:1.6;font-weight:600;margin:22px 0 0;max-width:44em;color:#263c4c}
 .hero-copy{position:relative;min-width:0}
 .hero-eyebrow{font-size:13px;line-height:1.6;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 18px;padding-right:36px}
 .hero-words{display:grid;min-width:0;color:var(--color-accent-700)}
@@ -181,6 +195,7 @@ body{zoom:0.88}
           <p class="hero-eyebrow">Computation · Intelligence · Materials</p>
           <h1 aria-label="Agentic computing and superintelligence for materials and chemical discovery."><span class="hero-words" aria-hidden="true"><span class="hero-term is-active">Agentic computing</span><span class="hero-term">Superintelligence</span></span><span class="hero-purpose" aria-hidden="true">for materials &amp; chemical discovery.</span></h1>
           <button class="hero-words-toggle" type="button" aria-label="Pause headline" title="Pause headline" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></button>
+          <p class="home-hero-intro">We connect quantum and atomistic simulations, statistical mechanics, curated data, and superintelligence to explore materials and chemicals for energy and chemical separation applications.</p>
           <!-- Guest molecules and ions the group studies. One colour for each element; see README.md. -->
           <div class="hero-guests" role="group" aria-label="Molecules and ions we study">
             <div class="hero-guest-group"><span class="hero-guest-label">Gases</span><span class="hero-guest-row"><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Hydrogen" data-tip="Hydrogen (H₂)" tabindex="-1"><img src="images/icons/molecule-h2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Nitrogen" data-tip="Nitrogen (N₂)" tabindex="-1"><img src="images/icons/molecule-n2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Oxygen" data-tip="Oxygen (O₂)" tabindex="-1"><img src="images/icons/molecule-o2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Carbon dioxide" data-tip="Carbon dioxide (CO₂)" tabindex="-1"><img src="images/icons/molecule-co2.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Water" data-tip="Water (H₂O)" tabindex="-1"><img src="images/icons/molecule-h2o.svg" alt="" width="48" height="48"></span><span class="site-tip site-tip-self hero-guest" role="img" aria-label="Methane" data-tip="Methane (CH₄)" tabindex="-1"><img src="images/icons/molecule-ch4.svg" alt="" width="48" height="48"></span></span></div>
@@ -195,19 +210,38 @@ body{zoom:0.88}
           <figcaption><a class="mof-name" data-mof-name href="https://doi.org/10.1126/science.283.5405.1148" target="_blank" rel="noopener noreferrer" title="A Chemically Functionalizable Nanoporous Material">Cu-BTC (Science, 1999)</a><button class="mof-motion" type="button" aria-label="Pause rotation" title="Pause rotation" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></button></figcaption>
         </figure>
       </div>
-      <p class="home-hero-intro">We connect quantum and atomistic simulations, statistical mechanics, curated data, and superintelligence to explore materials and chemicals for energy and chemical separation applications.</p>
     </section>
 
-    <section class="home-section" data-screen-label="News">
-      <header class="home-section-heading"><h2><img src="images/icons/section-news.svg" alt="" width="32" height="32">News</h2><a href="News.dc.html">All news →</a></header>
-      <sc-for list="{{ news }}" as="item" hint-placeholder-count="3">
-        <article class="home-news-item" data-home-news>
-          <span class="site-tip site-tip-self home-row-tip" data-tip="{{ item.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
-          <div class="home-news-body"><time>{{ item.month }} {{ item.year }}</time>
-          <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
-        </article>
-      </sc-for>
-    </section>
+    <!-- What is new: the latest news beside the latest publications. -->
+    <div class="home-updates">
+      <section class="home-section" data-screen-label="News">
+        <header class="home-section-heading"><h2><img src="images/icons/section-news.svg" alt="" width="32" height="32">News</h2><a href="News.dc.html">All news →</a></header>
+        <sc-for list="{{ news }}" as="item" hint-placeholder-count="3">
+          <article class="home-news-item" data-home-news>
+            <span class="site-tip site-tip-self home-row-tip" data-tip="{{ item.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
+            <div class="home-news-body"><time>{{ item.month }} {{ item.year }}</time>
+            <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
+          </article>
+        </sc-for>
+      </section>
+      <section class="home-section" data-screen-label="Latest publications">
+        <header class="home-section-heading"><h2><img src="images/icons/section-publications.svg" alt="" width="32" height="32">Latest publications</h2><a href="Publications.dc.html">All publications →</a></header>
+        <div>
+          <sc-for list="{{ pubs }}" as="p" hint-placeholder-count="3">
+            <article class="home-publication" data-home-publication>
+              <span class="site-tip site-tip-self home-row-tip" data-tip="{{ p.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></span>
+              <div class="home-row-body">
+                <h3><a href="{{ p.jurl }}">{{ p.title }}</a></h3>
+                <div class="home-publication-meta">
+                  <p>{{ p.journal }} · {{ p.year }}</p>
+                  <sc-if value="{{ p.doi }}" hint-placeholder-val="{{ false }}"><publication-metrics data-doi="{{ p.doi }}"></publication-metrics></sc-if>
+                </div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+    </div>
 
     <section class="home-section" data-screen-label="Software and data">
       <header class="home-section-heading"><h2><img src="images/icons/section-software.svg" alt="" width="32" height="32">Software &amp; data</h2><a href="Software%20%26%20Data.dc.html">All resources →</a></header>
@@ -216,24 +250,6 @@ body{zoom:0.88}
           <a class="resource-card" href="{{ tool.href }}"><img src="{{ tool.icon }}" alt="" width="56" height="56" loading="lazy"><strong>{{ tool.name }}</strong><sc-if value="{{ tool.isNew }}" hint-placeholder-val="{{ false }}"><em class="site-new">New</em></sc-if><span class="resource-tip">{{ tool.text }}</span></a>
         </sc-for>
       </nav>
-    </section>
-
-    <section class="home-section" data-screen-label="Latest publications">
-      <header class="home-section-heading"><h2><img src="images/icons/section-publications.svg" alt="" width="32" height="32">Latest publications</h2><a href="Publications.dc.html">All publications →</a></header>
-      <div>
-        <sc-for list="{{ pubs }}" as="p" hint-placeholder-count="3">
-          <article class="home-publication" data-home-publication>
-            <span class="site-tip site-tip-self home-row-tip" data-tip="{{ p.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></span>
-            <div class="home-row-body">
-              <h3><a href="{{ p.jurl }}">{{ p.title }}</a></h3>
-              <div class="home-publication-meta">
-                <p>{{ p.journal }} · {{ p.year }}</p>
-                <sc-if value="{{ p.doi }}" hint-placeholder-val="{{ false }}"><publication-metrics data-doi="{{ p.doi }}"></publication-metrics></sc-if>
-              </div>
-            </div>
-          </article>
-        </sc-for>
-      </div>
     </section>
 
     <section class="home-section" data-screen-label="Group activities">

@@ -1899,8 +1899,8 @@ test('homepage ends with one Group Activities photo for each year, newest first'
   await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-activities.svg');
   await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
   // It is the last section of the page, after News.
-  // News comes right after the hero, above Software & data; Group Activities is last.
-  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel))).toEqual(['Hero', 'News', 'Software and data', 'Latest publications', 'Group activities']);
+  // News and the latest publications come right after the hero, above Software & data; Group Activities is last.
+  expect(await page.locator('main [data-screen-label]').evaluateAll(sections => sections.map(s => s.dataset.screenLabel))).toEqual(['Hero', 'News', 'Latest publications', 'Software and data', 'Group activities']);
 
   const photos = section.locator('[data-home-activity]');
   const years = await photos.evaluateAll(figures => figures.map(figure => figure.dataset.homeActivity));
@@ -2205,4 +2205,37 @@ test('a link to a group member stops below the two-line navigation on a narrow d
   expect(gap.count).toBeGreaterThan(0);
   expect(gap.scrolled).toBeGreaterThan(0);
   expect(gap.clear).toBeGreaterThanOrEqual(0);
+});
+
+test('homepage puts the statement under the headline and news beside the latest publications', async ({ page }) => {
+  for (const [width, columns] of [[1440, 2], [1024, 1], [390, 1]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/index.html', { waitUntil: 'load' });
+    await expect(page.locator('.hero-copy > .home-hero-intro')).toHaveCount(1);
+    const layout = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const news = box('.home-updates [data-screen-label="News"]'), pubs = box('.home-updates [data-screen-label="Latest publications"]');
+      const heading = [...document.querySelectorAll('.home-section-heading')].map(header => {
+        const title = header.querySelector('h2').getBoundingClientRect(), link = header.querySelector(':scope > a').getBoundingClientRect();
+        return Math.round(link.top) >= Math.round(title.bottom) ? 0 : Math.abs((title.top + title.bottom) / 2 - (link.top + link.bottom) / 2);
+      });
+      return {
+        intro: box('.home-hero-intro'), h1: box('.home-hero h1'), guests: box('.hero-guests'),
+        news, pubs, software: box('[data-screen-label="Software and data"]'), heading,
+        overflow: document.documentElement.scrollWidth - innerWidth
+      };
+    });
+    expect(layout.overflow).toBeLessThanOrEqual(0);
+    expect(layout.intro.top).toBeGreaterThanOrEqual(layout.h1.bottom);
+    expect(layout.intro.bottom).toBeLessThanOrEqual(layout.guests.top);
+    if (columns === 2) {
+      expect(Math.abs(layout.news.top - layout.pubs.top)).toBeLessThan(1);
+      expect(layout.pubs.left).toBeGreaterThan(layout.news.right);
+    } else {
+      expect(layout.pubs.top).toBeGreaterThanOrEqual(layout.news.bottom);
+    }
+    expect(layout.software.top).toBeGreaterThanOrEqual(Math.max(layout.news.bottom, layout.pubs.bottom));
+    // Each "All ..." link sits on the line of its heading, or on its own line below it on a phone.
+    for (const offset of layout.heading) expect(offset).toBeLessThan(2);
+  }
 });
