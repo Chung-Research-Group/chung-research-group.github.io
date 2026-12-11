@@ -166,6 +166,7 @@ test('every referenced site icon is shipped, every shipped icon is used, and eac
   assert.equal(icons.publication({ topics: ['Molecular Dynamics'] }), 'images/icons/topic-simulation.svg');
   assert.equal(icons.publication({}), 'images/icons/topic-simulation.svg');
   assert.equal(icons.news({ parts: [{ t: 'A student won the Grand Prize.' }] }), 'images/icons/news-award.svg');
+  assert.equal(icons.news({ parts: [{ t: 'Our group received an NVIDIA Academic Grant: four GPUs.' }] }), 'images/icons/news-award.svg');
   assert.equal(icons.news({ parts: [{ t: 'A paper was published online.' }] }), 'images/icons/news-paper.svg');
   assert.equal(icons.news({}), 'images/icons/news-media.svg');
   // Each icon names one concrete meaning. The row already says whether it is a paper or news.
