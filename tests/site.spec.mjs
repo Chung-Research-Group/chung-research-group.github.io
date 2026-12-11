@@ -1559,7 +1559,8 @@ test('homepage icons load as decoration and software tiles describe themselves o
   await expect(page.locator('[data-home-publication] img.home-row-icon')).toHaveCount(3);
   await expect(page.locator('[data-home-news] img.home-row-icon')).toHaveCount(3);
   // Each row icon names its meaning on hover, tap or pointer focus.
-  const homeTips = await page.locator('[data-home-publication] .home-row-tip, [data-home-news] .home-row-tip').evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  const tipsOf = selector => page.locator(selector).evaluateAll(tips => tips.map(tip => tip.dataset.tip));
+  const homeTips = [...await tipsOf('[data-home-publication] .home-row-tip'), ...await tipsOf('[data-home-news] .home-row-tip')];
   expect(homeTips).toHaveLength(6);
   const paperMeanings = ['Review', 'Battery and electrochemistry', 'Machine learning', 'Data curation and infrastructure', 'Reaction and catalysis', 'Adsorption and separation', 'Molecular simulation and theory'];
   const newsMeanings = ['Award', 'Group members', 'Media and announcements', 'Publication'];
@@ -1898,7 +1899,8 @@ test('homepage ends with one Group Activities photo for each year, newest first'
   await expect(section.locator('.home-section-heading img')).toHaveAttribute('src', 'images/icons/section-activities.svg');
   await expect(section.getByRole('link', { name: 'Meet the group →' })).toHaveAttribute('href', 'People.dc.html');
   // It is the last section of the page, after News.
-  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel).slice(-2))).toEqual(['News', 'Group activities']);
+  // News comes right after the hero, above Software & data; Group Activities is last.
+  expect(await page.locator('main > section').evaluateAll(sections => sections.map(s => s.dataset.screenLabel))).toEqual(['Hero', 'News', 'Software and data', 'Latest publications', 'Group activities']);
 
   const photos = section.locator('[data-home-activity]');
   const years = await photos.evaluateAll(figures => figures.map(figure => figure.dataset.homeActivity));

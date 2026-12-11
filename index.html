@@ -198,6 +198,17 @@ body{zoom:0.88}
       <p class="home-hero-intro">We connect quantum and atomistic simulations, statistical mechanics, curated data, and superintelligence to explore materials and chemicals for energy and chemical separation applications.</p>
     </section>
 
+    <section class="home-section" data-screen-label="News">
+      <header class="home-section-heading"><h2><img src="images/icons/section-news.svg" alt="" width="32" height="32">News</h2><a href="News.dc.html">All news →</a></header>
+      <sc-for list="{{ news }}" as="item" hint-placeholder-count="3">
+        <article class="home-news-item" data-home-news>
+          <span class="site-tip site-tip-self home-row-tip" data-tip="{{ item.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
+          <div class="home-news-body"><time>{{ item.month }} {{ item.year }}</time>
+          <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
+        </article>
+      </sc-for>
+    </section>
+
     <section class="home-section" data-screen-label="Software and data">
       <header class="home-section-heading"><h2><img src="images/icons/section-software.svg" alt="" width="32" height="32">Software &amp; data</h2><a href="Software%20%26%20Data.dc.html">All resources →</a></header>
       <nav class="resource-links" aria-label="Software and data">
@@ -223,17 +234,6 @@ body{zoom:0.88}
           </article>
         </sc-for>
       </div>
-    </section>
-
-    <section class="home-section" data-screen-label="News">
-      <header class="home-section-heading"><h2><img src="images/icons/section-news.svg" alt="" width="32" height="32">News</h2><a href="News.dc.html">All news →</a></header>
-      <sc-for list="{{ news }}" as="item" hint-placeholder-count="3">
-        <article class="home-news-item" data-home-news>
-          <span class="site-tip site-tip-self home-row-tip" data-tip="{{ item.iconTip }}" tabindex="-1"><img class="home-row-icon" src="{{ item.icon }}" alt="" width="40" height="40" loading="lazy"></span>
-          <div class="home-news-body"><time>{{ item.month }} {{ item.year }}</time>
-          <p><sc-for list="{{ item.parts }}" as="seg" hint-placeholder-count="2"><sc-if value="{{ seg.person }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.journal }}" hint-placeholder-val="{{ false }}"><a href="{{ seg.href }}">{{ seg.t }}</a></sc-if><sc-if value="{{ seg.hl }}" hint-placeholder-val="{{ false }}"><span>{{ seg.t }}</span></sc-if><sc-if value="{{ seg.plain }}" hint-placeholder-val="{{ true }}"><span>{{ seg.t }}</span></sc-if></sc-for></p></div>
-        </article>
-      </sc-for>
     </section>
 
     <section class="home-section" data-screen-label="Group activities">
