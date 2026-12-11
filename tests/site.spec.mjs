@@ -1930,7 +1930,7 @@ test('homepage ends with one Group Activities photo for each year, newest first'
 });
 
 test('a software tile in the upper row shows its description above the tiles of the lower row', async ({ page }) => {
-  // Below 1700 px the ten tiles form two rows of five, so a description of the
+  // The ten tiles form two rows of five, so a description of the
   // upper row falls on the lower row.
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/index.html', { waitUntil: 'load' });
@@ -2237,5 +2237,32 @@ test('homepage puts the statement under the headline and news beside the latest 
     expect(layout.software.top).toBeGreaterThanOrEqual(Math.max(layout.news.bottom, layout.pubs.bottom));
     // Each "All ..." link sits on the line of its heading, or on its own line below it on a phone.
     for (const offset of layout.heading) expect(offset).toBeLessThan(2);
+  }
+});
+
+test('pages keep at most 1440 px of content on a wide screen, centred, with the navigation aligned to it', async ({ page }) => {
+  for (const file of ['index.html', 'News.dc.html', 'People.dc.html', 'Publications.dc.html', 'Software%20%26%20Data.dc.html']) {
+    const spans = [];
+    for (const width of [1920, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${file}`, { waitUntil: 'load' });
+      const box = await page.evaluate(() => {
+        const links = [...document.querySelectorAll('nav.nav a')].map(link => link.getBoundingClientRect());
+        const heading = document.querySelector('main h1').getBoundingClientRect();
+        return {
+          left: Math.min(...links.map(link => link.left)), right: Math.max(...links.map(link => link.right)),
+          heading: heading.left, width: document.documentElement.clientWidth,
+          overflow: document.documentElement.scrollWidth - innerWidth
+        };
+      });
+      expect(box.overflow).toBeLessThanOrEqual(0);
+      // Centred: the same margin on both sides, and the page heading starts at the left edge of the navigation.
+      expect(Math.abs(box.left - (box.width - box.right))).toBeLessThan(3);
+      expect(Math.abs(box.heading - box.left)).toBeLessThan(3);
+      spans.push(box.right - box.left);
+    }
+    // The content does not grow past the maximum width.
+    expect(Math.abs(spans[0] - spans[1])).toBeLessThan(2);
+    expect(spans[0]).toBeLessThan(1920 * 0.8);
   }
 });
