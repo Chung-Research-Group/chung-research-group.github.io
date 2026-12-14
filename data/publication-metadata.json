@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-13T18:03:33.716Z",
+  "snapshotUpdatedAt": "2026-12-14T19:42:45.294Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
+      "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
     },
     "openAlex": {
       "status": "ok",
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-13T18:03:33.716Z"
+      "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -30,8 +30,8 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4809,
-    "openAlexCitations": 6465,
+    "semanticScholarCitations": 4810,
+    "openAlexCitations": 6467,
     "googleScholarCitations": 6355
   },
   "googleScholar": {
@@ -1479,8 +1479,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.5451,
-        "citationPercentile": 0.96508823,
+        "fwci": 4.5187,
+        "citationPercentile": 0.96479927,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -1553,7 +1553,7 @@
             "citationCount": 3
           }
         ],
-        "updatedAt": "2026-12-08T11:01:30.141942"
+        "updatedAt": "2026-12-14T07:07:11.269271"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -1562,7 +1562,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T17:26:29.857Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1776,8 +1776,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.0175,
-        "citationPercentile": 0.64936227,
+        "fwci": 1.007,
+        "citationPercentile": 0.64446927,
         "primaryTopic": {
           "id": "https://openalex.org/T11362",
           "name": "Membrane Separation and Gas Transport",
@@ -1869,7 +1869,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4478,8 +4478,8 @@
         "year": 2023,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.0979,
-        "citationPercentile": 0.70248695,
+        "fwci": 1.0936,
+        "citationPercentile": 0.70083017,
         "primaryTopic": {
           "id": "https://openalex.org/T13604",
           "name": "Adsorption, diffusion, and thermodynamic properties of materials",
@@ -4560,7 +4560,7 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-12-11T08:11:17.765722"
+        "updatedAt": "2026-12-14T07:07:11.269271"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -4569,7 +4569,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T17:26:29.857Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4751,8 +4751,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.1351,
-        "citationPercentile": 0.72631817,
+        "fwci": 1.1263,
+        "citationPercentile": 0.72361196,
         "primaryTopic": {
           "id": "https://openalex.org/T10353",
           "name": "Zeolite Catalysis and Synthesis",
@@ -4848,7 +4848,7 @@
             "citationCount": 2
           }
         ],
-        "updatedAt": "2026-12-10T08:27:13.731797"
+        "updatedAt": "2026-12-14T07:07:11.269271"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -4857,7 +4857,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8012,12 +8012,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2959743433",
         "title": "Surface Area Determination of Porous Materials Using the Brunauer–Emmett–Teller (BET) Method: Limitations and Improvements",
-        "citationCount": 430,
+        "citationCount": 431,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 9.4411,
-        "citationPercentile": 0.99536759,
+        "fwci": 9.5444,
+        "citationPercentile": 0.99545338,
         "primaryTopic": {
           "id": "https://openalex.org/T13604",
           "name": "Adsorption, diffusion, and thermodynamic properties of materials",
@@ -8113,14 +8113,14 @@
           },
           {
             "year": 2021,
-            "citationCount": 35
+            "citationCount": 36
           },
           {
             "year": 2020,
             "citationCount": 11
           }
         ],
-        "updatedAt": "2026-12-13T07:27:06.082647"
+        "updatedAt": "2026-12-14T07:07:11.269271"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -8129,7 +8129,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-13T18:03:33.716Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8164,7 +8164,7 @@
         "paperId": "688ff91b064e6f206d56f33d05654427ec9c4b30",
         "url": "https://www.semanticscholar.org/paper/688ff91b064e6f206d56f33d05654427ec9c4b30",
         "title": "Development of a General Evaluation Metric for Rapid Screening of Adsorbent Materials for Postcombustion CO2 Capture",
-        "citationCount": 103,
+        "citationCount": 104,
         "influentialCitationCount": 1,
         "referenceCount": 51,
         "fields": [
@@ -8301,7 +8301,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10465,12 +10465,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W1963883777",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 818,
+        "citationCount": 819,
         "year": 2014,
         "type": "article",
         "isRetracted": false,
-        "fwci": 13.1337,
-        "citationPercentile": 0.99536086,
+        "fwci": 13.1316,
+        "citationPercentile": 0.99536147,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -10541,7 +10541,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 105
+            "citationCount": 106
           },
           {
             "year": 2025,
@@ -10588,7 +10588,7 @@
             "citationCount": 27
           }
         ],
-        "updatedAt": "2026-12-13T07:27:06.082647"
+        "updatedAt": "2026-12-14T07:07:11.269271"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -10597,7 +10597,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-13T18:03:33.716Z"
+          "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "googleScholar": {
           "status": "unavailable",
