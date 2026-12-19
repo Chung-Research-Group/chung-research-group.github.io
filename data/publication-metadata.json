@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-18T09:52:20.150Z",
+  "snapshotUpdatedAt": "2026-12-19T09:27:28.937Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+      "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
     },
     "openAlex": {
       "status": "ok",
@@ -30,7 +30,7 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4820,
+    "semanticScholarCitations": 4834,
     "openAlexCitations": 6492,
     "googleScholarCitations": 6355
   },
@@ -1456,7 +1456,7 @@
         "paperId": "229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "url": "https://www.semanticscholar.org/paper/229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "title": "MOFClassifier: A Machine Learning Approach for Validating Computation-Ready Metal-Organic Frameworks.",
-        "citationCount": 18,
+        "citationCount": 19,
         "influentialCitationCount": 0,
         "referenceCount": 7,
         "fields": [
@@ -1558,7 +1558,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -1906,7 +1906,7 @@
         "paperId": "491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "url": "https://www.semanticscholar.org/paper/491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "title": "CoRE MOF DB: A curated experimental metal-organic framework database with machine-learned properties for integrated material-process screening",
-        "citationCount": 130,
+        "citationCount": 132,
         "influentialCitationCount": 1,
         "referenceCount": 146,
         "fields": [
@@ -2017,7 +2017,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -2353,7 +2353,7 @@
         "paperId": "33b217eb99434ea9453b587c6d38510adf8c0b50",
         "url": "https://www.semanticscholar.org/paper/33b217eb99434ea9453b587c6d38510adf8c0b50",
         "title": "Polyoxometalate Initiated In situ Conformal Coating of Multifunctional Hybrid Artificial Layers for High Performance Zinc Metal Anodes",
-        "citationCount": 27,
+        "citationCount": 28,
         "influentialCitationCount": 0,
         "referenceCount": 75,
         "fields": [
@@ -2458,7 +2458,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-10-27T09:10:42.108Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -3705,7 +3705,7 @@
         "paperId": "cb8b59b9cfd1a2d6638fb2227063e4696d56f5ff",
         "url": "https://www.semanticscholar.org/paper/cb8b59b9cfd1a2d6638fb2227063e4696d56f5ff",
         "title": "Progress toward the computational discovery of new metal–organic framework adsorbents for energy applications",
-        "citationCount": 191,
+        "citationCount": 193,
         "influentialCitationCount": 1,
         "referenceCount": 110,
         "fields": [
@@ -3821,7 +3821,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-15T23:28:45.573Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -5032,7 +5032,7 @@
         "paperId": "96723cdbd8c300a21b705c02e918fe6c338041c1",
         "url": "https://www.semanticscholar.org/paper/96723cdbd8c300a21b705c02e918fe6c338041c1",
         "title": "Highly Efficient Bromine Capture and Storage Using N-containing Porous Organic Cages",
-        "citationCount": 8,
+        "citationCount": 9,
         "influentialCitationCount": 0,
         "referenceCount": 0,
         "fields": [
@@ -5117,7 +5117,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -5586,7 +5586,7 @@
         "paperId": "d847e8df096f010c18459e7dc8af0f2dd4a28acd",
         "url": "https://www.semanticscholar.org/paper/d847e8df096f010c18459e7dc8af0f2dd4a28acd",
         "title": "Discovery of High‐Performing Metal–Organic Frameworks for On‐Board Methane Storage and Delivery via LNG–ANG Coupling: High‐Throughput Screening, Machine Learning, and Experimental Validation",
-        "citationCount": 41,
+        "citationCount": 43,
         "influentialCitationCount": 0,
         "referenceCount": 55,
         "fields": [
@@ -5715,7 +5715,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-10-10T09:59:40.336Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -6212,7 +6212,7 @@
         "paperId": "d6f23826364aed5f90053682d78d5e9e0662bb44",
         "url": "https://www.semanticscholar.org/paper/d6f23826364aed5f90053682d78d5e9e0662bb44",
         "title": "Shape‐Selective Ultramicroporous Carbon Membranes for Sub‐0.1 nm Organic Liquid Separation",
-        "citationCount": 18,
+        "citationCount": 19,
         "influentialCitationCount": 0,
         "referenceCount": 65,
         "fields": [
@@ -6324,7 +6324,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-10-21T08:43:34.953Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7500,7 +7500,7 @@
         "paperId": "47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "url": "https://www.semanticscholar.org/paper/47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 782,
+        "citationCount": 783,
         "influentialCitationCount": 23,
         "referenceCount": 75,
         "fields": [
@@ -7617,7 +7617,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-15T23:28:45.573Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7998,7 +7998,7 @@
         "paperId": "ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "url": "https://www.semanticscholar.org/paper/ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "title": "Surface Area Determination of Porous Materials Using the Brunauer–Emmett–Teller (BET) Method: Limitations and Improvements",
-        "citationCount": 319,
+        "citationCount": 320,
         "influentialCitationCount": 6,
         "referenceCount": 52,
         "fields": [
@@ -8125,7 +8125,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10274,7 +10274,7 @@
         "paperId": "32f329457a1f08d5715895b3017fe5649f132f29",
         "url": "https://www.semanticscholar.org/paper/32f329457a1f08d5715895b3017fe5649f132f29",
         "title": "The materials genome in action: identifying the performance limits for methane storage",
-        "citationCount": 276,
+        "citationCount": 277,
         "influentialCitationCount": 3,
         "referenceCount": 72,
         "fields": [
@@ -10411,7 +10411,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10451,7 +10451,7 @@
         "paperId": "6efacf8930daa62031b27237227bdccbfb0c20b4",
         "url": "https://www.semanticscholar.org/paper/6efacf8930daa62031b27237227bdccbfb0c20b4",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 674,
+        "citationCount": 675,
         "influentialCitationCount": 10,
         "referenceCount": 35,
         "fields": [
@@ -10593,7 +10593,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-15T23:28:45.573Z"
+          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
