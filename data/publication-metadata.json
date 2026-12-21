@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-20T09:35:17.756Z",
+  "snapshotUpdatedAt": "2026-12-21T10:55:07.471Z",
   "sources": {
     "semanticScholar": {
-      "status": "stale",
-      "reason": "request-failed",
+      "status": "ok",
+      "reason": null,
       "matched": 71,
-      "observedMatched": 0,
-      "retainedMatched": 71,
-      "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+      "observedMatched": 71,
+      "retainedMatched": 0,
+      "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
     },
     "openAlex": {
       "status": "ok",
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+      "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -30,8 +30,8 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4834,
-    "openAlexCitations": 6533,
+    "semanticScholarCitations": 4850,
+    "openAlexCitations": 6534,
     "googleScholarCitations": 6355
   },
   "googleScholar": {
@@ -153,7 +153,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-27T09:10:42.108Z"
         },
         "openAlex": {
@@ -194,7 +194,7 @@
         "paperId": "1fcd7e0c7367b04b9e1277922d3efe71e3f343e1",
         "url": "https://www.semanticscholar.org/paper/1fcd7e0c7367b04b9e1277922d3efe71e3f343e1",
         "title": "Hunting Structural Demons in Digital Reticular Chemistry: Lessons From Metal‐Organic Frameworks",
-        "citationCount": 0,
+        "citationCount": 1,
         "influentialCitationCount": 0,
         "referenceCount": 71,
         "fields": [
@@ -300,8 +300,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -453,7 +453,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-12T11:31:14.242Z"
         },
         "openAlex": {
@@ -517,8 +517,8 @@
         "year": 2026,
         "type": "article",
         "isRetracted": false,
-        "fwci": 8.9331,
-        "citationPercentile": 0.98526117,
+        "fwci": 8.9057,
+        "citationPercentile": 0.98528546,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -606,12 +606,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-15T23:28:45.573Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -668,8 +668,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.6587,
-        "citationPercentile": 0.5640874,
+        "fwci": 0.6578,
+        "citationPercentile": 0.5637744,
         "primaryTopic": {
           "id": "https://openalex.org/T11774",
           "name": "Adsorption and Cooling Systems",
@@ -752,12 +752,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-09-11T08:10:19.964Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -897,7 +897,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
         },
         "openAlex": {
@@ -1038,7 +1038,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-06T10:32:50.303Z"
         },
         "openAlex": {
@@ -1102,8 +1102,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.1426,
-        "citationPercentile": 0.20362092,
+        "fwci": 0.1414,
+        "citationPercentile": 0.20111669,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -1156,12 +1156,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1216,8 +1216,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.3423,
-        "citationPercentile": 0.37310619,
+        "fwci": 0.3386,
+        "citationPercentile": 0.36997001,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -1290,12 +1290,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-31T02:58:24.458Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1352,8 +1352,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.2852,
-        "citationPercentile": 0.29973178,
+        "fwci": 0.2827,
+        "citationPercentile": 0.29715243,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -1416,12 +1416,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1456,7 +1456,7 @@
         "paperId": "229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "url": "https://www.semanticscholar.org/paper/229d8fa4d000a52dd2f73cfbb8a7026bf01e4eb0",
         "title": "MOFClassifier: A Machine Learning Approach for Validating Computation-Ready Metal-Organic Frameworks.",
-        "citationCount": 19,
+        "citationCount": 21,
         "influentialCitationCount": 0,
         "referenceCount": 7,
         "fields": [
@@ -1479,8 +1479,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.4664,
-        "citationPercentile": 0.96415162,
+        "fwci": 4.425,
+        "citationPercentile": 0.96342055,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -1557,12 +1557,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1621,8 +1621,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.635,
-        "citationPercentile": 0.89331217,
+        "fwci": 2.6313,
+        "citationPercentile": 0.8930179,
         "primaryTopic": {
           "id": "https://openalex.org/T11774",
           "name": "Adsorption and Cooling Systems",
@@ -1714,12 +1714,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-04T04:35:08.008Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1864,7 +1864,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-25T13:12:41.587Z"
         },
         "openAlex": {
@@ -1906,7 +1906,7 @@
         "paperId": "491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "url": "https://www.semanticscholar.org/paper/491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "title": "CoRE MOF DB: A curated experimental metal-organic framework database with machine-learned properties for integrated material-process screening",
-        "citationCount": 132,
+        "citationCount": 133,
         "influentialCitationCount": 1,
         "referenceCount": 146,
         "fields": [
@@ -1928,8 +1928,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 30.5794,
-        "citationPercentile": 0.99986051,
+        "fwci": 30.523,
+        "citationPercentile": 0.9998605,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -2016,12 +2016,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2079,8 +2079,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.5135,
-        "citationPercentile": 0.47490051,
+        "fwci": 0.5079,
+        "citationPercentile": 0.47213892,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -2153,12 +2153,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2215,8 +2215,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.6159,
-        "citationPercentile": 0.82539486,
+        "fwci": 1.6067,
+        "citationPercentile": 0.82387736,
         "primaryTopic": {
           "id": "https://openalex.org/T10179",
           "name": "Supercapacitor Materials and Fabrication",
@@ -2312,12 +2312,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-01T21:36:22.744Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2374,8 +2374,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.4394,
-        "citationPercentile": 0.89925353,
+        "fwci": 2.4183,
+        "citationPercentile": 0.89831225,
         "primaryTopic": {
           "id": "https://openalex.org/T11690",
           "name": "Aqueous and Flow Batteries",
@@ -2457,12 +2457,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2520,8 +2520,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.8695,
-        "citationPercentile": 0.85630923,
+        "fwci": 1.855,
+        "citationPercentile": 0.85462336,
         "primaryTopic": {
           "id": "https://openalex.org/T10811",
           "name": "Hydrogen Storage and Materials",
@@ -2613,12 +2613,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2675,8 +2675,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.7204,
-        "citationPercentile": 0.5347525,
+        "fwci": 0.7156,
+        "citationPercentile": 0.53273543,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -2763,12 +2763,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-17T04:08:00.299Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2825,8 +2825,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 5.7709,
-        "citationPercentile": 0.98199625,
+        "fwci": 5.7264,
+        "citationPercentile": 0.98169649,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -2922,12 +2922,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-15T23:28:45.573Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2983,8 +2983,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.2719,
-        "citationPercentile": 0.31140229,
+        "fwci": 0.2704,
+        "citationPercentile": 0.31192661,
         "primaryTopic": {
           "id": "https://openalex.org/T11593",
           "name": "Carbon dioxide utilization in catalysis",
@@ -3062,16 +3062,16 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-12-08T11:01:30.141942"
+        "updatedAt": "2026-12-21T08:40:32.006807"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -3128,8 +3128,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.5443,
-        "citationPercentile": 0.8120123,
+        "fwci": 1.5324,
+        "citationPercentile": 0.81019298,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -3225,12 +3225,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-30T14:01:07.460Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -3287,8 +3287,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 3.9828,
-        "citationPercentile": 0.96020401,
+        "fwci": 3.952,
+        "citationPercentile": 0.95963958,
         "primaryTopic": {
           "id": "https://openalex.org/T12038",
           "name": "Covalent Organic Framework Applications",
@@ -3369,12 +3369,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -3509,7 +3509,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
@@ -3572,8 +3572,8 @@
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.3081,
-        "citationPercentile": 0.89676201,
+        "fwci": 2.3053,
+        "citationPercentile": 0.89665531,
         "primaryTopic": {
           "id": "https://openalex.org/T10179",
           "name": "Supercapacitor Materials and Fabrication",
@@ -3664,12 +3664,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -3728,7 +3728,7 @@
         "year": 2024,
         "type": "review",
         "isRetracted": false,
-        "fwci": 5.1495,
+        "fwci": 5.1429,
         "citationPercentile": 0.97887324,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
@@ -3820,12 +3820,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -3969,7 +3969,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-31T09:49:13.806Z"
         },
         "openAlex": {
@@ -4030,8 +4030,8 @@
         "year": 2023,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.4083,
-        "citationPercentile": 0.78539058,
+        "fwci": 1.3994,
+        "citationPercentile": 0.78366531,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -4112,12 +4112,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4258,7 +4258,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -4319,8 +4319,8 @@
         "year": 2023,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.1882,
-        "citationPercentile": 0.75341443,
+        "fwci": 1.1783,
+        "citationPercentile": 0.75116026,
         "primaryTopic": {
           "id": "https://openalex.org/T11690",
           "name": "Aqueous and Flow Batteries",
@@ -4415,12 +4415,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4564,7 +4564,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-15T08:26:42.860Z"
         },
         "openAlex": {
@@ -4610,8 +4610,8 @@
         "year": 2023,
         "type": "article",
         "isRetracted": false,
-        "fwci": 6.9435,
-        "citationPercentile": 0.98740303,
+        "fwci": 6.9305,
+        "citationPercentile": 0.98731062,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -4700,7 +4700,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4751,8 +4751,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.1259,
-        "citationPercentile": 0.72355678,
+        "fwci": 1.1196,
+        "citationPercentile": 0.72225624,
         "primaryTopic": {
           "id": "https://openalex.org/T10353",
           "name": "Zeolite Catalysis and Synthesis",
@@ -4852,12 +4852,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -4911,8 +4911,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.0598,
-        "citationPercentile": 0.87627578,
+        "fwci": 2.0527,
+        "citationPercentile": 0.8757105,
         "primaryTopic": {
           "id": "https://openalex.org/T10811",
           "name": "Hydrogen Storage and Materials",
@@ -4992,12 +4992,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-16T08:20:10.900Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5050,8 +5050,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.738,
-        "citationPercentile": 0.84088816,
+        "fwci": 1.732,
+        "citationPercentile": 0.84028041,
         "primaryTopic": {
           "id": "https://openalex.org/T12038",
           "name": "Covalent Organic Framework Applications",
@@ -5116,12 +5116,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5263,7 +5263,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-15T08:26:42.860Z"
         },
         "openAlex": {
@@ -5394,7 +5394,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -5450,8 +5450,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 6.0506,
-        "citationPercentile": 0.98472505,
+        "fwci": 6.0347,
+        "citationPercentile": 0.98471986,
         "primaryTopic": {
           "id": "https://openalex.org/T11593",
           "name": "Carbon dioxide utilization in catalysis",
@@ -5545,12 +5545,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5609,8 +5609,8 @@
         "year": 2022,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.9274,
-        "citationPercentile": 0.92419736,
+        "fwci": 2.9109,
+        "citationPercentile": 0.92384816,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -5714,12 +5714,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5779,8 +5779,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.7419,
-        "citationPercentile": 0.92026745,
+        "fwci": 2.7373,
+        "citationPercentile": 0.92009503,
         "primaryTopic": {
           "id": "https://openalex.org/T11342",
           "name": "Carbon and Quantum Dots Applications",
@@ -5869,12 +5869,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-20T11:55:48.786Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5930,8 +5930,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.5184,
-        "citationPercentile": 0.80675287,
+        "fwci": 1.5158,
+        "citationPercentile": 0.80653736,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -6030,12 +6030,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-29T10:12:20.900Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -6172,7 +6172,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -6234,8 +6234,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.7107,
-        "citationPercentile": 0.54640502,
+        "fwci": 0.7085,
+        "citationPercentile": 0.54584942,
         "primaryTopic": {
           "id": "https://openalex.org/T11362",
           "name": "Membrane Separation and Gas Transport",
@@ -6323,12 +6323,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -6387,8 +6387,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 5.0867,
-        "citationPercentile": 0.97277299,
+        "fwci": 5.0781,
+        "citationPercentile": 0.97262931,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -6491,12 +6491,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-12T11:06:09.112Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -6655,7 +6655,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-16T11:46:04.619Z"
         },
         "openAlex": {
@@ -6695,7 +6695,7 @@
         "paperId": "e379241d918547caba8b2af7b5f3e73c05142f72",
         "url": "https://www.semanticscholar.org/paper/e379241d918547caba8b2af7b5f3e73c05142f72",
         "title": "Development and application of machine learning‐based prediction model for distillation column",
-        "citationCount": 67,
+        "citationCount": 68,
         "influentialCitationCount": 3,
         "referenceCount": 30,
         "fields": [
@@ -6820,8 +6820,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -6908,8 +6908,8 @@
         "year": 2020,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.5339,
-        "citationPercentile": 0.90809502,
+        "fwci": 2.5304,
+        "citationPercentile": 0.90790245,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -6996,12 +6996,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-30T14:01:07.460Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7126,7 +7126,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-09-03T08:09:54.353Z"
         },
         "openAlex": {
@@ -7164,7 +7164,7 @@
         "paperId": "52761c69e9a5884c6efcc661d5305c07e4f8fc85",
         "url": "https://www.semanticscholar.org/paper/52761c69e9a5884c6efcc661d5305c07e4f8fc85",
         "title": "CO2 absorption characteristics of amino group functionalized imidazolium-based amino acid ionic liquids",
-        "citationCount": 71,
+        "citationCount": 72,
         "influentialCitationCount": 0,
         "referenceCount": 62,
         "fields": [
@@ -7289,8 +7289,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-10-31T09:49:13.806Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7347,8 +7347,8 @@
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 7.0539,
-        "citationPercentile": 0.98928475,
+        "fwci": 7.0388,
+        "citationPercentile": 0.98923668,
         "primaryTopic": {
           "id": "https://openalex.org/T12240",
           "name": "Nanomaterials for catalytic reactions",
@@ -7460,12 +7460,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-05T12:17:10.213Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7500,7 +7500,7 @@
         "paperId": "47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "url": "https://www.semanticscholar.org/paper/47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 783,
+        "citationCount": 788,
         "influentialCitationCount": 23,
         "referenceCount": 75,
         "fields": [
@@ -7515,12 +7515,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2983028326",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 984,
+        "citationCount": 985,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 19.7067,
-        "citationPercentile": 0.99936957,
+        "fwci": 19.7055,
+        "citationPercentile": 0.99936953,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -7581,7 +7581,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 233
+            "citationCount": 234
           },
           {
             "year": 2025,
@@ -7612,16 +7612,16 @@
             "citationCount": 4
           }
         ],
-        "updatedAt": "2026-12-20T07:20:27.704170"
+        "updatedAt": "2026-12-21T08:40:32.006807"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7796,7 +7796,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
         },
         "openAlex": {
@@ -7859,8 +7859,8 @@
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.1848,
-        "citationPercentile": 0.73886243,
+        "fwci": 1.1824,
+        "citationPercentile": 0.73802185,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -7957,12 +7957,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-18T04:03:05.710Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7998,7 +7998,7 @@
         "paperId": "ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "url": "https://www.semanticscholar.org/paper/ce3aff7f940b85faa02119ad8e900209e8e8d8ff",
         "title": "Surface Area Determination of Porous Materials Using the Brunauer–Emmett–Teller (BET) Method: Limitations and Improvements",
-        "citationCount": 320,
+        "citationCount": 321,
         "influentialCitationCount": 6,
         "referenceCount": 52,
         "fields": [
@@ -8124,8 +8124,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -8183,8 +8183,8 @@
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.3049,
-        "citationPercentile": 0.96877002,
+        "fwci": 4.3033,
+        "citationPercentile": 0.96876502,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -8300,12 +8300,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8362,7 +8362,7 @@
         "year": 2019,
         "type": "review",
         "isRetracted": false,
-        "fwci": 1.6461,
+        "fwci": 1.6427,
         "citationPercentile": 0.80792683,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
@@ -8474,12 +8474,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-26T12:53:11.440Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-16T14:38:20.426Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8628,7 +8628,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -8686,8 +8686,8 @@
         "year": 2018,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.8509,
-        "citationPercentile": 0.90559328,
+        "fwci": 2.8413,
+        "citationPercentile": 0.9051473,
         "primaryTopic": {
           "id": "https://openalex.org/T11593",
           "name": "Carbon dioxide utilization in catalysis",
@@ -8807,12 +8807,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-25T13:12:41.587Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8869,8 +8869,8 @@
         "year": 2017,
         "type": "article",
         "isRetracted": false,
-        "fwci": 3.1781,
-        "citationPercentile": 0.92947353,
+        "fwci": 3.178,
+        "citationPercentile": 0.92948354,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -8980,12 +8980,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-03T02:42:29.571Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9165,7 +9165,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
         },
         "openAlex": {
@@ -9339,7 +9339,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-04T06:08:01.570Z"
         },
         "openAlex": {
@@ -9379,7 +9379,7 @@
         "paperId": "c2e50eaac8f6c04ac9aef1180413c1dffb3fdffe",
         "url": "https://www.semanticscholar.org/paper/c2e50eaac8f6c04ac9aef1180413c1dffb3fdffe",
         "title": "Large-Scale Refinement of Metal−Organic Framework Structures Using Density Functional Theory",
-        "citationCount": 120,
+        "citationCount": 121,
         "influentialCitationCount": 1,
         "referenceCount": 47,
         "fields": [
@@ -9521,8 +9521,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -9578,8 +9578,8 @@
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.9578,
-        "citationPercentile": 0.83748031,
+        "fwci": 1.9531,
+        "citationPercentile": 0.83711405,
         "primaryTopic": {
           "id": "https://openalex.org/T11593",
           "name": "Carbon dioxide utilization in catalysis",
@@ -9703,12 +9703,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-31T09:49:13.806Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9743,7 +9743,7 @@
         "paperId": "30895e15ffdfc666838b474aa8124271ac69ae41",
         "url": "https://www.semanticscholar.org/paper/30895e15ffdfc666838b474aa8124271ac69ae41",
         "title": "In silico discovery of metal-organic frameworks for precombustion CO2 capture using a genetic algorithm",
-        "citationCount": 293,
+        "citationCount": 294,
         "influentialCitationCount": 1,
         "referenceCount": 72,
         "fields": [
@@ -9766,8 +9766,8 @@
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 6.5444,
-        "citationPercentile": 0.98555404,
+        "fwci": 6.5461,
+        "citationPercentile": 0.98555895,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -9880,12 +9880,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-07T13:52:48.587Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -10070,7 +10070,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
@@ -10133,8 +10133,8 @@
         "year": 2015,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.2887,
-        "citationPercentile": 0.95930037,
+        "fwci": 4.2802,
+        "citationPercentile": 0.95923858,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -10236,12 +10236,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -10292,8 +10292,8 @@
         "year": 2015,
         "type": "article",
         "isRetracted": false,
-        "fwci": 14.2346,
-        "citationPercentile": 0.99630028,
+        "fwci": 14.234,
+        "citationPercentile": 0.99630053,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -10410,12 +10410,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -10451,7 +10451,7 @@
         "paperId": "6efacf8930daa62031b27237227bdccbfb0c20b4",
         "url": "https://www.semanticscholar.org/paper/6efacf8930daa62031b27237227bdccbfb0c20b4",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 675,
+        "citationCount": 677,
         "influentialCitationCount": 10,
         "referenceCount": 35,
         "fields": [
@@ -10592,8 +10592,8 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
-          "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
+          "status": "observed",
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10760,7 +10760,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -10924,7 +10924,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -10984,8 +10984,8 @@
         "year": 2012,
         "type": "article",
         "isRetracted": false,
-        "fwci": 1.9511,
-        "citationPercentile": 0.85933337,
+        "fwci": 1.9469,
+        "citationPercentile": 0.85900368,
         "primaryTopic": {
           "id": "https://openalex.org/T10474",
           "name": "Material Dynamics and Properties",
@@ -11116,12 +11116,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -11296,7 +11296,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
