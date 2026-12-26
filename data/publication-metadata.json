@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-25T10:50:34.689Z",
+  "snapshotUpdatedAt": "2026-12-26T10:21:28.730Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+      "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
     },
     "openAlex": {
       "status": "ok",
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+      "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -30,8 +30,8 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4866,
-    "openAlexCitations": 6547,
+    "semanticScholarCitations": 4867,
+    "openAlexCitations": 6550,
     "googleScholarCitations": 6355
   },
   "googleScholar": {
@@ -810,12 +810,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W4416458579",
         "title": "AIM: A user-friendly GUI workflow program for isotherm fitting, mixture prediction, isosteric heat of adsorption estimation, and breakthrough simulation",
-        "citationCount": 18,
+        "citationCount": 19,
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.0551,
-        "citationPercentile": 0.9622297,
+        "fwci": 4.2686,
+        "citationPercentile": 0.96634062,
         "primaryTopic": {
           "id": "https://openalex.org/T13604",
           "name": "Adsorption, diffusion, and thermodynamic properties of materials",
@@ -886,14 +886,14 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 15
+            "citationCount": 16
           },
           {
             "year": 2025,
             "citationCount": 3
           }
         ],
-        "updatedAt": "2026-12-02T15:51:56.393564"
+        "updatedAt": "2026-12-26T06:59:12.361373"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -902,7 +902,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
+          "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -5775,12 +5775,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W3215668968",
         "title": "Microplasma Band Structure Engineering in Graphene Quantum Dots for Sensitive and Wide-Range pH Sensing",
-        "citationCount": 55,
+        "citationCount": 56,
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.7373,
-        "citationPercentile": 0.92009503,
+        "fwci": 2.7388,
+        "citationPercentile": 0.9200588,
         "primaryTopic": {
           "id": "https://openalex.org/T11342",
           "name": "Carbon and Quantum Dots Applications",
@@ -5846,7 +5846,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 6
+            "citationCount": 7
           },
           {
             "year": 2025,
@@ -5865,7 +5865,7 @@
             "citationCount": 16
           }
         ],
-        "updatedAt": "2026-12-17T07:06:39.104651"
+        "updatedAt": "2026-12-26T06:59:12.361373"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -5874,7 +5874,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
+          "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7500,7 +7500,7 @@
         "paperId": "47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "url": "https://www.semanticscholar.org/paper/47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 790,
+        "citationCount": 791,
         "influentialCitationCount": 23,
         "referenceCount": 75,
         "fields": [
@@ -7515,12 +7515,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2983028326",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 987,
+        "citationCount": 988,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 19.6977,
-        "citationPercentile": 0.99936953,
+        "fwci": 19.7122,
+        "citationPercentile": 0.99936948,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -7581,7 +7581,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 236
+            "citationCount": 237
           },
           {
             "year": 2025,
@@ -7612,16 +7612,16 @@
             "citationCount": 4
           }
         ],
-        "updatedAt": "2026-12-25T07:10:31.123549"
+        "updatedAt": "2026-12-26T06:59:12.361373"
       },
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+          "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+          "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
         },
         "googleScholar": {
           "status": "unavailable",
