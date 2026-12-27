@@ -83,7 +83,9 @@ test.describe('static content without JavaScript', () => {
     await expect(page.getByRole('link', { name: 'Source code & local setup' })).toBeVisible();
     await page.goto('/Join%20Us.dc.html');
     await expect(page.getByRole('heading', { name: 'Postdoctoral researchers Open', exact: true })).toBeVisible();
-    await expect(page.getByText('No openings at this time.', { exact: true })).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: 'Graduate students Open', exact: true })).toBeVisible();
+    await expect(page.getByText('Fall 2027 · 2 positions · PhD only', { exact: true })).toBeVisible();
+    await expect(page.getByText('No openings at this time.', { exact: true })).toHaveCount(1);
   });
 });
 
@@ -755,14 +757,14 @@ test('graduate program data is rendered without duplicate education text', async
 });
 
 
-test('postdoctoral recruiting is open and contact details are in English', async ({ page }) => {
+test('Fall 2027 graduate openings are PhD only and postdoctoral recruiting is open', async ({ page }) => {
   await page.goto('/Join%20Us.dc.html', { waitUntil: 'load' });
-  for (const role of ['Graduate students', 'Undergraduate interns']) {
-    const heading = page.getByRole('heading', { level: 4, name: new RegExp(`^${role} Closed$`) });
-    const opening = heading.locator('..');
-    await expect(heading.getByText('Closed', { exact: true })).toBeVisible();
-    await expect(opening.getByText('No openings at this time.', { exact: true })).toBeVisible();
-  }
+  const graduate = page.getByRole('heading', { level: 4, name: 'Graduate students Open', exact: true });
+  await expect(graduate).toBeVisible();
+  await expect(graduate.locator('..').getByText('Fall 2027 · 2 positions · PhD only', { exact: true })).toBeVisible();
+  const interns = page.getByRole('heading', { level: 4, name: 'Undergraduate interns Closed', exact: true });
+  await expect(interns).toBeVisible();
+  await expect(interns.locator('..').getByText('No openings at this time.', { exact: true })).toBeVisible();
   const postdocHeading = page.getByRole('heading', { level: 4, name: 'Postdoctoral researchers Open', exact: true });
   await expect(postdocHeading).toBeVisible();
   const postdocOpening = postdocHeading.locator('..');
