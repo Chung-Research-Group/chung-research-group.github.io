@@ -75,6 +75,8 @@ test.describe('static content without JavaScript', () => {
     await expect(page.locator('main a[href^="https://doi.org/"]')).not.toHaveCount(0);
     await page.goto('/People.dc.html');
     await expect(page.getByRole('heading', { name: 'Baek, Mingyu' })).toBeVisible();
+    await expect(page.locator('#a-pengyu')).toContainText('M.S. in Chemical Engineering');
+    await expect(page.locator('#a-thong')).toContainText('M.S. in Chemical Engineering');
     await expect(page.locator('#m-yoon details.member-pubs summary')).toHaveText(/^\d+ publications · \d+ as \(co-\)first author$/);
     await expect(page.locator('#m-yoon details.member-pubs li a').first()).toHaveAttribute('href', /^https:\/\//);
     await page.goto('/News.dc.html');
@@ -1677,7 +1679,7 @@ test('member cards sit several to a row and report each member\'s publication re
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/People.dc.html', { waitUntil: 'load' });
   const cards = page.locator('.member-card');
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(7);
   const tops = await cards.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
   const perRow = tops.reduce((rows, top) => rows.set(top, (rows.get(top) || 0) + 1), new Map());
   expect(Math.max(...perRow.values())).toBeGreaterThanOrEqual(3);
@@ -1696,8 +1698,21 @@ test('member cards sit several to a row and report each member\'s publication re
   await record.locator('summary').click();
   await expect(record.locator('li').first()).toBeVisible();
 
-  for (const [id, family, given] of [['#m-thong', 'Siah', 'Thong'], ['#m-saibani', 'Saibani', 'Rasa']]) {
+  for (const [id, family, given] of [['#m-shin', 'Shin', 'Changdon'], ['#m-saibani', 'Saibani', 'Rasa']]) {
     await expect(page.locator(`${id} details.member-pubs`)).toHaveCount(authored(family, given).length ? 1 : 0);
+  }
+  for (const [id, formerId, name, family, given] of [
+    ['#a-pengyu', '#m-zhao', 'Pengyu Zhao', 'Zhao', 'Pengyu'],
+    ['#a-thong', '#m-thong', 'Siah Thong', 'Siah', 'Thong']
+  ]) {
+    await expect(page.locator('.member-card' + formerId)).toHaveCount(0);
+    const alumnus = page.locator(id);
+    await expect(alumnus.locator(formerId)).toHaveText(name);
+    await expect(alumnus).toContainText('M.S. in Chemical Engineering');
+    await expect(alumnus).not.toContainText('—');
+    const count = authored(family, given).length;
+    if (count) await expect(alumnus.locator('.alumni-pubs')).toHaveText('· ' + count + (count === 1 ? ' publication' : ' publications'));
+    else await expect(alumnus.locator('.alumni-pubs')).toHaveCount(0);
   }
   await expect(page.locator('#a-guobin .alumni-pubs')).toHaveText(new RegExp(`^· ${authored('Zhao', 'Guobin').length} publications$`));
   await expect(page.locator('#a-anjali .alumni-pubs')).toHaveText(/^· \d+ publications?$/);

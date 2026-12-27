@@ -220,8 +220,8 @@ body{zoom:0.88}
           <div style="display:flex;flex-direction:column;gap:16px">
             <sc-for list="{{ a.people }}" as="p" hint-placeholder-count="4">
               <div id="{{ p.id }}" style="display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap">
-                <p style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;line-height:26px;margin:0"><sc-if value="{{ p.sector }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;align-self:center;font-size:16px;line-height:21px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;padding:1px 7px;border:1px solid {{ p.scolor }};color:{{ p.scolor }}"><span style="width:7px;height:7px;background:{{ p.sqcolor }}"></span>{{ p.sector }}</span></sc-if><strong style="font-family:var(--font-heading);font-weight:800;white-space:nowrap">{{ p.name }}</strong> <span style="font-size:18px;color:var(--color-text)">· {{ p.detail }}</span></p>
-                <p style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;line-height:26px;margin:0;font-weight:700;color:var(--color-text)">— {{ p.now }}</p>
+                <p style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;line-height:26px;margin:0"><sc-if value="{{ p.sector }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:5px;align-self:center;font-size:16px;line-height:21px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;padding:1px 7px;border:1px solid {{ p.scolor }};color:{{ p.scolor }}"><span style="width:7px;height:7px;background:{{ p.sqcolor }}"></span>{{ p.sector }}</span></sc-if><strong id="{{ p.nameAnchor }}" style="font-family:var(--font-heading);font-weight:800;white-space:nowrap">{{ p.name }}</strong> <span style="font-size:18px;color:var(--color-text)">· {{ p.detail }}</span></p>
+                <sc-if value="{{ p.now }}" hint-placeholder-val="{{ false }}"><p style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;line-height:26px;margin:0;font-weight:700;color:var(--color-text)">— {{ p.now }}</p></sc-if>
                 <sc-if value="{{ p.pubText }}" hint-placeholder-val="{{ false }}"><span class="alumni-pubs">· {{ p.pubText }}</span></sc-if>
               </div>
             </sc-for>
@@ -311,6 +311,8 @@ class Component extends DCLogic {
       });
     });
     alumni.forEach(a => a.people.forEach(p => {
+      // Keep previously shared links to member cards working after graduation.
+      p.nameAnchor = p.formerId || p.id + '-name';
       const parts = p.name.split(' ');
       const [family, given] = p.author ? p.author.split(', ') : [parts[parts.length - 1], parts.slice(0, -1).join(' ')];
       const count = this.publicationsOf(family, given).length;
