@@ -1677,7 +1677,7 @@ test('member cards sit several to a row and report each member\'s publication re
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/People.dc.html', { waitUntil: 'load' });
   const cards = page.locator('.member-card');
-  await expect(cards).toHaveCount(10);
+  await expect(cards).toHaveCount(9);
   const tops = await cards.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
   const perRow = tops.reduce((rows, top) => rows.set(top, (rows.get(top) || 0) + 1), new Map());
   expect(Math.max(...perRow.values())).toBeGreaterThanOrEqual(3);
@@ -1696,7 +1696,7 @@ test('member cards sit several to a row and report each member\'s publication re
   await record.locator('summary').click();
   await expect(record.locator('li').first()).toBeVisible();
 
-  for (const [id, family, given] of [['#m-thong', 'Siah', 'Thong'], ['#m-liu', 'Liu', 'Weidong']]) {
+  for (const [id, family, given] of [['#m-thong', 'Siah', 'Thong'], ['#m-saibani', 'Saibani', 'Rasa']]) {
     await expect(page.locator(`${id} details.member-pubs`)).toHaveCount(authored(family, given).length ? 1 : 0);
   }
   await expect(page.locator('#a-guobin .alumni-pubs')).toHaveText(new RegExp(`^· ${authored('Zhao', 'Guobin').length} publications$`));
