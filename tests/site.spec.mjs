@@ -75,6 +75,7 @@ test.describe('static content without JavaScript', () => {
     await expect(page.locator('main a[href^="https://doi.org/"]')).not.toHaveCount(0);
     await page.goto('/People.dc.html');
     await expect(page.getByRole('heading', { name: 'Baek, Mingyu' })).toBeVisible();
+    await expect(page.locator('#a-taekgi')).toContainText('LG Electronics');
     await expect(page.locator('#a-pengyu')).toContainText('M.S. in Chemical Engineering');
     await expect(page.locator('#a-thong')).toContainText('M.S. in Chemical Engineering');
     await expect(page.locator('#m-yoon details.member-pubs summary')).toHaveText(/^\d+ publications · \d+ as \(co-\)first author$/);
@@ -753,7 +754,7 @@ test('research interests appear only in the professor profile', async ({ page })
 
 test('graduate program data is rendered without duplicate education text', async ({ page }) => {
   await page.goto('/People.dc.html', { waitUntil: 'load' });
-  await expect(page.getByText('B.S./M.S. Program', { exact: true })).toBeVisible();
+  await expect(page.locator('#a-taekgi')).toContainText('B.S./M.S. Program in Chemical Engineering');
   await expect(page.getByText("Master's Program, Graduate School of Data Science", { exact: true })).toBeVisible();
   await expect(page.getByText('Graduate School of Data Science, Pusan National University 데이터사이언스 전문대학원')).toHaveCount(0);
 });
@@ -1679,7 +1680,7 @@ test('member cards sit several to a row and report each member\'s publication re
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/People.dc.html', { waitUntil: 'load' });
   const cards = page.locator('.member-card');
-  await expect(cards).toHaveCount(7);
+  await expect(cards).toHaveCount(6);
   const tops = await cards.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
   const perRow = tops.reduce((rows, top) => rows.set(top, (rows.get(top) || 0) + 1), new Map());
   expect(Math.max(...perRow.values())).toBeGreaterThanOrEqual(3);
@@ -1701,6 +1702,12 @@ test('member cards sit several to a row and report each member\'s publication re
   for (const [id, family, given] of [['#m-shin', 'Shin', 'Changdon'], ['#m-saibani', 'Saibani', 'Rasa']]) {
     await expect(page.locator(`${id} details.member-pubs`)).toHaveCount(authored(family, given).length ? 1 : 0);
   }
+  const taekgi = page.locator('#a-taekgi');
+  await expect(page.locator('.member-card#m-lee')).toHaveCount(0);
+  await expect(taekgi.locator('#m-lee')).toHaveText('Taekgi Lee');
+  await expect(taekgi).toContainText('LG Electronics');
+  const leePapers = authored('Lee', 'Taekgi').length;
+  await expect(taekgi.locator('.alumni-pubs')).toHaveText('· ' + leePapers + ' publications');
   for (const [id, formerId, name, family, given] of [
     ['#a-pengyu', '#m-zhao', 'Pengyu Zhao', 'Zhao', 'Pengyu'],
     ['#a-thong', '#m-thong', 'Siah Thong', 'Siah', 'Thong']

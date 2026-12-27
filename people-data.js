@@ -8,7 +8,6 @@ window.MTAP_PEOPLE = () => ({
       { slot: 'm-chen', photo: 'ph-chen', name: 'Chen, Yu', program: 'Ph.D. Program', interests: 'Atomistic modeling · Machine learning & data', scholar: 'https://scholar.google.com/citations?user=2z24SzAAAAAJ&hl=en', github: 'https://github.com/DrakeChan', linkedin: 'https://www.linkedin.com/in/yu-chen-913344248', edu: 'B.S. New Energy Science & Technology, Huazhong University of Science and Technology (2020)' },
       { slot: 'm-hassan', photo: 'ph-hassan', name: 'Hassan, Muhammad', program: 'Ph.D. Program', interests: 'Atomistic modeling · Process modeling & optimization', scholar: 'https://scholar.google.com/citations?user=6MNpPQsAAAAJ', github: 'https://github.com/hassan-azizi', linkedin: 'https://www.linkedin.com/in/mhassanazizi', edu: 'M.S. Chemical Engineering, Pusan National University (2024) · B.S. Chemical Engineering, NED University of Engineering and Technology (2022)' },
       { slot: 'm-shin', photo: 'ph-shin', name: 'Shin, Changdon', program: "Master's Program", interests: 'Machine learning & data · Process modeling & optimization · Experimental characterization', scholar: 'https://scholar.google.com/citations?user=vGr2oSYAAAAJ', github: 'https://github.com/ChangdonShin', linkedin: 'https://www.linkedin.com/in/changdon-shin-055637422/', edu: 'B.S. Chemical Engineering, Pusan National University (2025)' },
-      { slot: 'm-lee', photo: 'ph-lee', name: 'Lee, Taekgi', program: 'B.S./M.S. Program', interests: 'Atomistic modeling · Machine learning & data', scholar: 'https://scholar.google.com/citations?user=6blqnjsAAAAJ', edu: 'B.S. Chemical Engineering, Pusan National University (2025)' },
       { slot: 'm-baek', photo: 'ph-baek', name: 'Baek, Mingyu', program: "Master's Program, Graduate School of Data Science", interests: 'Machine learning & data', github: 'https://github.com/100mingyu-rgb', linkedin: 'https://www.linkedin.com/in/mingyu-baek', edu: 'B.S. Chemical Engineering, Kyungpook University (2025)' },
       { slot: 'm-saibani', photo: 'ph-saibani', name: 'Saibani, Rasa', program: "Master's Program", interests: 'Atomistic modeling · Machine learning & data', github: 'https://github.com/rasa-saibani', linkedin: 'https://www.linkedin.com/in/rasa-saibani', edu: 'B.S. Chemical Engineering, University of Tehran (2024)' }
     ]},
@@ -16,6 +15,7 @@ window.MTAP_PEOPLE = () => ({
   ],
   alumni: [
     { title: 'Graduate Students', people: [
+      { id: 'a-taekgi', formerId: 'm-lee', name: 'Taekgi Lee', detail: 'B.S./M.S. Program in Chemical Engineering', now: 'LG Electronics' },
       { id: 'a-pengyu', formerId: 'm-zhao', name: 'Pengyu Zhao', detail: 'M.S. in Chemical Engineering' },
       { id: 'a-thong', formerId: 'm-thong', name: 'Siah Thong', author: 'Siah, Thong', detail: 'M.S. in Chemical Engineering' },
       { id: 'a-sunghyun', name: 'Sunghyun Yoon', detail: 'Ph.D. Chemical Engineering (2019–2026)', now: 'Postdoctoral Researcher, Pusan National University' },
