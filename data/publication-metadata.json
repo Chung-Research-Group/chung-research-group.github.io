@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-27T10:41:10.465Z",
+  "snapshotUpdatedAt": "2026-12-28T11:56:29.761Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-27T10:41:10.465Z"
+      "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
     },
     "openAlex": {
       "status": "ok",
@@ -30,7 +30,7 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4870,
+    "semanticScholarCitations": 4877,
     "openAlexCitations": 6551,
     "googleScholarCitations": 6355
   },
@@ -792,7 +792,7 @@
         "paperId": "f0cd666b2645413aa477a86c809d501c61f48359",
         "url": "https://www.semanticscholar.org/paper/f0cd666b2645413aa477a86c809d501c61f48359",
         "title": "AIM: A user-friendly GUI workflow program for isotherm fitting, mixture prediction, isosteric heat of adsorption estimation, and breakthrough simulation",
-        "citationCount": 13,
+        "citationCount": 14,
         "influentialCitationCount": 1,
         "referenceCount": 53,
         "fields": [
@@ -898,7 +898,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -6886,7 +6886,7 @@
         "paperId": "aaa6f857c8f9da2a56bfc4b5ead273e21184cc45",
         "url": "https://www.semanticscholar.org/paper/aaa6f857c8f9da2a56bfc4b5ead273e21184cc45",
         "title": "Beyond the BET Analysis: the Surface Area Prediction of Nanoporous Materials Using a Machine Learning Method.",
-        "citationCount": 56,
+        "citationCount": 57,
         "influentialCitationCount": 0,
         "referenceCount": 21,
         "fields": [
@@ -6997,7 +6997,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-11-30T14:01:07.460Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7500,8 +7500,8 @@
         "paperId": "47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "url": "https://www.semanticscholar.org/paper/47a9ce352538ad98db80ccf3d08de4dccfe33e4c",
         "title": "Advances, Updates, and Analytics for the Computation-Ready, Experimental Metal–Organic Framework Database: CoRE MOF 2019",
-        "citationCount": 791,
-        "influentialCitationCount": 23,
+        "citationCount": 792,
+        "influentialCitationCount": 24,
         "referenceCount": 75,
         "fields": [
           "Chemistry",
@@ -7617,7 +7617,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-26T10:21:28.730Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -7656,7 +7656,7 @@
         "paperId": "c05833d9e2e5cbbb703260f9fb73992bcbab093d",
         "url": "https://www.semanticscholar.org/paper/c05833d9e2e5cbbb703260f9fb73992bcbab093d",
         "title": "The role of molecular modelling and simulation in the discovery and deployment of metal-organic frameworks for gas storage and separation",
-        "citationCount": 100,
+        "citationCount": 101,
         "influentialCitationCount": 0,
         "referenceCount": 454,
         "fields": [
@@ -7797,7 +7797,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-23T10:30:15.467Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -9743,7 +9743,7 @@
         "paperId": "30895e15ffdfc666838b474aa8124271ac69ae41",
         "url": "https://www.semanticscholar.org/paper/30895e15ffdfc666838b474aa8124271ac69ae41",
         "title": "In silico discovery of metal-organic frameworks for precombustion CO2 capture using a genetic algorithm",
-        "citationCount": 295,
+        "citationCount": 296,
         "influentialCitationCount": 1,
         "referenceCount": 72,
         "fields": [
@@ -9881,7 +9881,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-27T10:41:10.465Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10274,7 +10274,7 @@
         "paperId": "32f329457a1f08d5715895b3017fe5649f132f29",
         "url": "https://www.semanticscholar.org/paper/32f329457a1f08d5715895b3017fe5649f132f29",
         "title": "The materials genome in action: identifying the performance limits for methane storage",
-        "citationCount": 279,
+        "citationCount": 280,
         "influentialCitationCount": 3,
         "referenceCount": 72,
         "fields": [
@@ -10411,7 +10411,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10451,7 +10451,7 @@
         "paperId": "6efacf8930daa62031b27237227bdccbfb0c20b4",
         "url": "https://www.semanticscholar.org/paper/6efacf8930daa62031b27237227bdccbfb0c20b4",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 680,
+        "citationCount": 681,
         "influentialCitationCount": 10,
         "referenceCount": 35,
         "fields": [
@@ -10593,7 +10593,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-27T10:41:10.465Z"
+          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
