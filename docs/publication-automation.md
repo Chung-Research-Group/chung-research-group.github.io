@@ -16,8 +16,10 @@ the next scheduled run.
 
 An approved arXiv ID appears once in `feed.js` under `PREPRINTS`. The link
 opens the latest version on arXiv and the date is the first submission.
-The Publications page shows a standalone preprint until a matching journal
-article is listed. The bot links versions by journal DOI or matching
+The Publications page places preprints in the same yearly list as journal
+articles. Topic filters include both. The display numbers track the visible
+list, while stable journal IDs and citation exports are unchanged. Once a
+journal match is present, its row includes the arXiv link. The bot links versions by journal DOI or matching
 normalized title in either order. If the title changed and the DOI relation
 is missing, set `journalDoi` in the preprint record during review. Check the
 arXiv abstract page for revisions or withdrawals when editing a record.

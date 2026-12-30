@@ -88,7 +88,8 @@ export function insertPreprint(feed, candidate, publications, normalizeTitle) {
   if (rows.some(p => p.id === id)) return feed;
   const match = Object.values(publications).find(p => normalizeTitle(p.title) === normalizeTitle(title));
   const journalDoi = candidate.journalDoi || match?.doi || '';
-  rows.push({ id, title, authors, date, topics, journalDoi });
+  const afterNo = Math.max(0, ...[...feed.matchAll(/^\s*F\('(\d+)'/gm)].map(m => Number(m[1])));
+  rows.push({ id, title, authors, date, afterNo, topics, journalDoi });
   rows.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   return writePreprints(feed, rows);
 }

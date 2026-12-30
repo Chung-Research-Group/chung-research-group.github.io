@@ -41,13 +41,6 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-filter-section-title{display:flex;align-items:center;gap:5px;padding:3px 6px;border:0;background:transparent;text-align:left;font-size:13px;line-height:18px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--section-color);cursor:pointer}
 .publication-filter-section-items{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
 .publication-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:18px 0;border-top:1px solid #dfe6ec}
-#preprints{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec;scroll-margin-top:110px}
-#preprints h2{margin:0;font:800 26px/1.15 var(--font-heading);color:var(--color-accent)}
-#preprints article{border-top:1px solid #dfe6ec;padding:18px 0;overflow-wrap:anywhere}
-#preprints h3{margin:0;font:800 21px/29px var(--font-heading);text-wrap:wrap}
-#preprints h3 a{color:inherit;text-decoration:none}
-#preprints h3 a:hover{color:var(--color-accent)}
-#preprints p{margin:6px 0 0;font-size:18.5px;line-height:26px}
 .arxiv-link{display:inline-block;margin-left:10px;font-size:16px;font-weight:700}
 .publication-number{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:30px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)}
 .publication-number img{flex:none;width:40px;height:40px}
@@ -117,7 +110,6 @@ body{zoom:0.88}
   .publication-filter-section-title{text-align:left}
   .publication-filter-section-items{justify-content:flex-start}
   .publication-row{grid-template-columns:44px minmax(0,1fr)!important;gap:0 14px}
-  #preprints{grid-template-columns:1fr}
   .publication-metric-alt{padding-left:0;border-left:0}
 }
 a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
@@ -175,34 +167,17 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           </sc-for>
         </div>
       </div>
-      <sc-if value="{{ hasStandalone }}" hint-placeholder-val="{{ false }}"><p style="font-size:15px;line-height:22px;margin:0">Topic counts and citation downloads cover journal publications only.</p></sc-if>
+      <sc-if value="{{ hasStandalone }}" hint-placeholder-val="{{ false }}"><p style="font-size:15px;line-height:22px;margin:0">Citation downloads include journal articles only.</p></sc-if>
       <p role="status" style="font-size:17px;line-height:24px;margin:14px 0 0;font-weight:700;color:var(--color-accent-700)">{{ resultSummary }}</p>
-      <sc-if value="{{ preprints.length }}" hint-placeholder-val="{{ false }}">
-        <section id="preprints" aria-labelledby="preprints-heading">
-          <h2 id="preprints-heading">arXiv Preprints</h2>
-          <div>
-            <sc-for list="{{ preprints }}" as="p" hint-placeholder-count="2">
-              <article data-preprint-id="{{ p.id }}">
-                <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0">
-                  <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span class="publication-tag" style="border-color:{{ tg.c }};color:{{ tg.c }}"><span style="width:7px;height:7px;background:{{ tg.b }}"></span>{{ tg.t }}</span></sc-for>
-                </div>
-                <p>{{ p.authors }}</p>
-                <p><strong>arXiv:{{ p.id }}</strong> · <time datetime="{{ p.date }}">{{ p.date }}</time></p>
-              </article>
-            </sc-for>
-          </div>
-        </section>
-      </sc-if>
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
-        <div style="display:grid;grid-template-columns:130px 1fr;gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec">
+        <div data-publication-year="{{ g.year }}" style="display:grid;grid-template-columns:130px 1fr;gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec">
           <div>
             <h2 style="font-family:var(--font-heading);font-weight:800;font-size:38px;line-height:42px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent)">{{ g.year }}</h2>
             <p style="font-size:17.5px;line-height:24px;margin:6px 0 0;font-feature-settings:'tnum' 1;color:color-mix(in srgb, var(--color-text) 72%, transparent)">{{ g.count }} {{ g.paperLabel }}</p>
           </div>
           <div>
             <sc-for list="{{ g.items }}" as="p" hint-placeholder-count="6">
-              <div class="publication-row" data-publication-no="{{ p.no }}">
+              <div class="publication-row" data-publication-no="{{ p.no }}" data-preprint-id="{{ p.id }}">
                 <div class="publication-number"><span>{{ p.dispNo }}</span><span class="site-tip publication-number-icon" data-tip="{{ p.iconTip }}" tabindex="-1"><img src="{{ p.icon }}" alt="" width="40" height="40" loading="lazy"></span></div>
                 <div class="publication-bibliography">
                   <p style="font-family:var(--font-heading);font-weight:800;font-size:21px;line-height:29px;margin:0"><a href="{{ p.html }}" style="color:inherit;text-decoration:none" style-hover="color:var(--color-accent)">{{ p.title }}</a></p>
@@ -306,7 +281,10 @@ class Component extends DCLogic {
       const preprint = { ...record, url: 'https://arxiv.org/abs/' + record.id };
       const article = record.journalDoi && byDoi.get(this.normalizeDoi(record.journalDoi));
       if (article) article.arxiv = preprint;
-      else standalone.push(preprint);
+      else standalone.push({
+        ...preprint, html: preprint.url, journal: 'arXiv:' + record.id,
+        meta: ' · ' + record.date, year: record.date.slice(0, 4)
+      });
     }
     const themeDefs = [
       { title: 'Computation', c: '#1c4fa1', b: '#005baa', labels: ['Density Functional Theory', 'Grand Canonical Monte Carlo', 'Molecular Dynamics', 'Enhanced Sampling', 'Data Curation', 'Machine Learning', 'Large Language Models', 'Infrastructure', 'Material Characterization', 'Techno-Economic Analysis'] },
@@ -331,7 +309,8 @@ class Component extends DCLogic {
     }));
     const priority = themeDefs.flatMap(group => group.labels);
     const byName = Object.fromEntries(themes.map(t => [t.t, t]));
-    [...full, ...standalone].forEach(p => {
+    const catalogue = [...full, ...standalone];
+    catalogue.forEach(p => {
       // A visitor can briefly have an older feed.js cached while this page has
       // the newer taxonomy. Ignore unknown legacy labels instead of failing the
       // entire publication render during that mixed-version window.
@@ -340,7 +319,6 @@ class Component extends DCLogic {
         .map(name => byName[name])
         .filter(Boolean);
       p.reviewClass = p.reviewTopic || '';
-      if (p.id) return;
       p.icon = window.MTAP_ICONS.publication(p);
       p.iconTip = window.MTAP_ICONS.publicationTip(p);
     });
@@ -464,23 +442,15 @@ class Component extends DCLogic {
       return [p.title, p.authors, p.journal, p.meta, ...p.tags.map(t => t.t), p.reviewClass, p.metadataSearch,
         arxiv && 'arXiv:' + arxiv.id, arxiv?.title, arxiv?.authors, arxiv?.date].join(' ').toLowerCase().includes(q);
     };
-    const filtered = full.filter(match);
-    const preprints = standalone.filter(match).sort((a, b) => b.date.localeCompare(a.date));
-    const counts = [
-      preprints.length && preprints.length + (preprints.length === 1 ? ' preprint' : ' preprints'),
-      filtered.length && filtered.length + (filtered.length === 1 ? ' journal publication' : ' journal publications')
-    ].filter(Boolean);
-    filtered.sort((a, b) => parseInt(b.no, 10) - parseInt(a.no, 10));
-    if (q || activeTheme) {
-      let n = filtered.length;
-      filtered.forEach(p2 => { p2.dispNo = String(n--).padStart(2, '0'); });
-    } else {
-      filtered.forEach(p2 => { p2.dispNo = p2.no; });
-    }
-    const yearOf = (p) => (p.meta.match(/\((\d{4})\)/) || [])[1] || '';
+    // All records share one year list. A preprint keeps its position relative
+    // to the journal records that were present when it was added.
+    const order = p => p.id ? (p.afterNo ?? full.length) + 0.5 : Number(p.no);
+    const filtered = catalogue.filter(match).sort((a, b) =>
+      Number(b.year) - Number(a.year) || order(b) - order(a) || (b.date || '').localeCompare(a.date || ''));
     const groups = [];
-    filtered.forEach(p => {
-      const y = yearOf(p);
+    filtered.forEach((p, i) => {
+      p.dispNo = String(filtered.length - i).padStart(2, '0');
+      const y = p.year;
       let g = groups.find(g0 => g0.year === y);
       if (!g) { g = { year: y, items: [] }; groups.push(g); }
       g.items.push(p);
@@ -530,7 +500,7 @@ class Component extends DCLogic {
       metadataStatus = 'Loading citation, field, and keyword metadata\u2026';
     }
     const themeTally = Object.fromEntries(themes.map(t => [t.t, 0]));
-    full.forEach(p => p.tags.forEach(t => { themeTally[t.t]++; }));
+    catalogue.forEach(p => p.tags.forEach(t => { themeTally[t.t]++; }));
     const themeTotals = themes.map(t => ({
       ...t,
       n: themeTally[t.t],
@@ -544,7 +514,7 @@ class Component extends DCLogic {
       const key = 'Review::' + t;
       return {
         t, key, c: '#4E2A84', b: '#836EAA',
-        n: full.filter(p => p.reviewClass === t).length,
+        n: catalogue.filter(p => p.reviewClass === t).length,
         active: activeTheme === key,
         fg: activeTheme === key ? '#ffffff' : '#4E2A84',
         bg: activeTheme === key ? '#4E2A84' : 'transparent',
@@ -557,7 +527,7 @@ class Component extends DCLogic {
       const allItems = themeTotals.filter(t => t.group === group.title).sort(sortByCount);
       const groupKey = 'Group::' + group.title;
       const groupOpen = openGroups.includes(group.title);
-      const groupCount = full.filter(p => (p.topics || []).some(t => group.labels.includes(t))).length;
+      const groupCount = catalogue.filter(p => (p.topics || []).some(t => group.labels.includes(t))).length;
       const base = {
         title: group.title, c: group.c, n: groupCount, open: groupOpen, marker: groupOpen ? '−' : '+',
         toggleLabel: (groupOpen ? 'Collapse ' : 'Expand ') + group.title,
@@ -571,7 +541,7 @@ class Component extends DCLogic {
           const sectionOpen = openSections.includes(section.title);
           return {
             title: section.title, c: section.c, open: sectionOpen, marker: sectionOpen ? '−' : '+',
-            n: full.filter(p => (p.topics || []).some(t => section.labels.includes(t))).length,
+            n: catalogue.filter(p => (p.topics || []).some(t => section.labels.includes(t))).length,
             toggleLabel: (sectionOpen ? 'Collapse ' : 'Expand ') + section.title,
             toggle: () => this.setState({ openSections: sectionOpen ? openSections.filter(title => title !== section.title) : [...openSections, section.title], theme: sectionOpen ? null : sectionKey }),
             titleFg: activeTheme === sectionKey ? '#ffffff' : section.c,
@@ -591,10 +561,10 @@ class Component extends DCLogic {
       metadataStatus,
       hcpCount: HCP.length,
       onSearch: (e) => this.setState({ q: e.target.value }),
-      preprints, hasStandalone: standalone.length > 0,
-      resultSummary: !FEED ? 'Loading publications…' : counts.length
-        ? counts.join(' · ') + (q || activeTheme ? ' found' : '')
-        : 'No publications or preprints match your search.',
+      hasStandalone: standalone.length > 0,
+      resultSummary: !FEED ? 'Loading publications…' : filtered.length
+        ? filtered.length + (filtered.length === 1 ? ' publication' : ' publications') + (q || activeTheme ? ' found' : '')
+        : 'No publications match your search.',
       themeGroups,
       groups,
     };

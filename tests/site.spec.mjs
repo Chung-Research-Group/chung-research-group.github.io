@@ -686,21 +686,27 @@ test('arXiv records appear once, with any matching journal article', async ({ pa
   await page.goto('/Publications.dc.html');
   await expect(page.locator('[data-publication-no]').first()).toBeVisible();
   const { PUBS, PREPRINTS } = await page.evaluate(() => window.MTAP_FEED);
-  if (await page.locator('#preprints h3').count()) {
-    await expect(page.locator('#preprints h3').first()).toHaveCSS('text-wrap', 'wrap');
+  await expect(page.getByRole('heading', { name: 'arXiv Preprints' })).toHaveCount(0);
+  const standalone = PREPRINTS.filter(r => !PUBS.some(p => p.doi.toLowerCase() === r.journalDoi?.toLowerCase()));
+  await expect(page.locator('.publication-row')).toHaveCount(PUBS.length + standalone.length);
+  for (const p of standalone) {
+    const row = page.locator(`[data-publication-year="${p.date.slice(0, 4)}"] .publication-row[data-preprint-id="${p.id}"]`);
+    await expect(row.locator('.publication-bibliography > p').first()).toHaveCSS('text-wrap', 'wrap');
+    await expect(row.locator('.publication-number img')).toBeVisible();
+    await expect(row).toContainText('arXiv:' + p.id);
   }
   const links = page.locator('main a[href^="https://arxiv.org/abs/"]');
   await expect(links).toHaveCount(PREPRINTS.length);
   await expect(page.locator('[data-publication-no]')).toHaveCount(PUBS.length);
   for (const { id, journalDoi } of PREPRINTS) {
     const article = journalDoi && PUBS.find(p => p.doi.toLowerCase() === journalDoi.toLowerCase());
-    const row = article ? `[data-publication-no="${article.no}"]` : `#preprints [data-preprint-id="${id}"]`;
+    const row = article ? `[data-publication-no="${article.no}"]` : `.publication-row[data-preprint-id="${id}"]`;
     await expect(page.locator(`${row} a[href="https://arxiv.org/abs/${id}"]`)).toBeVisible();
   }
   const linked = PREPRINTS.find(p => p.journalDoi);
   await page.getByPlaceholder(/Search publications/).fill(linked.id);
   await expect(page.locator('[data-publication-no]')).toHaveCount(1);
-  await expect(page.locator('#preprints')).toHaveCount(0);
+  await expect(page.locator('[data-preprint-id]')).toHaveCount(0);
   await expect(links).toHaveText('arXiv:' + linked.id);
 });
 
@@ -711,25 +717,27 @@ test('preprint-only results support search and topic filters independently of jo
     await route.fulfill({ response, body: (await response.text()) + '\nwindow.MTAP_FEED.PREPRINTS = ' + JSON.stringify([record]) + ';' });
   });
   await page.goto('/Publications.dc.html');
-  const preprints = page.locator('#preprints');
-  await expect(preprints.getByRole('heading', { name: 'arXiv Preprints' })).toBeVisible();
+  const preprints = page.locator('[data-publication-year="2026"] .publication-row[data-preprint-id]');
+  await expect(preprints).toHaveCount(1);
+  await expect(page.locator('[data-publication-year="2026"] [data-publication-no]').first()).toBeVisible();
   await page.getByPlaceholder(/Search publications/).fill('Fixture for preprint search');
   await expect(page.locator('[data-publication-no]')).toHaveCount(0);
-  await expect(page.getByRole('status')).toHaveText('1 preprint found');
+  await expect(page.getByRole('status')).toHaveText('1 publication found');
   await expect(preprints.getByRole('link', { name: 'Fixture for preprint search' })).toHaveAttribute('href', 'https://arxiv.org/abs/2612.18801');
   await page.getByRole('button', { name: 'Expand Computation' }).click();
   await expect(preprints).toHaveCount(0);
-  await expect(page.getByRole('status')).toContainText('No publications or preprints');
+  await expect(page.getByRole('status')).toContainText('No publications');
   await page.getByRole('button', { name: 'Expand Physics' }).click();
   await page.getByRole('button', { name: /^Adsorption ×/ }).click();
   await expect(preprints).toContainText('Example Author');
-  await expect(page.getByRole('status')).toHaveText('1 preprint found');
+  await expect(page.getByRole('status')).toHaveText('1 publication found');
 });
 
 test('publication topic filters and search work', async ({ page, request }) => {
   const publications = await readFeedPublications(request);
-  const adsorptionCount = publications.filter(p => p.topics.includes('Adsorption')).length;
   await page.goto('/Publications.dc.html', { waitUntil: 'load' });
+  const adsorptionCount = publications.filter(p => p.topics.includes('Adsorption')).length
+    + await page.locator('[data-preprint-id] .publication-tag').filter({ hasText: /^Adsorption$/ }).count();
   await expect(page.locator('.publication-filter-group')).toHaveCount(6);
   const computationGroup = page.locator('[data-filter-group="Computation"]');
   const physicsGroup = page.locator('[data-filter-group="Physics"]');
