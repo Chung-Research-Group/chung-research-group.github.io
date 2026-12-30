@@ -1,13 +1,13 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-30T04:10:57.987Z",
+  "snapshotUpdatedAt": "2026-12-30T10:57:50.494Z",
   "sources": {
     "semanticScholar": {
-      "status": "stale",
-      "reason": "request-failed",
+      "status": "ok",
+      "reason": null,
       "matched": 71,
-      "observedMatched": 0,
-      "retainedMatched": 71,
+      "observedMatched": 71,
+      "retainedMatched": 0,
       "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
     },
     "openAlex": {
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-29T11:21:46.364Z"
+      "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -31,7 +31,7 @@
   "totals": {
     "publications": 73,
     "semanticScholarCitations": 4880,
-    "openAlexCitations": 6561,
+    "openAlexCitations": 6570,
     "googleScholarCitations": 6355
   },
   "googleScholar": {
@@ -153,7 +153,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-27T09:10:42.108Z"
         },
         "openAlex": {
@@ -216,8 +216,8 @@
         "year": 2026,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.8409,
-        "citationPercentile": 0.62852995,
+        "fwci": 0.8289,
+        "citationPercentile": 0.62717499,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -300,12 +300,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-23T10:30:15.467Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -453,7 +453,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-12T11:31:14.242Z"
         },
         "openAlex": {
@@ -606,7 +606,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-23T10:30:15.467Z"
         },
         "openAlex": {
@@ -752,7 +752,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-09-11T08:10:19.964Z"
         },
         "openAlex": {
@@ -897,7 +897,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
@@ -1038,7 +1038,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-06T10:32:50.303Z"
         },
         "openAlex": {
@@ -1102,8 +1102,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.1409,
-        "citationPercentile": 0.20211581,
+        "fwci": 0.1392,
+        "citationPercentile": 0.20199889,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -1156,12 +1156,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-23T10:30:15.467Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1290,7 +1290,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-31T02:58:24.458Z"
         },
         "openAlex": {
@@ -1352,8 +1352,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.2817,
-        "citationPercentile": 0.29721604,
+        "fwci": 0.2785,
+        "citationPercentile": 0.29539145,
         "primaryTopic": {
           "id": "https://openalex.org/T10967",
           "name": "Carbon Dioxide Capture Technologies",
@@ -1416,12 +1416,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-23T10:30:15.467Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1479,8 +1479,8 @@
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.4128,
-        "citationPercentile": 0.96328169,
+        "fwci": 4.3659,
+        "citationPercentile": 0.9626646,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -1557,12 +1557,12 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-22T10:30:51.328Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -1714,7 +1714,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-04T04:35:08.008Z"
         },
         "openAlex": {
@@ -1864,7 +1864,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-25T13:12:41.587Z"
         },
         "openAlex": {
@@ -1924,11 +1924,11 @@
       "openAlex": {
         "workId": "https://openalex.org/W4410091570",
         "title": "CoRE MOF DB: A curated experimental metal-organic framework database with machine-learned properties for integrated material-process screening",
-        "citationCount": 184,
+        "citationCount": 187,
         "year": 2025,
         "type": "article",
         "isRetracted": false,
-        "fwci": 30.7162,
+        "fwci": 31.1262,
         "citationPercentile": 0.99986084,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
@@ -2005,23 +2005,23 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 148
+            "citationCount": 151
           },
           {
             "year": 2025,
             "citationCount": 36
           }
         ],
-        "updatedAt": "2026-12-29T07:05:21.630693"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-29T11:21:46.364Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -2153,7 +2153,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -2312,7 +2312,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-01T21:36:22.744Z"
         },
         "openAlex": {
@@ -2457,7 +2457,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
@@ -2613,7 +2613,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
@@ -2763,7 +2763,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-17T04:08:00.299Z"
         },
         "openAlex": {
@@ -2922,7 +2922,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
         },
         "openAlex": {
@@ -3066,7 +3066,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -3225,7 +3225,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-30T14:01:07.460Z"
         },
         "openAlex": {
@@ -3369,7 +3369,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
@@ -3509,7 +3509,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
@@ -3664,7 +3664,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
         },
         "openAlex": {
@@ -3820,7 +3820,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
         },
         "openAlex": {
@@ -3969,7 +3969,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-31T09:49:13.806Z"
         },
         "openAlex": {
@@ -4112,7 +4112,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T19:53:13.772Z"
         },
         "openAlex": {
@@ -4258,7 +4258,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -4415,7 +4415,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -4564,7 +4564,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-15T08:26:42.860Z"
         },
         "openAlex": {
@@ -4852,7 +4852,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-27T12:48:11.415Z"
         },
         "openAlex": {
@@ -4992,7 +4992,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-16T08:20:10.900Z"
         },
         "openAlex": {
@@ -5116,7 +5116,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
@@ -5263,7 +5263,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-15T08:26:42.860Z"
         },
         "openAlex": {
@@ -5394,7 +5394,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -5545,7 +5545,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
         },
         "openAlex": {
@@ -5714,7 +5714,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
@@ -5869,7 +5869,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
         },
         "openAlex": {
@@ -6030,7 +6030,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-29T10:12:20.900Z"
         },
         "openAlex": {
@@ -6172,7 +6172,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -6323,7 +6323,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-19T09:27:28.937Z"
         },
         "openAlex": {
@@ -6387,8 +6387,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 5.0781,
-        "citationPercentile": 0.97262931,
+        "fwci": 5.0737,
+        "citationPercentile": 0.97250341,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -6487,16 +6487,16 @@
             "citationCount": 7
           }
         ],
-        "updatedAt": "2026-12-17T07:06:39.104651"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-12T11:06:09.112Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -6655,7 +6655,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-16T11:46:04.619Z"
         },
         "openAlex": {
@@ -6820,7 +6820,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
@@ -6996,7 +6996,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
@@ -7126,7 +7126,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-09-03T08:09:54.353Z"
         },
         "openAlex": {
@@ -7289,7 +7289,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
@@ -7460,7 +7460,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-05T12:17:10.213Z"
         },
         "openAlex": {
@@ -7616,7 +7616,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
@@ -7675,12 +7675,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2969079402",
         "title": "The role of molecular modelling and simulation in the discovery and deployment of metal-organic frameworks for gas storage and separation",
-        "citationCount": 128,
+        "citationCount": 129,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 5.2032,
-        "citationPercentile": 0.97219109,
+        "fwci": 5.2016,
+        "citationPercentile": 0.97225725,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -7761,7 +7761,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 20
+            "citationCount": 21
           },
           {
             "year": 2025,
@@ -7792,16 +7792,16 @@
             "citationCount": 3
           }
         ],
-        "updatedAt": "2026-12-19T07:32:56.254426"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-20T09:35:17.756Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7957,7 +7957,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-18T04:03:05.710Z"
         },
         "openAlex": {
@@ -8012,12 +8012,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2959743433",
         "title": "Surface Area Determination of Porous Materials Using the Brunauer–Emmett–Teller (BET) Method: Limitations and Improvements",
-        "citationCount": 442,
+        "citationCount": 443,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 9.4906,
-        "citationPercentile": 0.99544791,
+        "fwci": 9.591,
+        "citationPercentile": 0.9955338,
         "primaryTopic": {
           "id": "https://openalex.org/T13604",
           "name": "Adsorption, diffusion, and thermodynamic properties of materials",
@@ -8117,19 +8117,19 @@
           },
           {
             "year": 2020,
-            "citationCount": 11
+            "citationCount": 12
           }
         ],
-        "updatedAt": "2026-12-29T07:05:21.630693"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-29T11:21:46.364Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8300,7 +8300,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-14T19:42:45.294Z"
         },
         "openAlex": {
@@ -8474,7 +8474,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-27T10:41:10.465Z"
         },
         "openAlex": {
@@ -8628,7 +8628,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -8807,7 +8807,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-11-25T13:12:41.587Z"
         },
         "openAlex": {
@@ -8980,7 +8980,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-03T02:42:29.571Z"
         },
         "openAlex": {
@@ -9165,7 +9165,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-11T00:00:05.464Z"
         },
         "openAlex": {
@@ -9339,7 +9339,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-08-04T06:08:01.570Z"
         },
         "openAlex": {
@@ -9393,12 +9393,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2549466574",
         "title": "Large-Scale Refinement of Metal−Organic Framework Structures Using Density Functional Theory",
-        "citationCount": 146,
+        "citationCount": 147,
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.8749,
-        "citationPercentile": 0.96584018,
+        "fwci": 4.8576,
+        "citationPercentile": 0.96586088,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -9474,7 +9474,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 7
+            "citationCount": 8
           },
           {
             "year": 2025,
@@ -9517,16 +9517,16 @@
             "citationCount": 2
           }
         ],
-        "updatedAt": "2026-12-13T07:27:06.082647"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-18T09:52:20.150Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9703,7 +9703,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-10-31T09:49:13.806Z"
         },
         "openAlex": {
@@ -9880,7 +9880,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
@@ -9942,12 +9942,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2519634887",
         "title": "High-Throughput Screening of Metal–Organic Frameworks for CO2 Capture in the Presence of Water",
-        "citationCount": 187,
+        "citationCount": 188,
         "year": 2016,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.7681,
-        "citationPercentile": 0.96411982,
+        "fwci": 4.7604,
+        "citationPercentile": 0.96404283,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -10023,7 +10023,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 22
+            "citationCount": 23
           },
           {
             "year": 2025,
@@ -10066,16 +10066,16 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-12-22T07:20:16.147310"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-22T10:30:51.328Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -10236,7 +10236,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -10410,7 +10410,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
         },
         "openAlex": {
@@ -10465,11 +10465,11 @@
       "openAlex": {
         "workId": "https://openalex.org/W1963883777",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 829,
+        "citationCount": 831,
         "year": 2014,
         "type": "article",
         "isRetracted": false,
-        "fwci": 13.0835,
+        "fwci": 13.0665,
         "citationPercentile": 0.99535871,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
@@ -10541,7 +10541,7 @@
         "countsByYear": [
           {
             "year": 2026,
-            "citationCount": 110
+            "citationCount": 112
           },
           {
             "year": 2025,
@@ -10588,16 +10588,16 @@
             "citationCount": 27
           }
         ],
-        "updatedAt": "2026-12-25T07:10:31.123549"
+        "updatedAt": "2026-12-30T07:25:40.243907"
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-25T10:50:34.689Z"
+          "contentUpdatedAt": "2026-12-30T10:57:50.494Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -10760,7 +10760,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -10924,7 +10924,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
@@ -11116,7 +11116,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-12-06T12:15:08.451Z"
         },
         "openAlex": {
@@ -11296,7 +11296,7 @@
       },
       "sourceFreshness": {
         "semanticScholar": {
-          "status": "retained",
+          "status": "observed",
           "contentUpdatedAt": "2026-07-30T03:38:34.193Z"
         },
         "openAlex": {
