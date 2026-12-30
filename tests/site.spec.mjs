@@ -659,6 +659,11 @@ test('publication cards show every author without et al abbreviations', async ({
   await expect(page.locator('[data-publication-no="60"]')).toContainText('Kulik, H.J.');
   await expect(page.locator('[data-publication-no="60"]')).toContainText('Snurr, R.Q.');
   await expect(page.locator('[data-publication-no="60"]')).toContainText('Chung, Y.G.*');
+  const langmuir = page.locator('[data-publication-no="73"] .publication-bibliography');
+  await expect(langmuir).toContainText('Kim, In soo*, Chung, Yongchul G.*, Ahn, Sol*');
+  expect((await langmuir.innerText()).match(/\*/g)).toHaveLength(3);
+  await expect(page.locator('[data-publication-no="45"]')).toContainText('Jeong, S.');
+  await expect(page.locator('[data-publication-no="36"]')).toContainText('Choe, Y.');
 });
 
 test('every published page has metadata and renders its heading', async ({ page }) => {
@@ -681,6 +686,9 @@ test('arXiv records appear once, with any matching journal article', async ({ pa
   await page.goto('/Publications.dc.html');
   await expect(page.locator('[data-publication-no]').first()).toBeVisible();
   const { PUBS, PREPRINTS } = await page.evaluate(() => window.MTAP_FEED);
+  if (await page.locator('#preprints h3').count()) {
+    await expect(page.locator('#preprints h3').first()).toHaveCSS('text-wrap', 'wrap');
+  }
   const links = page.locator('main a[href^="https://arxiv.org/abs/"]');
   await expect(links).toHaveCount(PREPRINTS.length);
   await expect(page.locator('[data-publication-no]')).toHaveCount(PUBS.length);

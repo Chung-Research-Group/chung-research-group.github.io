@@ -11,6 +11,8 @@ import {
   addCandidateToFeed,
   advanceOpenPublicationPr,
   applyInstructions,
+  applyReviewedRoles,
+  correspondingProposal,
   candidateFromCrossref,
   candidateFromMetadataSources,
   candidateMessage,
@@ -1065,6 +1067,33 @@ test('a preprint discovered after publication attaches to the canonical journal 
   assert.equal(readPreprints(saved.feed)[0].journalDoi, article.doi);
   assert.equal(saved.bibliography, journal.bibliography);
   assert.deepEqual([...existingDois(saved.feed)], [article.doi]);
+});
+
+test('only the matching, reviewed corresponding authors are marked in display text', async () => {
+  const candidate = publicationCandidate();
+  const authors = [{ family: 'Lee', given: 'S.' }, { family: 'Kim', given: 'In soo' },
+    ...candidate.bibliography.authors, { family: 'Ahn', given: 'Sol' }];
+  candidate.bibliography.authors = authors;
+  const authorships = authors.map(({ given, family, orcid }, i) => ({
+    author: { orcid }, raw_author_name: given + ' ' + family, is_corresponding: i > 0
+  }));
+  const lookup = async () => Response.json({ doi: 'https://doi.org/' + candidate.doi, authorships });
+  const proposal = await correspondingProposal(candidate, lookup);
+  assert.equal(proposal, '2. Kim, In soo / 3. Chung, Yongchul G. / 4. Ahn, Sol');
+  const message = candidateMessage({ ...candidate, corresponding: proposal });
+  const prior = candidate.authors;
+  applyReviewedRoles(candidate, proposal, 'Older approval without role information');
+  applyReviewedRoles(candidate, '4. Ahn, Sol', message);
+  assert.equal(candidate.authors, prior);
+  applyReviewedRoles(candidate, proposal, message);
+  assert.equal(candidate.authors, 'Lee, S., Kim, In soo*, Chung, Yongchul G.*, Ahn, Sol*');
+  assert.ok(!JSON.stringify(authors).includes('*'));
+  authorships[2].author.orcid = '0000-0000-0000-0000';
+  assert.equal(await correspondingProposal(candidate, lookup), '');
+  authorships.reverse();
+  assert.equal(await correspondingProposal(candidate, lookup), '');
+  assert.equal(await correspondingProposal(candidate, () => { throw Error('source down'); }), '');
+  assert.match(candidateMessage(publicationCandidate()), /교신저자 미확인/);
 });
 
 test('malformed main publication data alerts once and stops safely', async () => {

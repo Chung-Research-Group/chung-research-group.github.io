@@ -28,6 +28,15 @@ requests to discover preprints.
 
 ## Slack review controls
 
+For a new journal article, the bot checks OpenAlex authorships against the
+DOI, ordered names and available ORCIDs. Verify proposed corresponding
+authors against the publisher's author notes before approval. Equal
+contribution is a separate role. The approved proposal must match a second
+lookup before the bot adds stars to the display names in `feed.js`.
+If the data is missing, ambiguous or changed, verify the authors in the
+paper and mark them in the PR. Check arXiv author notes manually. Keep
+role symbols out of the structured bibliography and citation exports.
+
 The bot adds two reactions to every candidate:
 
 - ✅ (`white_check_mark`): approve the candidate

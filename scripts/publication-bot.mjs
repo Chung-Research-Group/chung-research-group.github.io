@@ -139,6 +139,52 @@ function authorName(author) {
   return name || author.name || '';
 }
 
+// OpenAlex is a review aid. An asterisk in a paper can also mean equal
+// contribution. Only carry the exact proposal shown to a Slack approver.
+export async function correspondingProposal(candidate, request = fetch) {
+  const authors = candidate.bibliography?.authors;
+  if (!authors?.length || arxivId(candidate.doi)) return '';
+  const nameKey = name => String(name || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const orcid = value => String(value || '').replace(/^https?:\/\/orcid\.org\//i, '').toUpperCase();
+  try {
+    const endpoint = 'https://api.openalex.org/works/https://doi.org/' +
+      normalizeDoi(candidate.doi).split('/').map(encodeURIComponent).join('/') +
+      '?select=doi,authorships,corresponding_author_ids';
+    const response = await request(endpoint, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) return '';
+    const work = await response.json();
+    const list = work.authorships;
+    if (normalizeDoi(work.doi) !== normalizeDoi(candidate.doi) || list?.length !== authors.length) return '';
+    const marked = [];
+    for (const [index, item] of list.entries()) {
+      const person = authors[index];
+      const a = orcid(person.orcid), b = orcid(item.author?.orcid);
+      const names = [person.literal, [person.given, person.family].join(' '), authorName(person)]
+        .map(nameKey).filter(Boolean);
+      const nameMatches = [item.raw_author_name, item.author?.display_name].some(n => names.includes(nameKey(n)));
+      if (a && b ? a !== b : !nameMatches) return '';
+      if (item.is_corresponding === true) marked.push((index + 1) + '. ' + authorName(person));
+    }
+    return marked.join(' / ');
+  } catch {
+    return '';
+  }
+}
+
+function reviewLine(proposal) {
+  return '교신저자 후보 (OpenAlex) ' + escapeSlackText(proposal);
+}
+
+export function applyReviewedRoles(candidate, proposal, message) {
+  if (!proposal || !String(message).split('\n').includes(reviewLine(proposal))) return;
+  const authors = candidate.bibliography.authors;
+  candidate.authors = authors.map((person, index) => {
+    const name = authorName(person);
+    return name + (proposal.split(' / ').includes((index + 1) + '. ' + name) ? '*' : '');
+  }).join(', ');
+  candidate.corresponding = proposal;
+}
+
 /**
  * Map either a Crossref work or a DOI content-negotiation CSL work to the
  * committed bibliography schema. This is intentionally pure so the DOI CSL
@@ -870,6 +916,9 @@ export function candidateMessage(candidate) {
       '정식 논문 수에서 제외합니다. 이미 출판된 논문이면 해당 항목에 링크를 표시합니다.'
     ] : [`저널: ${escapeSlackText(candidate.journal)}${escapeSlackText(candidate.meta)}`]),
     `DOI: ${escapeSlackText(candidate.doi)}`,
+    ...(candidate.corresponding
+      ? [reviewLine(candidate.corresponding), '원문의 교신저자와 일치하는지 확인 후 승인하세요.']
+      : ['교신저자 미확인 · 원문을 확인하고 필요한 별표를 승인 후 PR에서 추가하세요.']),
     '',
     `분류 방식: ${escapeSlackText(method)}`,
     `추천 라벨: ${labels}`,
@@ -1023,6 +1072,9 @@ function publicationPrBody(candidate) {
     arxivId(candidate.doi) ? `- **Preprint:** https://arxiv.org/abs/${arxivId(candidate.doi)}`
       : `- **Journal:** ${safeGithubText(candidate.journal)}`,
     `- **DOI:** ${doiResolverUrl(candidate.doi)}`,
+    candidate.corresponding
+      ? `- **Corresponding authors (reviewed suggestion):** ${safeGithubText(candidate.corresponding)}`
+      : '- **Corresponding authors:** Verify in the paper and mark them with * in feed.js before merge.',
     `- **Labels:** ${candidate.topics.join(', ') || 'None'}`,
     `- **Classification:** ${classificationMethod}`,
     '',
@@ -1353,6 +1405,7 @@ async function run() {
       if (candidate.classification.disableProviderForRun) llmCircuitOpen = true;
     }
     candidate.topics = candidate.classification.labels;
+    candidate.corresponding = await correspondingProposal(candidate);
     const posted = await slack('chat.postMessage', {
       channel,
       text: candidateMessage(candidate),
@@ -1429,6 +1482,7 @@ async function run() {
       candidate.preprintId = [...preprints.values()].find(p => p.journalDoi === doi)?.id;
     }
     if (shouldIgnoreCandidate(feed.content, candidate, { repairDois })) continue;
+    applyReviewedRoles(candidate, await correspondingProposal(candidate), root.text);
     const postedClassification = classificationFromCandidateMessage(root.text);
     if (postedClassification) {
       candidate.classification = postedClassification;
