@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { arxivId, dataCitePreprint, discoverArxiv, readPreprints } from '../scripts/arxiv.mjs';
 
 import {
   TOPICS,
@@ -994,6 +995,76 @@ test('adds structured metadata and repairs a one-sided feed/bibliography state',
     false
   );
   assert.equal(shouldIgnoreCandidate(synchronized.feed, candidate), true);
+});
+
+const orcid = '0000-0002-7756-0589';
+const preprintFeed = 'const PUBS = [\n];\nconst PUB_TOPICS = {\n};\nconst PREPRINTS = [\n];\n';
+const dataCiteRecord = (extra = {}) => ({ attributes: {
+  doi: '10.48550/arXiv.2612.12345', state: 'findable',
+  creators: [{ givenName: 'Yongchul G.', familyName: 'Chung' }, { givenName: 'Min', familyName: 'Kim' }],
+  titles: [{ title: 'Adsorption in Metal‐Organic Frameworks' }],
+  dates: [{ dateType: 'Submitted', date: '2026-12-15' }, { dateType: 'Submitted', date: '2026-12-01' }],
+  ...extra
+} });
+
+test('arXiv discovery verifies identity, follows pages and deduplicates versionless IDs', async () => {
+  const pages = [];
+  const results = await discoverArxiv(orcid, async url => {
+    const query = new URL(url).searchParams;
+    assert.equal(query.get('prefix'), '10.48550');
+    pages.push(query.get('page[number]'));
+    return Response.json({ data: [dataCiteRecord(), dataCiteRecord({ doi: '10.1000/other' })], meta: { totalPages: 2 } });
+  });
+  assert.deepEqual(pages, ['1', '2']);
+  assert.equal(results.size, 1);
+  const candidate = results.get('10.48550/arxiv.2612.12345');
+  assert.equal(candidate.date, '2026-12-01');
+  assert.equal(candidate.authors, 'Yongchul G. Chung, Min Kim');
+  assert.equal(arxivId('10.48550/arxiv.2612.12345v2'), '');
+  for (const extra of [
+    { creators: [{ givenName: 'Yongmin', familyName: 'Chung' }] },
+    { creators: [{ givenName: 'Yongchul G.', familyName: 'Chung', nameIdentifiers: [
+      { nameIdentifierScheme: 'ORCID', nameIdentifier: '0000-0000-0000-0000' }
+    ] }] },
+    { state: 'draft' }, { titles: [{ title: 'Withdrawn by the authors' }] }, { dates: [] }
+  ]) assert.equal(dataCitePreprint(dataCiteRecord(extra), orcid), null);
+  const text = candidateMessage({ ...candidate, topics: ['Adsorption'] });
+  assert.ok(isCandidateRoot({ user: 'bot', text }, 'bot'));
+  assert.match(text, /arXiv 프리프린트/);
+  assert.match(text, /https:\/\/arxiv\.org\/abs\/2612\.12345/);
+  assert.match(text, /^DOI: 10\.48550\/arxiv\.2612\.12345$/m);
+});
+
+test('an approved preprint leaves journal records unchanged, then folds into the approved journal article', () => {
+  const p = { ...dataCitePreprint(dataCiteRecord(), orcid), topics: ['Adsorption'] };
+  const bibliography = bibliographyJson();
+  assert.equal(shouldIgnoreCandidate(preprintFeed, p), false);
+  const saved = synchronizePublicationFiles(preprintFeed, bibliography, p);
+  assert.equal(saved.bibliography, bibliography);
+  assert.equal(existingDois(saved.feed).size, 0);
+  assert.equal(shouldIgnoreCandidate(saved.feed, p), true);
+  assert.equal(synchronizePublicationFiles(saved.feed, bibliography, p).changed, false);
+  const article = publicationCandidate({ title: 'Adsorption in MOFs' });
+  assert.equal(shouldIgnoreCandidate(saved.feed, article), false);
+  const published = synchronizePublicationFiles(saved.feed, bibliography, article);
+  assert.equal(readPreprints(published.feed)[0].journalDoi, article.doi);
+  assert.deepEqual([...publicationFileState(published.feed, published.bibliography).completeDois], [article.doi]);
+  const retitled = synchronizePublicationFiles(saved.feed, bibliography,
+    publicationCandidate({ title: 'Revised title', preprintId: p.id }));
+  assert.equal(readPreprints(retitled.feed)[0].journalDoi, article.doi);
+  assert.throws(() => readPreprints(saved.feed.replace('2612.12345', 'bad-id')), /Invalid/);
+});
+
+test('a preprint discovered after publication attaches to the canonical journal DOI', () => {
+  const article = publicationCandidate();
+  const journal = synchronizePublicationFiles(preprintFeed, bibliographyJson(), article);
+  const p = dataCitePreprint(dataCiteRecord({ relatedIdentifiers: [
+    { relatedIdentifierType: 'DOI', relationType: 'IsVersionOf', relatedIdentifier: article.doi }
+  ] }), orcid);
+  const saved = synchronizePublicationFiles(journal.feed, journal.bibliography, { ...p, topics: [] });
+  assert.equal(readPreprints(saved.feed)[0].journalDoi, article.doi);
+  assert.equal(saved.bibliography, journal.bibliography);
+  assert.deepEqual([...existingDois(saved.feed)], [article.doi]);
 });
 
 test('malformed main publication data alerts once and stops safely', async () => {

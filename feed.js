@@ -230,6 +230,19 @@ PUBS.forEach(p => {
   p.topics = PUB_TOPICS[p.no].slice();
 });
 
-window.MTAP_FEED = { JU: JU, NEWS: NEWS, PUBS: PUBS };
+// Approved arXiv records. Keep these separate from numbered journal articles.
+const PREPRINTS = [
+  {"id":"2612.18801","title":"MixIsoBench: An Open Library of Mixture Isotherm Models for Automated and Reproducible Prediction of Binary Gas Adsorption","authors":"Yongchul G. Chung, Tyler R. Josephson","date":"2026-12-11","topics":["Infrastructure","Adsorption"],"journalDoi":""},
+  {"id":"2612.07458","title":"Framework Charges Inform Deep Learning of Metal-Organic Framework Hydrophobicity through the Pore Electrostatic Potential","authors":"Sunghyun Yoon, Juhwan Noh, Yongchul G. Chung","date":"2026-12-04","topics":["Machine Learning","Adsorption","Reticular Materials"],"journalDoi":""},
+  {"id":"2603.26295","title":"Hunting Structural Demons in Digital Reticular Chemistry: Lessons from Metal-Organic Frameworks","authors":"Yongchul G. Chung, Myoung Soo Lah","date":"2026-03-27","topics":["Review"],"journalDoi":"10.1002/ijch.70028"},
+  {"id":"2601.10997","title":"Data-driven Prediction of Ionic Conductivity in Solid-State Electrolytes with Machine Learning and Large Language Models","authors":"Haewon Kim, Taekgi Lee, Seongeun Hong, Kyeong-Ho Kim, Yongchul G. Chung","date":"2026-01-16","topics":["Machine Learning","Large Language Models","Data Curation","Diffusion","Electrochemistry","Electrolytes","Secondary Battery"],"journalDoi":"10.1063/5.0307954"},
+  {"id":"2508.12200","title":"Integrating Macrostate Probability Distributions with Swing Adsorption Modeling for Binary/Ternary Gas Separation","authors":"Sunghyun Yoon, Jui Tu, Li-Chiang Lin, Yongchul G. Chung","date":"2025-08-17","topics":["Grand Canonical Monte Carlo","Enhanced Sampling","Adsorption","Cyclic Swing Adsorber","Carbon Capture"],"journalDoi":"10.1021/acs.iecr.5c03794"},
+  {"id":"2507.21126","title":"Multiscale, Techno-economic Evaluation of Isoreticular Series of CALF-20 for Biogas Upgrading using a Pressure/Vacuum Swing Adsorption (PVSA) Process","authors":"Changdon Shin, Sunghyun Yoon, Yongchul G. Chung","date":"2025-07-20","topics":["Grand Canonical Monte Carlo","Adsorption","Techno-Economic Analysis","Cyclic Swing Adsorber","Reticular Materials","Biogas Upgrading"],"journalDoi":"10.1039/d5me00131e"},
+  {"id":"2506.14845","title":"MOFClassifier: A Machine Learning Approach for Validating Computation-Ready Metal-Organic Frameworks","authors":"Guobin Zhao, Pengyu Zhao, Yongchul G. Chung","date":"2025-06-16","topics":["Machine Learning","Data Curation","Material Characterization","Reticular Materials"],"journalDoi":"10.1021/jacs.5c10126"},
+  {"id":"2504.20713","title":"AIM: A User-friendly GUI Workflow program for Isotherm Fitting, Mixture Prediction, Isosteric Heat of Adsorption Estimation, and Breakthrough Simulation","authors":"Muhammad Hassan, Sunghyun Yoon, Yu Chen, Pilseok Kim, Hongryeol Yun, Hyuk Taek Kwon, Youn-Sang Bae, Chung-Yul Yoo, Dong-Yeun Koh, Chang-Seop Hong, Ki-Bong Lee, Yongchul G. Chung","date":"2025-04-29","topics":["Infrastructure","Adsorption"],"journalDoi":"10.1016/j.cpc.2025.109944"},
+  {"id":"2210.14191","title":"A Database of Ultrastable MOFs Reassembled from Stable Fragments with Machine Learning Models","authors":"Aditya Nandy, Shuwen Yue, Changhwan Oh, Chenru Duan, Gianmarco G. Terrones, Yongchul G. Chung, Heather J. Kulik","date":"2022-10-25","topics":["Machine Learning","Data Curation","Adsorption","Reticular Materials"],"journalDoi":"10.1016/j.matt.2023.03.009"}
+];
+
+window.MTAP_FEED = { JU: JU, NEWS: NEWS, PUBS: PUBS, PREPRINTS: PREPRINTS };
 })(); }
 

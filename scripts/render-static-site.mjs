@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
@@ -50,14 +51,20 @@ function publishHeadMetadata(html) {
 
 // Evaluate only checked-in page logic. No requests, timers or lifecycle hooks run.
 export async function renderPublishedPage(source, { filename, dataRoot }) {
-  const html = publishHeadMetadata(sharedChrome(source, filename));
+  let html = publishHeadMetadata(sharedChrome(source, filename));
   const { document } = parseHTML(html);
   const root = document.querySelector('x-dc');
   if (!root) throw new Error(`${filename}: missing template`);
   const window = {};
   const context = vm.createContext({ window, URL, console, DCLogic: class {} });
   for (const name of ['feed.js', 'people-data.js', 'force-layout.js', 'assets/site-icons.js', 'assets/site-new.js']) {
-    vm.runInContext(await readFile(path.join(dataRoot, name), 'utf8'), context, { timeout: 5000 });
+    const data = await readFile(path.join(dataRoot, name), 'utf8');
+    if (filename === 'Publications.dc.html' && name === 'feed.js') {
+      // A publication PR may only change feed.js. Version both runtime references.
+      const revision = createHash('sha256').update(data).digest('hex').slice(0, 12);
+      html = html.replaceAll(/feed\.js\?v=[\w-]+/g, 'feed.js?v=' + revision);
+    }
+    vm.runInContext(data, context, { timeout: 5000 });
   }
   let values = {};
   const script = document.querySelector('script[data-dc-script]');

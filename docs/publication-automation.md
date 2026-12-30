@@ -1,9 +1,30 @@
 # Publication review automation
 
 The publication monitor checks Crossref for works linked to ORCID
-`0000-0002-7756-0589` and posts unseen DOI records to Slack channel
-`C0BJ2607NGL`. Nothing is added to the website until an authorized Slack user
-approves the candidate.
+`0000-0002-7756-0589` and DataCite for arXiv preprints. It posts new
+candidates to Slack channel `C0BJ2607NGL`. Both sources use the same
+authorized reactions, pull requests and validation checks.
+
+## arXiv preprints
+
+The monitor searches DataCite under DOI prefix `10.48550` for
+`Chung, Yongchul`. It checks creator ORCIDs where present and otherwise
+matches the full given and family names. Check affiliation and coauthors
+when reviewing a name match. An ORCID-only search misses existing records.
+Indexing delays can postpone discovery. Unavailable sources are retried on
+the next scheduled run.
+
+An approved arXiv ID appears once in `feed.js` under `PREPRINTS`. The link
+opens the latest version on arXiv and the date is the first submission.
+The Publications page shows a standalone preprint until a matching journal
+article is listed. The bot links versions by journal DOI or matching
+normalized title in either order. If the title changed and the DOI relation
+is missing, set `journalDoi` in the preprint record during review. Check the
+arXiv abstract page for revisions or withdrawals when editing a record.
+
+Only numbered journal articles enter publication totals, author counts,
+citation metrics and citation downloads. The public page makes no live API
+requests to discover preprints.
 
 ## Slack review controls
 
@@ -122,7 +143,7 @@ charges even when a candidate is later excluded. Review the provider's current
 pricing and rate limits and configure a conservative spend cap.
 
 Run **Monitor publications and process Slack approvals** manually once after
-configuration. Scheduled checks run every 30 minutes.
+configuration. The scheduled run is daily at 00:17 UTC (09:17 KST).
 
 ## Safety and limitations
 
@@ -130,9 +151,9 @@ configuration. Scheduled checks run every 30 minutes.
 - ChemRxiv DOI records are not announced or added. When a preprint has a
   peer-reviewed version, the journal DOI in `feed.js` remains the canonical
   website record.
-- Normalized publication titles are also checked before announcing a candidate.
-  This prevents duplicate cards when Crossref supplies a different DOI or uses
-  `metal-organic framework(s)` instead of `MOF(s)`.
+- The monitor compares normalized article titles to detect duplicate journal
+  records even if one title uses `MOF(s)` for `metal-organic framework(s)`.
+  A preprint never blocks approval of the journal article.
 - Crossref only returns ORCID-linked records when the publisher deposited the
   ORCID in its metadata. Google Scholar alerts remain useful as a fallback.
 - Label suggestions use the configured LLM when available and otherwise use the

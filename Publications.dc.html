@@ -21,7 +21,7 @@
 <helmet>
 <link rel="stylesheet" href="ds/modernist-57044450-0faf-4c69-9e3d-613b0ce48058/styles.css">
 <script src="ds/modernist-57044450-0faf-4c69-9e3d-613b0ce48058/_ds_bundle.js"></script>
-<script src="feed.js?v=20260730-3"></script>
+<script src="feed.js?v=20261230-arxiv"></script>
 <style>
 :root{--color-accent:#005baa;--color-accent-100:#edf4fb;--color-accent-200:#d3e5f5;--color-accent-300:#a9cceb;--color-accent-400:#2da7e0;--color-accent-500:#1c4fa1;--color-accent-600:#005baa;--color-accent-700:#1c4fa1;--color-accent-800:#00396d;--color-accent-900:#002a50;--color-accent-2:#ffa500;--color-accent-2-100:#fff6e8;--color-accent-2-200:#ffe8c2;--color-accent-2-300:#ffd28a;--color-accent-2-400:#ffb84d;--color-accent-2-500:#ffa500;--color-accent-2-600:#e18a00;--color-accent-2-700:#a86700;--color-accent-2-800:#7f4e00;--color-accent-2-900:#4d2f00;--color-sub:#00a651}
 body{margin:0;background:var(--color-bg)}
@@ -41,6 +41,14 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:active{color:var(--color-bg)}
 .publication-filter-section-title{display:flex;align-items:center;gap:5px;padding:3px 6px;border:0;background:transparent;text-align:left;font-size:13px;line-height:18px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--section-color);cursor:pointer}
 .publication-filter-section-items{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
 .publication-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:18px 0;border-top:1px solid #dfe6ec}
+#preprints{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec;scroll-margin-top:110px}
+#preprints h2{margin:0;font:800 26px/1.15 var(--font-heading);color:var(--color-accent)}
+#preprints article{border-top:1px solid #dfe6ec;padding:18px 0;overflow-wrap:anywhere}
+#preprints h3{margin:0;font:800 21px/29px var(--font-heading);text-wrap:balance}
+#preprints h3 a{color:inherit;text-decoration:none}
+#preprints h3 a:hover{color:var(--color-accent)}
+#preprints p{margin:6px 0 0;font-size:18.5px;line-height:26px}
+.arxiv-link{display:inline-block;margin-left:10px;font-size:16px;font-weight:700}
 .publication-number{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-family:var(--font-heading);font-weight:800;font-size:24px;line-height:30px;font-feature-settings:'tnum' 1;margin:0;color:var(--color-accent-700)}
 .publication-number img{flex:none;width:40px;height:40px}
 .publication-tag{display:inline-flex;align-items:center;gap:5px;padding:1px 6px;border:1px solid;border-radius:4px;font-size:13px;line-height:19px;letter-spacing:0.04em;font-weight:700}
@@ -109,6 +117,7 @@ body{zoom:0.88}
   .publication-filter-section-title{text-align:left}
   .publication-filter-section-items{justify-content:flex-start}
   .publication-row{grid-template-columns:44px minmax(0,1fr)!important;gap:0 14px}
+  #preprints{grid-template-columns:1fr}
   .publication-metric-alt{padding-left:0;border-left:0}
 }
 a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
@@ -134,7 +143,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
       <div style="display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap;margin-top:24px">
         <div class="publication-search-tools">
           <a href="https://scholar.google.com/citations?hl=en&amp;user=q-UUrywAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" title="Google Scholar" style="display:grid;place-items:center;flex:none;width:56px;height:56px;transition:transform .12s ease" style-hover="transform:scale(1.08)"><svg viewBox="0 0 24 24" width="48" height="48"><path fill="#4285F4" d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5 12 0z"></path></svg></a>
-          <input class="publication-search-input" aria-label="Search publications" placeholder="Search publications by title, author, journal, or label" onInput="{{ onSearch }}" style="padding:10px 14px;font-size:17px;font-family:inherit;color:var(--color-text);border:2px solid var(--color-divider);border-radius:8px;background:var(--color-bg);margin:0;outline-color:var(--color-accent)">
+          <input class="publication-search-input" aria-label="Search publications and preprints" placeholder="Search publications and preprints" onInput="{{ onSearch }}" style="padding:10px 14px;font-size:17px;font-family:inherit;color:var(--color-text);border:2px solid var(--color-divider);border-radius:8px;background:var(--color-bg);margin:0;outline-color:var(--color-accent)">
           <div class="publication-citation-downloads" role="group" aria-label="Download publication citations">
             <a class="publication-citation-download" href="exports/publications/publications.bib" download aria-label="Download BibTeX file of all publications">Download BibTeX</a>
             <a class="publication-citation-download" href="exports/publications/CITATION.cff" download aria-label="Download CFF file of all publications">Download CFF</a>
@@ -166,8 +175,24 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           </sc-for>
         </div>
       </div>
-      <sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
-        <p style="font-size:17px;line-height:24px;margin:14px 0 0;font-weight:700;color:var(--color-accent-700)">{{ resultCount }} {{ resultLabel }} found</p>
+      <sc-if value="{{ hasStandalone }}" hint-placeholder-val="{{ false }}"><p style="font-size:15px;line-height:22px;margin:0">Topic counts and citation downloads cover journal publications only.</p></sc-if>
+      <p role="status" style="font-size:17px;line-height:24px;margin:14px 0 0;font-weight:700;color:var(--color-accent-700)">{{ resultSummary }}</p>
+      <sc-if value="{{ preprints.length }}" hint-placeholder-val="{{ false }}">
+        <section id="preprints" aria-labelledby="preprints-heading">
+          <h2 id="preprints-heading">arXiv Preprints</h2>
+          <div>
+            <sc-for list="{{ preprints }}" as="p" hint-placeholder-count="2">
+              <article data-preprint-id="{{ p.id }}">
+                <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0">
+                  <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span class="publication-tag" style="border-color:{{ tg.c }};color:{{ tg.c }}"><span style="width:7px;height:7px;background:{{ tg.b }}"></span>{{ tg.t }}</span></sc-for>
+                </div>
+                <p>{{ p.authors }}</p>
+                <p><strong>arXiv:{{ p.id }}</strong> · <time datetime="{{ p.date }}">{{ p.date }}</time></p>
+              </article>
+            </sc-for>
+          </div>
+        </section>
       </sc-if>
       <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
         <div style="display:grid;grid-template-columns:130px 1fr;gap:16px 48px;padding:26px 0;border-top:2px solid #dfe6ec">
@@ -186,7 +211,7 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
                     <sc-for list="{{ p.tags }}" as="tg" hint-placeholder-count="2"><span class="publication-tag" style="border-color:{{ tg.c }};color:{{ tg.c }}"><span style="width:7px;height:7px;background:{{ tg.b }}"></span>{{ tg.t }}</span></sc-for>
                   </div>
                   <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)">{{ p.authors }}</p>
-                  <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)"><span style="font-weight:700">{{ p.journal }}</span><span>{{ p.meta }}</span></p>
+                  <p style="font-size:18.5px;line-height:26px;margin:6px 0 0;color:var(--color-text)"><span style="font-weight:700">{{ p.journal }}</span><span>{{ p.meta }}</span><sc-if value="{{ p.arxiv }}" hint-placeholder-val="{{ false }}"><a class="arxiv-link" href="{{ p.arxiv.url }}">arXiv:{{ p.arxiv.id }}</a></sc-if></p>
                   <sc-if value="{{ p.note }}" hint-placeholder-val="{{ false }}"><p style="font-size:18px;line-height:25px;margin:6px 0 0;font-weight:700;color:var(--color-accent-800)">{{ p.note }}</p></sc-if>
                   <sc-if value="{{ p.hasEnrichment }}" hint-placeholder-val="{{ false }}">
                     <div data-publication-enrichment class="publication-metrics-row">
@@ -204,9 +229,6 @@ a.icn{color:var(--color-text)}a.icn:hover{color:var(--color-accent)}
           </div>
         </div>
       </sc-for>
-      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
-        <p style="font-size:18px;line-height:26px;margin:10px 0 0;color:var(--color-text)">No publications match your search.</p>
-      </sc-if>
       <div class="publication-notes">
         <p class="publication-metric-legend" data-publication-metric-legend>
           <span class="site-tip" data-tip="{{ metricTips.citations }}" tabindex="0"><img src="images/icons/metric-citations.svg" alt="" width="24" height="24" loading="lazy">Citations by source</span>
@@ -277,7 +299,15 @@ class Component extends DCLogic {
   componentDidMount() { const t = () => { if (window.MTAP_FEED) { this._feed = window.MTAP_FEED; this.forceUpdate(); this.loadPublicationMetadata(); this.loadPublicationJcrBands(); } else { setTimeout(t, 50); } }; t(); }
   renderVals() {
     const FEED = this._feed;
-    const full = FEED ? FEED.PUBS.map(p => Object.assign({}, p)) : [];
+    const full = (FEED?.PUBS || []).map(p => ({ ...p }));
+    const byDoi = new Map(full.map(p => [this.normalizeDoi(p.doi), p]));
+    const standalone = [];
+    for (const record of FEED?.PREPRINTS || []) {
+      const preprint = { ...record, url: 'https://arxiv.org/abs/' + record.id };
+      const article = record.journalDoi && byDoi.get(this.normalizeDoi(record.journalDoi));
+      if (article) article.arxiv = preprint;
+      else standalone.push(preprint);
+    }
     const themeDefs = [
       { title: 'Computation', c: '#1c4fa1', b: '#005baa', labels: ['Density Functional Theory', 'Grand Canonical Monte Carlo', 'Molecular Dynamics', 'Enhanced Sampling', 'Data Curation', 'Machine Learning', 'Large Language Models', 'Infrastructure', 'Material Characterization', 'Techno-Economic Analysis'] },
       { title: 'Physics', c: '#00794a', b: '#00a651', labels: ['Adsorption', 'Diffusion', 'Reaction', 'Electrochemistry'] },
@@ -301,7 +331,7 @@ class Component extends DCLogic {
     }));
     const priority = themeDefs.flatMap(group => group.labels);
     const byName = Object.fromEntries(themes.map(t => [t.t, t]));
-    full.forEach(p => {
+    [...full, ...standalone].forEach(p => {
       // A visitor can briefly have an older feed.js cached while this page has
       // the newer taxonomy. Ignore unknown legacy labels instead of failing the
       // entire publication render during that mixed-version window.
@@ -310,6 +340,7 @@ class Component extends DCLogic {
         .map(name => byName[name])
         .filter(Boolean);
       p.reviewClass = p.reviewTopic || '';
+      if (p.id) return;
       p.icon = window.MTAP_ICONS.publication(p);
       p.iconTip = window.MTAP_ICONS.publicationTip(p);
     });
@@ -426,8 +457,19 @@ class Component extends DCLogic {
       if (activeTheme.startsWith('Review::')) return p.reviewClass === activeTheme.slice(8);
       return p.tags.some(t => t.t === activeTheme);
     };
-    const match = (p) => matchesTheme(p) && (!q || (p.title + ' ' + p.authors + ' ' + p.journal + ' ' + p.meta + ' ' + p.tags.map(t => t.t).join(' ') + ' ' + p.reviewClass + ' ' + p.metadataSearch).toLowerCase().includes(q));
+    const match = p => {
+      if (!matchesTheme(p)) return false;
+      if (!q) return true;
+      const arxiv = p.arxiv || (p.id && p);
+      return [p.title, p.authors, p.journal, p.meta, ...p.tags.map(t => t.t), p.reviewClass, p.metadataSearch,
+        arxiv && 'arXiv:' + arxiv.id, arxiv?.title, arxiv?.authors, arxiv?.date].join(' ').toLowerCase().includes(q);
+    };
     const filtered = full.filter(match);
+    const preprints = standalone.filter(match).sort((a, b) => b.date.localeCompare(a.date));
+    const counts = [
+      preprints.length && preprints.length + (preprints.length === 1 ? ' preprint' : ' preprints'),
+      filtered.length && filtered.length + (filtered.length === 1 ? ' journal publication' : ' journal publications')
+    ].filter(Boolean);
     filtered.sort((a, b) => parseInt(b.no, 10) - parseInt(a.no, 10));
     if (q || activeTheme) {
       let n = filtered.length;
@@ -549,9 +591,10 @@ class Component extends DCLogic {
       metadataStatus,
       hcpCount: HCP.length,
       onSearch: (e) => this.setState({ q: e.target.value }),
-      empty: filtered.length === 0,
-      searching: !!q || !!activeTheme,
-      resultLabel: filtered.length === 1 ? 'publication' : 'publications', resultCount: filtered.length,
+      preprints, hasStandalone: standalone.length > 0,
+      resultSummary: !FEED ? 'Loading publications…' : counts.length
+        ? counts.join(' · ') + (q || activeTheme ? ' found' : '')
+        : 'No publications or preprints match your search.',
       themeGroups,
       groups,
     };

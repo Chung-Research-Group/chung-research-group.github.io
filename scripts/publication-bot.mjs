@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { arxivId, discoverArxiv, insertPreprint, linkJournal, readPreprints } from './arxiv.mjs';
 
 import {
   doiResolverUrl,
@@ -82,6 +83,7 @@ function cleanText(value = '') {
 export function normalizeTitle(value = '') {
   return cleanText(value)
     .toLowerCase()
+    .replace(/[‐‑‒–—−]/g, '-')
     .replace(/\bmetal[-\s]?organic frameworks?\b/g, 'mof')
     .replace(/\bmofs\b/g, 'mof')
     .replace(/&/g, ' and ')
@@ -109,6 +111,8 @@ export function shouldProcessApprovedDoi(value, knownDois = new Set()) {
 
 export function shouldIgnoreCandidate(feed, candidate, { repairDois = new Set() } = {}) {
   const doi = normalizeDoi(candidate?.doi);
+  const id = arxivId(doi);
+  if (id) return candidate.id !== id || readPreprints(feed).some(p => p.id === id);
   const title = normalizeTitle(candidate?.title);
   const consistencyRepair = repairDois.has(doi);
   return !doi
@@ -661,6 +665,7 @@ export function parsePublicationBibliography(text) {
 }
 
 export function publicationFileState(feed, bibliographyText) {
+  readPreprints(feed); // Fail closed on malformed data before suggesting any records.
   const feedDois = existingDois(feed);
   const bibliography = parsePublicationBibliography(bibliographyText);
   const bibliographyDois = new Set(
@@ -718,9 +723,16 @@ export function synchronizePublicationFiles(feed, bibliographyText, candidate, s
   const doi = normalizeDoi(candidate?.doi);
   if (!doi) throw new Error('Publication candidate DOI is required.');
   const snapshot = parsePublicationBibliography(bibliographyText);
+  if (arxivId(doi)) {
+    const nextFeed = insertPreprint(feed, candidate, snapshot.publications, normalizeTitle);
+    return {
+      feed: nextFeed, bibliography: bibliographyText, changed: nextFeed !== feed,
+      consistencyRepair: false, inFeed: nextFeed === feed, inBibliography: false
+    };
+  }
   const inFeed = existingDois(feed).has(doi);
   const inBibliography = Boolean(snapshot.publications[doi]);
-  const nextFeed = inFeed ? feed : addCandidateToFeed(feed, candidate);
+  const nextFeed = linkJournal(inFeed ? feed : addCandidateToFeed(feed, candidate), candidate, normalizeTitle);
   const nextBibliography = inBibliography
     ? bibliographyText
     : addCandidateToBibliography(bibliographyText, candidate, snapshotUpdatedAt);
@@ -850,10 +862,13 @@ export function candidateMessage(candidate) {
       ]
     : [];
   return [
-    '📄 신규 논문 후보',
+    arxivId(candidate.doi) ? '📄 신규 논문 후보 · arXiv 프리프린트' : '📄 신규 논문 후보',
     `*${escapeSlackText(candidate.title)}*`,
     `저자: ${escapeSlackText(candidate.authors)}`,
-    `저널: ${escapeSlackText(candidate.journal)}${escapeSlackText(candidate.meta)}`,
+    ...(arxivId(candidate.doi) ? [
+      `arXiv: https://arxiv.org/abs/${arxivId(candidate.doi)} · 최초 제출 ${candidate.date}`,
+      '정식 논문 수에서 제외합니다. 이미 출판된 논문이면 해당 항목에 링크를 표시합니다.'
+    ] : [`저널: ${escapeSlackText(candidate.journal)}${escapeSlackText(candidate.meta)}`]),
     `DOI: ${escapeSlackText(candidate.doi)}`,
     '',
     `분류 방식: ${escapeSlackText(method)}`,
@@ -1005,7 +1020,8 @@ function publicationPrBody(candidate) {
     '## Publication',
     '',
     `- **Title:** ${safeGithubText(candidate.title)}`,
-    `- **Journal:** ${safeGithubText(candidate.journal)}`,
+    arxivId(candidate.doi) ? `- **Preprint:** https://arxiv.org/abs/${arxivId(candidate.doi)}`
+      : `- **Journal:** ${safeGithubText(candidate.journal)}`,
     `- **DOI:** ${doiResolverUrl(candidate.doi)}`,
     `- **Labels:** ${candidate.topics.join(', ') || 'None'}`,
     `- **Classification:** ${classificationMethod}`,
@@ -1057,7 +1073,7 @@ export async function createOrUpdatePr(github, repository, candidate, options = 
     candidate,
     options.snapshotUpdatedAt
   );
-  if (mainState.inFeed && mainState.inBibliography) {
+  if (!mainState.changed) {
     return {
       pr: null,
       created: false,
@@ -1094,7 +1110,7 @@ export async function createOrUpdatePr(github, repository, candidate, options = 
       method: 'POST',
       body: JSON.stringify({ content: synchronized.feed, encoding: 'utf-8' })
     });
-    const bibliographyBlob = await github('/git/blobs', {
+    const bibliographyBlob = !arxivId(candidate.doi) && await github('/git/blobs', {
       method: 'POST',
       body: JSON.stringify({ content: synchronized.bibliography, encoding: 'utf-8' })
     });
@@ -1104,12 +1120,12 @@ export async function createOrUpdatePr(github, repository, candidate, options = 
         base_tree: branchCommit.tree.sha,
         tree: [
           { path: 'feed.js', mode: '100644', type: 'blob', sha: feedBlob.sha },
-          {
+          ...(bibliographyBlob ? [{
             path: 'data/publication-bibliography.json',
             mode: '100644',
             type: 'blob',
             sha: bibliographyBlob.sha
-          }
+          }] : [])
         ]
       })
     });
@@ -1292,6 +1308,8 @@ async function run() {
     bibliographyOnlyDois
   } = fileState;
   const repairDois = new Set([...feedOnlyDois, ...bibliographyOnlyDois]);
+  // Do this after journal consistency checks. Preprints have no journal export.
+  for (const row of readPreprints(feed.content)) known.add('10.48550/arxiv.' + row.id);
   const announced = new Set(roots.map(message => doiFromMessage(message.text)).filter(Boolean));
   const candidateRoots = roots.filter(message => isCandidateRoot(message, botUser));
   const llmProvider = String(process.env.PUBLICATION_LLM_PROVIDER || 'none').trim().toLowerCase();
@@ -1310,11 +1328,20 @@ async function run() {
     }
   }
 
-  for (const work of await crossrefWorks(orcid, process.env.CROSSREF_MAILTO)) {
-    const candidate = safeCandidateFromCrossref(work);
-    if (!candidate) continue;
+  // Reload DataCite every run, including approvals. Never trust a DOI or a title
+  // from Slack alone, and keep the other source running during provider outages.
+  const [crossref, arxiv] = await Promise.allSettled([
+    crossrefWorks(orcid, process.env.CROSSREF_MAILTO), discoverArxiv(orcid)
+  ]);
+  if (arxiv.status === 'rejected') console.warn('::warning::arXiv lookup failed. Retrying next run.');
+  if (crossref.status === 'rejected') console.warn('::warning::Crossref lookup failed. Retrying next run.');
+  const preprints = arxiv.value || new Map();
+  const journals = (crossref.value || []).map(work => safeCandidateFromCrossref(work))
+    .filter(c => c && !arxivId(c.doi));
+  for (const candidate of [...journals, ...preprints.values()]) {
     if (shouldIgnoreCandidate(feed.content, candidate, { repairDois })
         || announced.has(candidate.doi)) continue;
+    if (arxivId(candidate.doi)) candidate.topics = suggestTopics(candidate.title + ' ' + candidate.abstract);
     if (llmEnabled && (llmCircuitOpen || llmAttempts >= MAX_LLM_CANDIDATES_PER_RUN)) {
       candidate.classification = deterministicClassification(
         candidate,
@@ -1333,6 +1360,7 @@ async function run() {
       unfurl_media: false
     });
     await ensureControlReactions(slack, channel, { ts: posted.ts, reactions: [] }, botUser);
+    announced.add(candidate.doi);
   }
 
   const authorizedReactions = await listAuthorizedReactions(slack, approvers);
@@ -1394,7 +1422,12 @@ async function run() {
     const reactions = reactionDecision(authorizedReactions, channel, root.ts);
     if (reactions.conflict || reactions.excluded || !reactions.approved) continue;
 
-    const candidate = await candidateByDoi(doi);
+    const candidate = arxivId(doi) ? preprints.get(doi) : await candidateByDoi(doi);
+    if (!candidate) continue;
+    if (!arxivId(doi)) {
+      // A journal may change the title. Look up the DOI reported by arXiv.
+      candidate.preprintId = [...preprints.values()].find(p => p.journalDoi === doi)?.id;
+    }
     if (shouldIgnoreCandidate(feed.content, candidate, { repairDois })) continue;
     const postedClassification = classificationFromCandidateMessage(root.text);
     if (postedClassification) {

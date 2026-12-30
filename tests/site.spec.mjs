@@ -677,6 +677,47 @@ test('every published page has metadata and renders its heading', async ({ page 
   }
 });
 
+test('arXiv records appear once, with any matching journal article', async ({ page }) => {
+  await page.goto('/Publications.dc.html');
+  await expect(page.locator('[data-publication-no]').first()).toBeVisible();
+  const { PUBS, PREPRINTS } = await page.evaluate(() => window.MTAP_FEED);
+  const links = page.locator('main a[href^="https://arxiv.org/abs/"]');
+  await expect(links).toHaveCount(PREPRINTS.length);
+  await expect(page.locator('[data-publication-no]')).toHaveCount(PUBS.length);
+  for (const { id, journalDoi } of PREPRINTS) {
+    const article = journalDoi && PUBS.find(p => p.doi.toLowerCase() === journalDoi.toLowerCase());
+    const row = article ? `[data-publication-no="${article.no}"]` : `#preprints [data-preprint-id="${id}"]`;
+    await expect(page.locator(`${row} a[href="https://arxiv.org/abs/${id}"]`)).toBeVisible();
+  }
+  const linked = PREPRINTS.find(p => p.journalDoi);
+  await page.getByPlaceholder(/Search publications/).fill(linked.id);
+  await expect(page.locator('[data-publication-no]')).toHaveCount(1);
+  await expect(page.locator('#preprints')).toHaveCount(0);
+  await expect(links).toHaveText('arXiv:' + linked.id);
+});
+
+test('preprint-only results support search and topic filters independently of journal counts', async ({ page }) => {
+  await page.route('**/feed.js*', async route => {
+    const response = await route.fetch();
+    const record = { id: '2612.18801', title: 'Fixture for preprint search', authors: 'Example Author', date: '2026-12-11', topics: ['Adsorption'], journalDoi: '' };
+    await route.fulfill({ response, body: (await response.text()) + '\nwindow.MTAP_FEED.PREPRINTS = ' + JSON.stringify([record]) + ';' });
+  });
+  await page.goto('/Publications.dc.html');
+  const preprints = page.locator('#preprints');
+  await expect(preprints.getByRole('heading', { name: 'arXiv Preprints' })).toBeVisible();
+  await page.getByPlaceholder(/Search publications/).fill('Fixture for preprint search');
+  await expect(page.locator('[data-publication-no]')).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText('1 preprint found');
+  await expect(preprints.getByRole('link', { name: 'Fixture for preprint search' })).toHaveAttribute('href', 'https://arxiv.org/abs/2612.18801');
+  await page.getByRole('button', { name: 'Expand Computation' }).click();
+  await expect(preprints).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('No publications or preprints');
+  await page.getByRole('button', { name: 'Expand Physics' }).click();
+  await page.getByRole('button', { name: /^Adsorption ×/ }).click();
+  await expect(preprints).toContainText('Example Author');
+  await expect(page.getByRole('status')).toHaveText('1 preprint found');
+});
+
 test('publication topic filters and search work', async ({ page, request }) => {
   const publications = await readFeedPublications(request);
   const adsorptionCount = publications.filter(p => p.topics.includes('Adsorption')).length;
