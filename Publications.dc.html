@@ -230,6 +230,23 @@ class Component extends DCLogic {
   normalizeDoi(value) {
     return String(value || '').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').toLowerCase();
   }
+  async loadAuthorIndex() {
+    // Public bylines use initials. Search both name orders in the unabridged bibliography.
+    try {
+      const response = await fetch('data/publication-bibliography.json');
+      if (!response.ok) return;
+      const { publications } = await response.json();
+      const authorIndex = {};
+      for (const [doi, paper] of Object.entries(publications)) {
+        authorIndex[this.normalizeDoi(doi)] = (paper.authors || []).map(a =>
+          a.literal || [a.given + ' ' + a.family, a.family + ', ' + a.given].join(' | ')
+        ).join(' | ');
+      }
+      this.setState({ authorIndex });
+    } catch {
+      // Search by title, initials and topics still works without this optional index.
+    }
+  }
   async loadPublicationMetadata() {
     try {
       const response = await fetch('data/publication-metadata.json', { cache: 'no-store' });
@@ -271,7 +288,7 @@ class Component extends DCLogic {
       this.setState({ jcrBands: null });
     }
   }
-  componentDidMount() { const t = () => { if (window.MTAP_FEED) { this._feed = window.MTAP_FEED; this.forceUpdate(); this.loadPublicationMetadata(); this.loadPublicationJcrBands(); } else { setTimeout(t, 50); } }; t(); }
+  componentDidMount() { const t = () => { if (window.MTAP_FEED) { this._feed = window.MTAP_FEED; this.forceUpdate(); this.loadPublicationMetadata(); this.loadPublicationJcrBands(); this.loadAuthorIndex(); } else { setTimeout(t, 50); } }; t(); }
   renderVals() {
     const FEED = this._feed;
     const full = (FEED?.PUBS || []).map(p => ({ ...p }));
@@ -439,7 +456,8 @@ class Component extends DCLogic {
       if (!matchesTheme(p)) return false;
       if (!q) return true;
       const arxiv = p.arxiv || (p.id && p);
-      return [p.title, p.authors, p.journal, p.meta, ...p.tags.map(t => t.t), p.reviewClass, p.metadataSearch,
+      return [p.title, p.authors, this.state.authorIndex?.[this.normalizeDoi(p.doi)], arxiv?.fullAuthors,
+        p.journal, p.meta, ...p.tags.map(t => t.t), p.reviewClass, p.metadataSearch,
         arxiv && 'arXiv:' + arxiv.id, arxiv?.title, arxiv?.authors, arxiv?.date].join(' ').toLowerCase().includes(q);
     };
     // All records share one year list. A preprint keeps its position relative

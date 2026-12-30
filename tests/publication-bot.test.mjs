@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { formatByline } from '../scripts/publication-authors.mjs';
 import { arxivId, dataCitePreprint, discoverArxiv, readPreprints } from '../scripts/arxiv.mjs';
 
 import {
@@ -968,6 +969,7 @@ test('adds structured metadata and repairs a one-sided feed/bibliography state',
 
   assert.equal(synchronized.changed, true);
   assert.equal(synchronized.consistencyRepair, false);
+  assert.ok(synchronized.feed.includes("'Chung, Y.G.'"));
   assert.match(synchronized.feed, /10\.1000\/new-paper/);
   const snapshot = parsePublicationBibliography(synchronized.bibliography);
   assert.equal(snapshot.snapshotUpdatedAt, '2026-07-30T01:02:03.000Z');
@@ -1009,6 +1011,18 @@ const dataCiteRecord = (extra = {}) => ({ attributes: {
   ...extra
 } });
 
+test('display initials preserve family names, hyphenation, roles and literal names', () => {
+  const people = [
+    { family: 'Chung', given: 'Yongchul G.' }, { family: 'Kim', given: 'In soo' },
+    { family: 'Gómez-Gualdrón', given: 'D.A.' }, { family: 'Coudert', given: 'François-Xavier' },
+    { family: 'van der Waals', given: 'Johannes Diderik' }, { literal: 'Prerna' },
+    { literal: 'MTAP Collaboration' }
+  ];
+  assert.equal(formatByline(people, ['#*', '*', '#']),
+    'Chung, Y.G.#*, Kim, I.S.*, Gómez-Gualdrón, D.A.#, Coudert, F.-X., van der Waals, J.D., Prerna, MTAP Collaboration');
+  assert.equal(people[0].given, 'Yongchul G.');
+});
+
 test('arXiv discovery verifies identity, follows pages and deduplicates versionless IDs', async () => {
   const pages = [];
   const results = await discoverArxiv(orcid, async url => {
@@ -1022,6 +1036,7 @@ test('arXiv discovery verifies identity, follows pages and deduplicates versionl
   const candidate = results.get('10.48550/arxiv.2612.12345');
   assert.equal(candidate.date, '2026-12-01');
   assert.equal(candidate.authors, 'Yongchul G. Chung, Min Kim');
+  assert.equal(candidate.displayAuthors, 'Chung, Y.G., Kim, M.');
   assert.equal(arxivId('10.48550/arxiv.2612.12345v2'), '');
   for (const extra of [
     { creators: [{ givenName: 'Yongmin', familyName: 'Chung' }] },
@@ -1043,6 +1058,9 @@ test('an approved preprint leaves journal records unchanged, then folds into the
   assert.equal(shouldIgnoreCandidate(preprintFeed, p), false);
   const saved = synchronizePublicationFiles(preprintFeed, bibliography, p);
   assert.equal(saved.bibliography, bibliography);
+  const row = readPreprints(saved.feed)[0];
+  assert.equal(row.authors, 'Chung, Y.G., Kim, M.');
+  assert.equal(row.fullAuthors, 'Yongchul G. Chung, Min Kim');
   assert.equal(existingDois(saved.feed).size, 0);
   assert.equal(shouldIgnoreCandidate(saved.feed, p), true);
   assert.equal(synchronizePublicationFiles(saved.feed, bibliography, p).changed, false);
@@ -1087,6 +1105,11 @@ test('only the matching, reviewed corresponding authors are marked in display te
   assert.equal(candidate.authors, prior);
   applyReviewedRoles(candidate, proposal, message);
   assert.equal(candidate.authors, 'Lee, S., Kim, In soo*, Chung, Yongchul G.*, Ahn, Sol*');
+  const saved = synchronizePublicationFiles(preprintFeed, bibliographyJson(), candidate);
+  assert.ok(saved.feed.includes('Lee, S., Kim, I.S.*, Chung, Y.G.*, Ahn, S.*'));
+  const record = JSON.parse(saved.bibliography).publications[candidate.doi];
+  assert.equal(record.authors[1].given, 'In soo');
+  assert.equal(record.authors[2].given, 'Yongchul G.');
   assert.ok(!JSON.stringify(authors).includes('*'));
   authorships[2].author.orcid = '0000-0000-0000-0000';
   assert.equal(await correspondingProposal(candidate, lookup), '');

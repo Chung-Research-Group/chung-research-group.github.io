@@ -28,6 +28,20 @@ Only numbered journal articles enter publication totals, author counts,
 citation metrics and citation downloads. The public page makes no live API
 requests to discover preprints.
 
+## Author names
+
+Both journal and arXiv imports use `scripts/publication-authors.mjs` to
+display family names followed by punctuated given-name initials, for
+example `Chung, Y.G.*` and `Coudert, F.-X.`. Keep hyphenated surnames,
+multiword surnames and literal names intact. Add `#` for equal contribution
+and `*` for correspondence after the initials. Keep the author order from
+the paper. If a source supplies an undivided name, check it in the paper
+before abbreviating it by hand.
+
+The review card uses the full names. For search, keep journal names in the
+structured bibliography and arXiv names in `fullAuthors`. Display markers
+belong only in the byline. Never add them to citation records.
+
 ## Slack review controls
 
 For a new journal article, the bot checks OpenAlex authorships against the

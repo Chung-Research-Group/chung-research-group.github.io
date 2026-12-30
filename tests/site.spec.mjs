@@ -660,10 +660,33 @@ test('publication cards show every author without et al abbreviations', async ({
   await expect(page.locator('[data-publication-no="60"]')).toContainText('Snurr, R.Q.');
   await expect(page.locator('[data-publication-no="60"]')).toContainText('Chung, Y.G.*');
   const langmuir = page.locator('[data-publication-no="73"] .publication-bibliography');
-  await expect(langmuir).toContainText('Kim, In soo*, Chung, Yongchul G.*, Ahn, Sol*');
+  await expect(langmuir).toContainText('Lee, S., Lee, T., Jo, A., Yu, J., Kim, I.S.*, Chung, Y.G.*, Ahn, S.*');
   expect((await langmuir.innerText()).match(/\*/g)).toHaveLength(3);
   await expect(page.locator('[data-publication-no="45"]')).toContainText('Jeong, S.');
   await expect(page.locator('[data-publication-no="36"]')).toContainText('Choe, Y.');
+});
+
+test('publication bylines use initials but remain searchable by full name', async ({ page }) => {
+  await page.goto('/Publications.dc.html');
+  const search = page.getByPlaceholder(/Search publications/);
+  await search.fill('In soo Kim');
+  await expect(page.locator('[data-publication-no="73"]')).toContainText('Kim, I.S.*');
+  await search.fill('Chen, Yu');
+  await expect(page.locator('[data-publication-no="51"]')).toContainText('Chen, Y.#');
+  for (const [id, full, initials] of [
+    ['2612.18801', 'Tyler R. Josephson', 'Chung, Y.G.*, Josephson, T.R.'],
+    ['2612.07458', 'Juhwan Noh', 'Yoon, S., Noh, J., Chung, Y.G.*']
+  ]) {
+    await search.fill(full);
+    const row = page.locator(`[data-preprint-id="${id}"]`);
+    // After journal publication the arXiv link moves onto the journal row.
+    const link = page.locator(`main a[href="https://arxiv.org/abs/${id}"]`);
+    await expect(link).toBeVisible();
+    if (await row.count()) {
+      await expect(row).toContainText(initials);
+      await expect(row).not.toContainText(full);
+    }
+  }
 });
 
 test('every published page has metadata and renders its heading', async ({ page }) => {

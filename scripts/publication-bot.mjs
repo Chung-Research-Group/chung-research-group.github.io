@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { formatByline } from './publication-authors.mjs';
 import { pathToFileURL } from 'node:url';
 import { arxivId, discoverArxiv, insertPreprint, linkJournal, readPreprints } from './arxiv.mjs';
 
@@ -178,10 +179,11 @@ function reviewLine(proposal) {
 export function applyReviewedRoles(candidate, proposal, message) {
   if (!proposal || !String(message).split('\n').includes(reviewLine(proposal))) return;
   const authors = candidate.bibliography.authors;
-  candidate.authors = authors.map((person, index) => {
-    const name = authorName(person);
-    return name + (proposal.split(' / ').includes((index + 1) + '. ' + name) ? '*' : '');
-  }).join(', ');
+  const reviewed = new Set(proposal.split(' / '));
+  candidate.authorMarks = authors.map((person, index) =>
+    reviewed.has((index + 1) + '. ' + authorName(person)) ? '*' : '');
+  candidate.authors = authors.map((person, index) =>
+    authorName(person) + candidate.authorMarks[index]).join(', ');
   candidate.corresponding = proposal;
 }
 
@@ -635,7 +637,7 @@ export function applyInstructions(base, messages) {
           candidate.topics = candidate.topics.filter(topic => !remove.has(topic));
         } else if ((match = line.match(/^(제목|title)\s*:\s*(.+)$/i))) candidate.title = match[2].trim();
         else if ((match = line.match(/^(저널|journal)\s*:\s*(.+)$/i))) candidate.journal = match[2].trim();
-        else if ((match = line.match(/^(저자|authors?)\s*:\s*(.+)$/i))) candidate.authors = match[2].trim();
+        else if ((match = line.match(/^(저자|authors?)\s*:\s*(.+)$/i))) candidate.bylineOverride = candidate.authors = match[2].trim();
         else if ((match = line.match(/^(서지|meta)\s*:\s*(.+)$/i))) candidate.meta = match[2].trim();
       }
     } catch (error) {
@@ -679,7 +681,10 @@ export function addCandidateToFeed(feed, candidate) {
   if (existingDois(feed).has(doi)) return feed;
   const numbers = [...feed.matchAll(/F\('(\d+)'/g)].map(match => Number(match[1]));
   const no = String(Math.max(0, ...numbers) + 1).padStart(2, '0');
-  const article = `  F(${js(no)}, ${js(candidate.title)}, ${js(candidate.authors)}, 'doi', ${js(candidate.journal)}, ${js(candidate.meta)}, null, ${js(doi)}),\n`;
+  const people = candidate.bibliography?.authors;
+  const byline = candidate.bylineOverride || (people?.length
+    ? formatByline(people, candidate.authorMarks) : candidate.authors);
+  const article = `  F(${js(no)}, ${js(candidate.title)}, ${js(byline)}, 'doi', ${js(candidate.journal)}, ${js(candidate.meta)}, null, ${js(doi)}),\n`;
   const topics = `  ${js(no)}: [${candidate.topics.map(js).join(', ')}],\n`;
   let next = feed.replace('const PUBS = [\n', `const PUBS = [\n${article}`);
   next = next.replace('const PUB_TOPICS = {\n', `const PUB_TOPICS = {\n${topics}`);
