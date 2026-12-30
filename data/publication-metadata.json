@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2026-12-29T11:21:46.364Z",
+  "snapshotUpdatedAt": "2026-12-30T03:58:42.096Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
+      "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
     },
     "openAlex": {
       "status": "ok",
@@ -30,7 +30,7 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4877,
+    "semanticScholarCitations": 4880,
     "openAlexCitations": 6561,
     "googleScholarCitations": 6355
   },
@@ -1906,7 +1906,7 @@
         "paperId": "491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "url": "https://www.semanticscholar.org/paper/491577887ecefcdc80bdd50ef644451fab8c3b3f",
         "title": "CoRE MOF DB: A curated experimental metal-organic framework database with machine-learned properties for integrated material-process screening",
-        "citationCount": 136,
+        "citationCount": 137,
         "influentialCitationCount": 1,
         "referenceCount": 146,
         "fields": [
@@ -2017,7 +2017,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-24T10:42:45.500Z"
+          "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
         },
         "openAlex": {
           "status": "observed",
@@ -10451,7 +10451,7 @@
         "paperId": "6efacf8930daa62031b27237227bdccbfb0c20b4",
         "url": "https://www.semanticscholar.org/paper/6efacf8930daa62031b27237227bdccbfb0c20b4",
         "title": "Computation-Ready, Experimental Metal–Organic Frameworks: A Tool To Enable High-Throughput Screening of Nanoporous Crystals",
-        "citationCount": 681,
+        "citationCount": 683,
         "influentialCitationCount": 10,
         "referenceCount": 35,
         "fields": [
@@ -10593,7 +10593,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-28T11:56:29.761Z"
+          "contentUpdatedAt": "2026-12-30T03:58:42.096Z"
         },
         "openAlex": {
           "status": "observed",
