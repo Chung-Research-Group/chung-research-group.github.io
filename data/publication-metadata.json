@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "snapshotUpdatedAt": "2027-01-01T11:29:24.986Z",
+  "snapshotUpdatedAt": "2027-01-02T10:37:52.541Z",
   "sources": {
     "semanticScholar": {
       "status": "ok",
@@ -8,7 +8,7 @@
       "matched": 71,
       "observedMatched": 71,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2027-01-01T11:29:24.986Z"
+      "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
     },
     "openAlex": {
       "status": "ok",
@@ -16,7 +16,7 @@
       "matched": 72,
       "observedMatched": 72,
       "retainedMatched": 0,
-      "contentUpdatedAt": "2027-01-01T11:29:24.986Z"
+      "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
     },
     "googleScholar": {
       "status": "stale",
@@ -30,8 +30,8 @@
   },
   "totals": {
     "publications": 73,
-    "semanticScholarCitations": 4893,
-    "openAlexCitations": 6602,
+    "semanticScholarCitations": 4894,
+    "openAlexCitations": 6606,
     "googleScholarCitations": 6355
   },
   "googleScholar": {
@@ -3440,12 +3440,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W4392796477",
         "title": "Leveraging Machine Learning To Predict the Atmospheric Lifetime and the Global Warming Potential of SF6 Replacement Gases",
-        "citationCount": 28,
+        "citationCount": 29,
         "year": 2024,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.2378,
-        "citationPercentile": 0.89105932,
+        "fwci": 2.3206,
+        "citationPercentile": 0.89676147,
         "primaryTopic": {
           "id": "https://openalex.org/T11948",
           "name": "Machine Learning in Materials Science",
@@ -3514,10 +3514,10 @@
           },
           {
             "year": 2024,
-            "citationCount": 6
+            "citationCount": 7
           }
         ],
-        "updatedAt": "2027-01-01T07:08:09.838822"
+        "updatedAt": "2027-01-02T08:23:53.564208"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -3526,7 +3526,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2027-01-01T11:29:24.986Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -6736,8 +6736,8 @@
         "year": 2021,
         "type": "article",
         "isRetracted": false,
-        "fwci": 4.67,
-        "citationPercentile": 0.96145954,
+        "fwci": 4.7238,
+        "citationPercentile": 0.96183189,
         "primaryTopic": {
           "id": "https://openalex.org/T11053",
           "name": "Process Optimization and Integration",
@@ -6845,7 +6845,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-31T11:17:52.971Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7074,8 +7074,8 @@
         "year": 2020,
         "type": "article",
         "isRetracted": false,
-        "fwci": 0.1954,
-        "citationPercentile": 0.40060532,
+        "fwci": 0.1971,
+        "citationPercentile": 0.40802994,
         "primaryTopic": {
           "id": "https://openalex.org/T11053",
           "name": "Process Optimization and Integration",
@@ -7142,7 +7142,7 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2026-11-28T09:27:14.034486"
+        "updatedAt": "2027-01-02T08:23:53.564208"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -7151,7 +7151,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-17T10:09:40.623Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -7363,12 +7363,12 @@
       "openAlex": {
         "workId": "https://openalex.org/W2949111628",
         "title": "Synergistic effect of metal-organic framework-derived boron and nitrogen heteroatom-doped three-dimensional porous carbons for precious-metal-free catalytic reduction of nitroarenes",
-        "citationCount": 164,
+        "citationCount": 166,
         "year": 2019,
         "type": "article",
         "isRetracted": false,
-        "fwci": 7.0388,
-        "citationPercentile": 0.98923668,
+        "fwci": 7.2053,
+        "citationPercentile": 0.98973887,
         "primaryTopic": {
           "id": "https://openalex.org/T12240",
           "name": "Nanomaterials for catalytic reactions",
@@ -7469,14 +7469,14 @@
           },
           {
             "year": 2021,
-            "citationCount": 26
+            "citationCount": 28
           },
           {
             "year": 2020,
             "citationCount": 30
           }
         ],
-        "updatedAt": "2026-12-17T07:06:39.104651"
+        "updatedAt": "2027-01-02T08:23:53.564208"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -7485,7 +7485,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -8382,11 +8382,11 @@
       "openAlex": {
         "workId": "https://openalex.org/W2933575515",
         "title": "Elucidation of flexible metal-organic frameworks: Research progresses and recent developments",
-        "citationCount": 259,
+        "citationCount": 260,
         "year": 2019,
         "type": "review",
         "isRetracted": false,
-        "fwci": 1.6401,
+        "fwci": 1.6511,
         "citationPercentile": 0.80792683,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
@@ -8491,14 +8491,14 @@
           },
           {
             "year": 2020,
-            "citationCount": 41
+            "citationCount": 42
           },
           {
             "year": 2019,
             "citationCount": 9
           }
         ],
-        "updatedAt": "2027-01-01T07:08:09.838822"
+        "updatedAt": "2027-01-02T08:23:53.564208"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -8507,7 +8507,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2027-01-01T11:29:24.986Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9068,8 +9068,8 @@
         "year": 2017,
         "type": "article",
         "isRetracted": false,
-        "fwci": 2.9074,
-        "citationPercentile": 0.91832245,
+        "fwci": 2.9123,
+        "citationPercentile": 0.91831823,
         "primaryTopic": {
           "id": "https://openalex.org/T10096",
           "name": "Metal-Organic Frameworks: Synthesis and Applications",
@@ -9193,7 +9193,7 @@
             "citationCount": 1
           }
         ],
-        "updatedAt": "2027-01-01T07:08:09.838822"
+        "updatedAt": "2027-01-02T08:23:53.564208"
       },
       "sourceFreshness": {
         "semanticScholar": {
@@ -9202,7 +9202,7 @@
         },
         "openAlex": {
           "status": "observed",
-          "contentUpdatedAt": "2027-01-01T11:29:24.986Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "googleScholar": {
           "status": "unavailable",
@@ -9411,7 +9411,7 @@
         "paperId": "c2e50eaac8f6c04ac9aef1180413c1dffb3fdffe",
         "url": "https://www.semanticscholar.org/paper/c2e50eaac8f6c04ac9aef1180413c1dffb3fdffe",
         "title": "Large-Scale Refinement of Metal−Organic Framework Structures Using Density Functional Theory",
-        "citationCount": 121,
+        "citationCount": 122,
         "influentialCitationCount": 1,
         "referenceCount": 47,
         "fields": [
@@ -9554,7 +9554,7 @@
       "sourceFreshness": {
         "semanticScholar": {
           "status": "observed",
-          "contentUpdatedAt": "2026-12-21T10:55:07.471Z"
+          "contentUpdatedAt": "2027-01-02T10:37:52.541Z"
         },
         "openAlex": {
           "status": "observed",
